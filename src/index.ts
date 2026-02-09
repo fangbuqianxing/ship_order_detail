@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import path from "node:path";
 import { generatePdf } from "./pdf";
 import { transformOrders } from "./transform";
 
@@ -8,6 +9,7 @@ function printUsage(): void {
       "Usage:",
       "  npm run dev -- <input.json> [output.json]",
       "  npm run dev -- <input.json> --pdf [--out <output.pdf>]",
+      "  (JSON 默认输出到 output/output.json)",
       "",
     ].join("\n") + "\n",
   );
@@ -15,7 +17,7 @@ function printUsage(): void {
 
 async function main(): Promise<void> {
   const args = process.argv.slice(2);
-  const inputPath = args[0];
+  let inputPath = args[0];
   if (!inputPath) {
     printUsage();
     process.exitCode = 1;
@@ -37,6 +39,17 @@ async function main(): Promise<void> {
     }
   }
 
+  if (!fs.existsSync(inputPath)) {
+    const baseName = path.basename(inputPath);
+    const rootCandidate = path.resolve(process.cwd(), baseName);
+    const outputCandidate = path.resolve(process.cwd(), "output", baseName);
+    if (fs.existsSync(rootCandidate)) {
+      inputPath = rootCandidate;
+    } else if (fs.existsSync(outputCandidate)) {
+      inputPath = outputCandidate;
+    }
+  }
+
   const raw = fs.readFileSync(inputPath, "utf8");
   const json = JSON.parse(raw);
   const result = transformOrders(json);
@@ -48,11 +61,11 @@ async function main(): Promise<void> {
   }
 
   const output = JSON.stringify(result, null, 2);
-  if (outputPath) {
-    fs.writeFileSync(outputPath, output);
-  } else {
-    process.stdout.write(output);
-  }
+  const resolvedOutputPath = outputPath
+    ? path.resolve(outputPath)
+    : path.resolve(process.cwd(), "output", "output.json");
+  fs.mkdirSync(path.dirname(resolvedOutputPath), { recursive: true });
+  fs.writeFileSync(resolvedOutputPath, output);
 }
 
 main().catch((err) => {

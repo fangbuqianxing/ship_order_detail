@@ -1,3 +1,4 @@
+import fs from "node:fs";
 import path from "node:path";
 import puppeteer from "puppeteer";
 import type { OutputItem } from "./transform";
@@ -33,7 +34,7 @@ function buildHtml(items: OutputItem[]): string {
   const pages = items
     .map((item) => {
       const nickName = escapeHtml(item.nickName || "-");
-      const statusText = item.needShip ? "需发货" : "不需发货";
+      const statusText = item.needShip ? "发货" : "不发货";
       const totalText = `${statusText} · 共${item.totalSkuQuantity}件`;
       const timeText = escapeHtml(item.promiseLastShipTimeFormatted || "-");
       const remarksHtml = item.remarks
@@ -223,9 +224,11 @@ function buildHtml(items: OutputItem[]): string {
 
 export async function generatePdf(items: OutputItem[], outputPath?: string): Promise<string> {
   const timestamp = formatTimestampForFilename(new Date());
+  const defaultDir = path.resolve(process.cwd(), "output");
   const resolvedOutput = outputPath
     ? path.resolve(outputPath)
-    : path.resolve(process.cwd(), `output-${timestamp}.pdf`);
+    : path.resolve(defaultDir, `output-${timestamp}.pdf`);
+  fs.mkdirSync(path.dirname(resolvedOutput), { recursive: true });
 
   const browser = await puppeteer.launch({
     headless: true,

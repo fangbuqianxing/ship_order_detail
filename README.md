@@ -19,9 +19,10 @@
 
 使用方式：
 - `npm i`
-- `npm run dev -- data.json > output.json`
+- `npm run dev -- data.json`
+- JSON 默认输出到 `output/output.json`
 
 生成 PDF：
 - `npm run dev -- data.json --pdf`
-- 输出文件默认：`output-YYYYMMDD-HHmmss.pdf`（生成到项目根目录）
-- 自定义路径：`npm run dev -- data.json --pdf --out output.pdf`
+- 输出文件默认：`output/output-YYYYMMDD-HHmmss.pdf`
+- 自定义路径：`npm run dev -- data.json --pdf --out output/output.pdf`

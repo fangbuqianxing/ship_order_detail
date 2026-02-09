@@ -25,8 +25,7 @@ type TopLevelItem = {
 
 export type OutputItem = {
   nickName: string;
-  buyerRemarks: string;
-  sellerRemarks: string;
+  remarks: string[];
   needShip: boolean;
   promiseLastShipTimeFormatted: string;
   totalSkuQuantity: number;
@@ -85,15 +84,14 @@ function calcOrderSkuQuantity(skus: WorkOrderDetail["skus"]): number {
   return sum;
 }
 
-function buildRemarksText(pairs: Array<{ buyer: string; seller: string }>): { buyerText: string; sellerText: string } {
-  const blocks = pairs.map((p, idx) => {
+function buildRemarksText(pairs: Array<{ buyer: string; seller: string }>): string[] {
+  return pairs.map((p, idx) => {
     const buyer = p.buyer ?? "";
-    const seller = p.seller ?? "";
-    return `订单${idx + 1}\n买家：${buyer}\n卖家：${seller}`;
+    const seller = (p.seller ?? "").trim();
+    const lines = [`订单${idx + 1}`, `买家：${buyer}`];
+    if (seller) lines.push(`卖家：${seller}`);
+    return lines.join("\n");
   });
-
-  const joined = blocks.join("\n\n");
-  return { buyerText: joined, sellerText: joined };
 }
 
 function normalizeInput(input: unknown): InputItem[] {
@@ -124,7 +122,11 @@ export function transformOrders(rawInput: unknown, nowMs: number = Date.now()): 
     const details = Array.isArray(rawItem?.work_order_detail) ? rawItem.work_order_detail : [];
     for (const od of details) {
       const userId = od?.user_info?.user_id;
-      if (!userId) continue;
+      if (!userId) {
+        const orderId = od?.order_id ?? "";
+        console.warn("Skip order without user_id", { orderId });
+        continue;
+      }
 
       const nickName = od?.user_info?.nick_name ?? "";
       const orderId = od?.order_id ?? "";
@@ -172,15 +174,14 @@ export function transformOrders(rawInput: unknown, nowMs: number = Date.now()): 
 
   const out: OutputItem[] = [];
   for (const agg of map.values()) {
-    const { buyerText, sellerText } = buildRemarksText(agg.remarkPairs);
+    const remarks = buildRemarksText(agg.remarkPairs);
 
     const formattedPromise =
       typeof agg.earliestPromiseLastShipTime === "number" ? formatBeijing(agg.earliestPromiseLastShipTime) : "";
 
     out.push({
       nickName: agg.nickName,
-      buyerRemarks: buyerText,
-      sellerRemarks: sellerText,
+      remarks,
       needShip: agg.needShip,
       promiseLastShipTimeFormatted: formattedPromise,
       totalSkuQuantity: agg.totalSkuQuantity,

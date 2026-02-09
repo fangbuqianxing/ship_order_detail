@@ -88,7 +88,8 @@ function buildRemarksText(pairs: Array<{ buyer: string; seller: string }>): stri
   return pairs.map((p, idx) => {
     const buyer = p.buyer ?? "";
     const seller = (p.seller ?? "").trim();
-    const lines = [`订单${idx + 1}`, `买家：${buyer}`];
+    const lines = [`订单${idx + 1}`];
+    if (buyer) lines.push(`买家：${buyer}`);
     if (seller) lines.push(`卖家：${seller}`);
     return lines.join("\n");
   });

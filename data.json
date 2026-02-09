@@ -1,0 +1,3755 @@
+[
+    {
+        "user_info":
+        {
+            "address_token": "湖北省 天门市 ***",
+            "city": "天门市",
+            "district": "",
+            "name": "史*",
+            "phone": "166***3899",
+            "province": "湖北省",
+            "street_token": "****",
+            "town": "",
+            "user_id": "5c17cf1f000000000502745d"
+        },
+        "work_orders":
+        [
+            {
+                "id": "137790073630255292",
+                "merged_buyer_remark": "700",
+                "merged_seller_remark": "",
+                "seller_id": "66156c6aaeebf800015614ca",
+                "user_info":
+                {
+                    "address_token": "湖北省 天门市 ***",
+                    "city": "天门市",
+                    "district": "",
+                    "name": "史*",
+                    "phone": "166***3899",
+                    "province": "湖北省",
+                    "street_token": "****",
+                    "town": "",
+                    "user_id": "5c17cf1f000000000502745d"
+                },
+                "work_order_detail":
+                [
+                    {
+                        "abnormal_list":
+                        [],
+                        "after_sale_tip": "",
+                        "buyer_remark": "700",
+                        "logistics_type": 7,
+                        "order_id": "P786029439627168071",
+                        "order_status": 4,
+                        "order_tag_info_list":
+                        [],
+                        "order_tag_list":
+                        [
+                            "BANK_ASSET_CUSTODY"
+                        ],
+                        "order_time": 1770477439000,
+                        "paid_time": 1770477448000,
+                        "promise_last_ship_time": 1770650248000,
+                        "skus":
+                        [
+                            {
+                                "after_sale_status_desc": "无售后",
+                                "child_skus":
+                                [],
+                                "composite_flag": false,
+                                "delivery_time_info":
+                                {
+                                    "good_mode": 1,
+                                    "time_config_id": 3,
+                                    "time_config_version": 1,
+                                    "time_type": 4,
+                                    "value": "48"
+                                },
+                                "display_name": "其他 【20以下两单包邮】直播间专拍 下单备注编码",
+                                "first_after_sale_status": 1,
+                                "second_after_sale_status": -1,
+                                "sku_after_sale_status": 1,
+                                "sku_id": "663f93bffa6f29000195a29e",
+                                "sku_image_url": "//qimg.xiaohongshu.com/arkgoods/104100ao312lojids1s0mbuua2bh00000000000ft9nr08?itemId=663f93bffa6f29000195a29e&imageView2/1/w/320/h/427/q/90.jpeg",
+                                "sku_name": "其他 【20以下两单包邮】直播间专拍 下单备注编码 9.9（两单包邮）",
+                                "sku_pick_status": 1,
+                                "sku_quantity": 1,
+                                "sku_sold_price": 990,
+                                "sku_specification": "9.9（两单包邮）",
+                                "sku_tag": 0,
+                                "specification": "9.9（两单包邮）"
+                            }
+                        ],
+                        "user_info":
+                        {
+                            "address_token": "湖北省 天门市 ***",
+                            "city": "天门市",
+                            "district": "",
+                            "name": "史*",
+                            "nick_name": "时光静好",
+                            "phone": "166***3899",
+                            "province": "湖北省",
+                            "street_token": "****",
+                            "town": "",
+                            "user_id": "5c17cf1f000000000502745d"
+                        }
+                    }
+                ]
+            },
+            {
+                "id": "137790075073416471",
+                "merged_buyer_remark": "778",
+                "merged_seller_remark": "盒子，许愿一下中椭圆甲型",
+                "seller_id": "66156c6aaeebf800015614ca",
+                "user_info":
+                {
+                    "address_token": "湖北省 天门市 ***",
+                    "city": "天门市",
+                    "district": "",
+                    "name": "史*",
+                    "phone": "166***3899",
+                    "province": "湖北省",
+                    "street_token": "****",
+                    "town": "",
+                    "user_id": "5c17cf1f000000000502745d"
+                },
+                "work_order_detail":
+                [
+                    {
+                        "abnormal_list":
+                        [],
+                        "after_sale_tip": "",
+                        "buyer_remark": "778",
+                        "logistics_type": 7,
+                        "order_id": "P786029506870168291",
+                        "order_status": 4,
+                        "order_tag_info_list":
+                        [],
+                        "order_tag_list":
+                        [
+                            "BANK_ASSET_CUSTODY"
+                        ],
+                        "order_time": 1770477506000,
+                        "paid_time": 1770477534000,
+                        "promise_last_ship_time": 1770650334000,
+                        "seller_remark":
+                        {
+                            "operator": "阿楠有个小喜多",
+                            "seller_mark_note": "盒子，许愿一下中椭圆甲型",
+                            "seller_mark_priority": 2,
+                            "updated_at": "1770480322041"
+                        },
+                        "skus":
+                        [
+                            {
+                                "after_sale_status_desc": "无售后",
+                                "child_skus":
+                                [],
+                                "composite_flag": false,
+                                "delivery_time_info":
+                                {
+                                    "good_mode": 1,
+                                    "time_config_id": 3,
+                                    "time_config_version": 1,
+                                    "time_type": 4,
+                                    "value": "48"
+                                },
+                                "display_name": "其他 【20以下两单包邮】直播间专拍 下单备注编码",
+                                "first_after_sale_status": 1,
+                                "second_after_sale_status": -1,
+                                "sku_after_sale_status": 1,
+                                "sku_id": "692328f34a1766000162935f",
+                                "sku_image_url": "//qimg.xiaohongshu.com/arkgoods/104100ao312lojids1s0mbuua2bh00000000000ft9nr08?itemId=692328f34a1766000162935f&imageView2/1/w/320/h/427/q/90.jpeg",
+                                "sku_name": "其他 【20以下两单包邮】直播间专拍 下单备注编码 17.9（两单包邮）",
+                                "sku_pick_status": 1,
+                                "sku_quantity": 1,
+                                "sku_sold_price": 1790,
+                                "sku_specification": "17.9（两单包邮）",
+                                "sku_tag": 0,
+                                "specification": "17.9（两单包邮）"
+                            }
+                        ],
+                        "user_info":
+                        {
+                            "address_token": "湖北省 天门市 ***",
+                            "city": "天门市",
+                            "district": "",
+                            "name": "史*",
+                            "nick_name": "时光静好",
+                            "phone": "166***3899",
+                            "province": "湖北省",
+                            "street_token": "****",
+                            "town": "",
+                            "user_id": "5c17cf1f000000000502745d"
+                        }
+                    }
+                ]
+            },
+            {
+                "id": "137790141944470855",
+                "merged_buyer_remark": "805、我的要盒子加工具包",
+                "merged_seller_remark": "",
+                "seller_id": "66156c6aaeebf800015614ca",
+                "user_info":
+                {
+                    "address_token": "湖北省 天门市 ***",
+                    "city": "天门市",
+                    "district": "",
+                    "name": "史*",
+                    "phone": "166***3899",
+                    "province": "湖北省",
+                    "street_token": "****",
+                    "town": "",
+                    "user_id": "5c17cf1f000000000502745d"
+                },
+                "work_order_detail":
+                [
+                    {
+                        "abnormal_list":
+                        [],
+                        "after_sale_tip": "",
+                        "buyer_remark": "805、我的要盒子加工具包",
+                        "logistics_type": 7,
+                        "order_id": "P786033511458168991",
+                        "order_status": 4,
+                        "order_tag_info_list":
+                        [],
+                        "order_tag_list":
+                        [
+                            "BANK_ASSET_CUSTODY"
+                        ],
+                        "order_time": 1770481511000,
+                        "paid_time": 1770481520000,
+                        "promise_last_ship_time": 1770654320000,
+                        "skus":
+                        [
+                            {
+                                "after_sale_status_desc": "无售后",
+                                "child_skus":
+                                [],
+                                "composite_flag": false,
+                                "delivery_time_info":
+                                {
+                                    "good_mode": 1,
+                                    "time_config_id": 3,
+                                    "time_config_version": 1,
+                                    "time_type": 4,
+                                    "value": "48"
+                                },
+                                "display_name": "其他 【20以下两单包邮】直播间专拍 下单备注编码",
+                                "first_after_sale_status": 1,
+                                "second_after_sale_status": -1,
+                                "sku_after_sale_status": 1,
+                                "sku_id": "692328f34a1766000162935f",
+                                "sku_image_url": "//qimg.xiaohongshu.com/arkgoods/104100ao312lojids1s0mbuua2bh00000000000ft9nr08?itemId=692328f34a1766000162935f&imageView2/1/w/320/h/427/q/90.jpeg",
+                                "sku_name": "其他 【20以下两单包邮】直播间专拍 下单备注编码 17.9（两单包邮）",
+                                "sku_pick_status": 1,
+                                "sku_quantity": 1,
+                                "sku_sold_price": 1790,
+                                "sku_specification": "17.9（两单包邮）",
+                                "sku_tag": 0,
+                                "specification": "17.9（两单包邮）"
+                            }
+                        ],
+                        "user_info":
+                        {
+                            "address_token": "湖北省 天门市 ***",
+                            "city": "天门市",
+                            "district": "",
+                            "name": "史*",
+                            "nick_name": "时光静好",
+                            "phone": "166***3899",
+                            "province": "湖北省",
+                            "street_token": "****",
+                            "town": "",
+                            "user_id": "5c17cf1f000000000502745d"
+                        }
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "user_info":
+        {
+            "address_token": "福建省 福州市 鼓楼区 ***",
+            "city": "福州市",
+            "district": "鼓楼区",
+            "name": "林*",
+            "phone": "183***8603",
+            "province": "福建省",
+            "street_token": "****",
+            "town": "",
+            "user_id": "6679810c0000000003033a90"
+        },
+        "work_orders":
+        [
+            {
+                "id": "137790796913114775",
+                "merged_buyer_remark": "829",
+                "merged_seller_remark": "",
+                "seller_id": "66156c6aaeebf800015614ca",
+                "user_info":
+                {
+                    "address_token": "福建省 福州市 鼓楼区 ***",
+                    "city": "福州市",
+                    "district": "鼓楼区",
+                    "name": "林*",
+                    "phone": "183***8603",
+                    "province": "福建省",
+                    "street_token": "****",
+                    "town": "",
+                    "user_id": "6679810c0000000003033a90"
+                },
+                "work_order_detail":
+                [
+                    {
+                        "abnormal_list":
+                        [],
+                        "after_sale_tip": "",
+                        "buyer_remark": "829",
+                        "logistics_type": 7,
+                        "order_id": "P786072552628163621",
+                        "order_status": 4,
+                        "order_tag_info_list":
+                        [],
+                        "order_tag_list":
+                        [
+                            "BANK_ASSET_CUSTODY"
+                        ],
+                        "order_time": 1770520552000,
+                        "paid_time": 1770520559000,
+                        "promise_last_ship_time": 1770693359000,
+                        "skus":
+                        [
+                            {
+                                "after_sale_status_desc": "无售后",
+                                "child_skus":
+                                [],
+                                "composite_flag": false,
+                                "delivery_time_info":
+                                {
+                                    "good_mode": 1,
+                                    "time_config_id": 3,
+                                    "time_config_version": 1,
+                                    "time_type": 4,
+                                    "value": "48"
+                                },
+                                "display_name": "其他 【直播间专拍】13.9 下单备注编码2单飞",
+                                "first_after_sale_status": 1,
+                                "second_after_sale_status": -1,
+                                "sku_after_sale_status": 1,
+                                "sku_id": "6762b0276a9b620001202c47",
+                                "sku_image_url": "//qimg.xiaohongshu.com/arkgoods/104100ao31bi24dbs100mbuua2bh00000000000d8ie7is?itemId=6762b0276a9b620001202c47&imageView2/1/w/320/h/427/q/90.jpeg",
+                                "sku_name": "其他 【直播间专拍】13.9 下单备注编码2单飞",
+                                "sku_pick_status": 1,
+                                "sku_quantity": 1,
+                                "sku_sold_price": 1390,
+                                "sku_specification": "",
+                                "sku_tag": 0,
+                                "specification": ""
+                            }
+                        ],
+                        "user_info":
+                        {
+                            "address_token": "福建省 福州市 鼓楼区 ***",
+                            "city": "福州市",
+                            "district": "鼓楼区",
+                            "name": "林*",
+                            "nick_name": "🌸",
+                            "phone": "183***8603",
+                            "province": "福建省",
+                            "street_token": "****",
+                            "town": "",
+                            "user_id": "6679810c0000000003033a90"
+                        }
+                    }
+                ]
+            },
+            {
+                "id": "137790797349830726",
+                "merged_buyer_remark": "830",
+                "merged_seller_remark": "",
+                "seller_id": "66156c6aaeebf800015614ca",
+                "user_info":
+                {
+                    "address_token": "福建省 福州市 鼓楼区 ***",
+                    "city": "福州市",
+                    "district": "鼓楼区",
+                    "name": "林*",
+                    "phone": "183***8603",
+                    "province": "福建省",
+                    "street_token": "****",
+                    "town": "",
+                    "user_id": "6679810c0000000003033a90"
+                },
+                "work_order_detail":
+                [
+                    {
+                        "abnormal_list":
+                        [],
+                        "after_sale_tip": "",
+                        "buyer_remark": "830",
+                        "logistics_type": 7,
+                        "order_id": "P786072578143163741",
+                        "order_status": 4,
+                        "order_tag_info_list":
+                        [],
+                        "order_tag_list":
+                        [
+                            "BANK_ASSET_CUSTODY"
+                        ],
+                        "order_time": 1770520578000,
+                        "paid_time": 1770520585000,
+                        "promise_last_ship_time": 1770693385000,
+                        "skus":
+                        [
+                            {
+                                "after_sale_status_desc": "无售后",
+                                "child_skus":
+                                [],
+                                "composite_flag": false,
+                                "delivery_time_info":
+                                {
+                                    "good_mode": 1,
+                                    "time_config_id": 3,
+                                    "time_config_version": 1,
+                                    "time_type": 4,
+                                    "value": "48"
+                                },
+                                "display_name": "【直播间专拍】15.9下单备注编码～2单飞",
+                                "first_after_sale_status": 1,
+                                "second_after_sale_status": -1,
+                                "sku_after_sale_status": 1,
+                                "sku_id": "697073c7b05f880001169f3b",
+                                "sku_image_url": "//qimg.xiaohongshu.com/arkgoods/104103ng31rjgadhjim06buua2bh00000000000892k35m?itemId=697073c7b05f880001169f3b&imageView2/1/w/320/h/427/q/90.jpeg",
+                                "sku_name": "【直播间专拍】15.9下单备注编码～2单飞",
+                                "sku_pick_status": 1,
+                                "sku_quantity": 1,
+                                "sku_sold_price": 1590,
+                                "sku_specification": "",
+                                "sku_tag": 0,
+                                "specification": ""
+                            }
+                        ],
+                        "user_info":
+                        {
+                            "address_token": "福建省 福州市 鼓楼区 ***",
+                            "city": "福州市",
+                            "district": "鼓楼区",
+                            "name": "林*",
+                            "nick_name": "🌸",
+                            "phone": "183***8603",
+                            "province": "福建省",
+                            "street_token": "****",
+                            "town": "",
+                            "user_id": "6679810c0000000003033a90"
+                        }
+                    }
+                ]
+            },
+            {
+                "id": "137790797766027618",
+                "merged_buyer_remark": "832",
+                "merged_seller_remark": "",
+                "seller_id": "66156c6aaeebf800015614ca",
+                "user_info":
+                {
+                    "address_token": "福建省 福州市 鼓楼区 ***",
+                    "city": "福州市",
+                    "district": "鼓楼区",
+                    "name": "林*",
+                    "phone": "183***8603",
+                    "province": "福建省",
+                    "street_token": "****",
+                    "town": "",
+                    "user_id": "6679810c0000000003033a90"
+                },
+                "work_order_detail":
+                [
+                    {
+                        "abnormal_list":
+                        [],
+                        "after_sale_tip": "",
+                        "buyer_remark": "832",
+                        "logistics_type": 7,
+                        "order_id": "P786072603923163081",
+                        "order_status": 4,
+                        "order_tag_info_list":
+                        [],
+                        "order_tag_list":
+                        [
+                            "BANK_ASSET_CUSTODY"
+                        ],
+                        "order_time": 1770520603000,
+                        "paid_time": 1770520610000,
+                        "promise_last_ship_time": 1770693410000,
+                        "skus":
+                        [
+                            {
+                                "after_sale_status_desc": "无售后",
+                                "child_skus":
+                                [],
+                                "composite_flag": false,
+                                "delivery_time_info":
+                                {
+                                    "good_mode": 1,
+                                    "time_config_id": 3,
+                                    "time_config_version": 1,
+                                    "time_type": 4,
+                                    "value": "48"
+                                },
+                                "display_name": "其他 【直播间专拍】17.9下单备注编码 2单飞",
+                                "first_after_sale_status": 1,
+                                "second_after_sale_status": -1,
+                                "sku_after_sale_status": 1,
+                                "sku_id": "68ef98ff3f741f00016a02a4",
+                                "sku_image_url": "//qimg.xiaohongshu.com/arkgoods/104103ng31pva9tj8g076buua2bh00000000000a2vf85q?itemId=68ef98ff3f741f00016a02a4&imageView2/1/w/320/h/320/q/90.jpeg",
+                                "sku_name": "其他 【直播间专拍】17.9下单备注编码 2单飞",
+                                "sku_pick_status": 1,
+                                "sku_quantity": 1,
+                                "sku_sold_price": 1790,
+                                "sku_specification": "",
+                                "sku_tag": 0,
+                                "specification": ""
+                            }
+                        ],
+                        "user_info":
+                        {
+                            "address_token": "福建省 福州市 鼓楼区 ***",
+                            "city": "福州市",
+                            "district": "鼓楼区",
+                            "name": "林*",
+                            "nick_name": "🌸",
+                            "phone": "183***8603",
+                            "province": "福建省",
+                            "street_token": "****",
+                            "town": "",
+                            "user_id": "6679810c0000000003033a90"
+                        }
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "user_info":
+        {
+            "address_token": "辽宁省 大连市 金州区 先进街道 ***",
+            "city": "大连市",
+            "district": "金州区",
+            "name": "梁*",
+            "phone": "186***1238",
+            "province": "辽宁省",
+            "street_token": "****",
+            "town": "先进街道",
+            "user_id": "59363e864f8fd64c4d3de0b4"
+        },
+        "work_orders":
+        [
+            {
+                "id": "137789941946698271",
+                "merged_buyer_remark": "690，只果冻胶",
+                "merged_seller_remark": "",
+                "seller_id": "66156c6aaeebf800015614ca",
+                "user_info":
+                {
+                    "address_token": "辽宁省 大连市 金州区 先进街道 ***",
+                    "city": "大连市",
+                    "district": "金州区",
+                    "name": "梁*",
+                    "phone": "186***1238",
+                    "province": "辽宁省",
+                    "street_token": "****",
+                    "town": "先进街道",
+                    "user_id": "59363e864f8fd64c4d3de0b4"
+                },
+                "work_order_detail":
+                [
+                    {
+                        "abnormal_list":
+                        [],
+                        "after_sale_tip": "",
+                        "buyer_remark": "690，只果冻胶",
+                        "logistics_type": 7,
+                        "order_id": "P786021593066369501",
+                        "order_status": 4,
+                        "order_tag_info_list":
+                        [],
+                        "order_tag_list":
+                        [
+                            "BANK_ASSET_CUSTODY"
+                        ],
+                        "order_time": 1770469593000,
+                        "paid_time": 1770469599000,
+                        "promise_last_ship_time": 1770642399000,
+                        "skus":
+                        [
+                            {
+                                "after_sale_status_desc": "无售后",
+                                "child_skus":
+                                [],
+                                "composite_flag": false,
+                                "delivery_time_info":
+                                {
+                                    "good_mode": 1,
+                                    "time_config_id": 3,
+                                    "time_config_version": 1,
+                                    "time_type": 4,
+                                    "value": "48"
+                                },
+                                "display_name": "其他 【20以下两单包邮】直播间专拍 下单备注编码",
+                                "first_after_sale_status": 1,
+                                "second_after_sale_status": -1,
+                                "sku_after_sale_status": 1,
+                                "sku_id": "663f93bffa6f29000195a29e",
+                                "sku_image_url": "//qimg.xiaohongshu.com/arkgoods/104100ao312lojids1s0mbuua2bh00000000000ft9nr08?itemId=663f93bffa6f29000195a29e&imageView2/1/w/320/h/427/q/90.jpeg",
+                                "sku_name": "其他 【20以下两单包邮】直播间专拍 下单备注编码 9.9（两单包邮）",
+                                "sku_pick_status": 1,
+                                "sku_quantity": 1,
+                                "sku_sold_price": 990,
+                                "sku_specification": "9.9（两单包邮）",
+                                "sku_tag": 0,
+                                "specification": "9.9（两单包邮）"
+                            }
+                        ],
+                        "user_info":
+                        {
+                            "address_token": "辽宁省 大连市 金州区 先进街道 ***",
+                            "city": "大连市",
+                            "district": "金州区",
+                            "name": "梁*",
+                            "nick_name": "一米阳光",
+                            "phone": "186***1238",
+                            "province": "辽宁省",
+                            "street_token": "****",
+                            "town": "先进街道",
+                            "user_id": "59363e864f8fd64c4d3de0b4"
+                        }
+                    }
+                ]
+            },
+            {
+                "id": "137789993316435377",
+                "merged_buyer_remark": "758",
+                "merged_seller_remark": "",
+                "seller_id": "66156c6aaeebf800015614ca",
+                "user_info":
+                {
+                    "address_token": "辽宁省 大连市 金州区 先进街道 ***",
+                    "city": "大连市",
+                    "district": "金州区",
+                    "name": "梁*",
+                    "phone": "186***1238",
+                    "province": "辽宁省",
+                    "street_token": "****",
+                    "town": "先进街道",
+                    "user_id": "59363e864f8fd64c4d3de0b4"
+                },
+                "work_order_detail":
+                [
+                    {
+                        "abnormal_list":
+                        [],
+                        "after_sale_tip": "",
+                        "buyer_remark": "758",
+                        "logistics_type": 7,
+                        "order_id": "P786024653441369861",
+                        "order_status": 4,
+                        "order_tag_info_list":
+                        [],
+                        "order_tag_list":
+                        [
+                            "BANK_ASSET_CUSTODY"
+                        ],
+                        "order_time": 1770472653000,
+                        "paid_time": 1770472660000,
+                        "promise_last_ship_time": 1770645460000,
+                        "skus":
+                        [
+                            {
+                                "after_sale_status_desc": "无售后",
+                                "child_skus":
+                                [],
+                                "composite_flag": false,
+                                "delivery_time_info":
+                                {
+                                    "good_mode": 1,
+                                    "time_config_id": 3,
+                                    "time_config_version": 1,
+                                    "time_type": 4,
+                                    "value": "48"
+                                },
+                                "display_name": "其他 【直播间专拍】17.9下单备注编码 2单飞",
+                                "first_after_sale_status": 1,
+                                "second_after_sale_status": -1,
+                                "sku_after_sale_status": 1,
+                                "sku_id": "68ef98ff3f741f00016a02a4",
+                                "sku_image_url": "//qimg.xiaohongshu.com/arkgoods/104103ng31pva9tj8g076buua2bh00000000000a2vf85q?itemId=68ef98ff3f741f00016a02a4&imageView2/1/w/320/h/320/q/90.jpeg",
+                                "sku_name": "其他 【直播间专拍】17.9下单备注编码 2单飞",
+                                "sku_pick_status": 1,
+                                "sku_quantity": 1,
+                                "sku_sold_price": 1790,
+                                "sku_specification": "",
+                                "sku_tag": 0,
+                                "specification": ""
+                            }
+                        ],
+                        "user_info":
+                        {
+                            "address_token": "辽宁省 大连市 金州区 先进街道 ***",
+                            "city": "大连市",
+                            "district": "金州区",
+                            "name": "梁*",
+                            "nick_name": "一米阳光",
+                            "phone": "186***1238",
+                            "province": "辽宁省",
+                            "street_token": "****",
+                            "town": "先进街道",
+                            "user_id": "59363e864f8fd64c4d3de0b4"
+                        }
+                    }
+                ]
+            },
+            {
+                "id": "137790004673433926",
+                "merged_buyer_remark": "771",
+                "merged_seller_remark": "",
+                "seller_id": "66156c6aaeebf800015614ca",
+                "user_info":
+                {
+                    "address_token": "辽宁省 大连市 金州区 先进街道 ***",
+                    "city": "大连市",
+                    "district": "金州区",
+                    "name": "梁*",
+                    "phone": "186***1238",
+                    "province": "辽宁省",
+                    "street_token": "****",
+                    "town": "先进街道",
+                    "user_id": "59363e864f8fd64c4d3de0b4"
+                },
+                "work_order_detail":
+                [
+                    {
+                        "abnormal_list":
+                        [],
+                        "after_sale_tip": "",
+                        "buyer_remark": "771",
+                        "logistics_type": 7,
+                        "order_id": "P786025328249369041",
+                        "order_status": 4,
+                        "order_tag_info_list":
+                        [],
+                        "order_tag_list":
+                        [
+                            "BANK_ASSET_CUSTODY"
+                        ],
+                        "order_time": 1770473328000,
+                        "paid_time": 1770473338000,
+                        "promise_last_ship_time": 1770646138000,
+                        "skus":
+                        [
+                            {
+                                "after_sale_status_desc": "无售后",
+                                "child_skus":
+                                [],
+                                "composite_flag": false,
+                                "delivery_time_info":
+                                {
+                                    "good_mode": 1,
+                                    "time_config_id": 3,
+                                    "time_config_version": 1,
+                                    "time_type": 4,
+                                    "value": "48"
+                                },
+                                "display_name": "【直播间专拍】15.9下单备注编码～2单飞",
+                                "first_after_sale_status": 1,
+                                "second_after_sale_status": -1,
+                                "sku_after_sale_status": 1,
+                                "sku_id": "697073c7b05f880001169f3b",
+                                "sku_image_url": "//qimg.xiaohongshu.com/arkgoods/104103ng31rjgadhjim06buua2bh00000000000892k35m?itemId=697073c7b05f880001169f3b&imageView2/1/w/320/h/427/q/90.jpeg",
+                                "sku_name": "【直播间专拍】15.9下单备注编码～2单飞",
+                                "sku_pick_status": 1,
+                                "sku_quantity": 1,
+                                "sku_sold_price": 1590,
+                                "sku_specification": "",
+                                "sku_tag": 0,
+                                "specification": ""
+                            }
+                        ],
+                        "user_info":
+                        {
+                            "address_token": "辽宁省 大连市 金州区 先进街道 ***",
+                            "city": "大连市",
+                            "district": "金州区",
+                            "name": "梁*",
+                            "nick_name": "一米阳光",
+                            "phone": "186***1238",
+                            "province": "辽宁省",
+                            "street_token": "****",
+                            "town": "先进街道",
+                            "user_id": "59363e864f8fd64c4d3de0b4"
+                        }
+                    }
+                ]
+            },
+            {
+                "id": "137790013531864366",
+                "merged_buyer_remark": "777",
+                "merged_seller_remark": "",
+                "seller_id": "66156c6aaeebf800015614ca",
+                "user_info":
+                {
+                    "address_token": "辽宁省 大连市 金州区 先进街道 ***",
+                    "city": "大连市",
+                    "district": "金州区",
+                    "name": "梁*",
+                    "phone": "186***1238",
+                    "province": "辽宁省",
+                    "street_token": "****",
+                    "town": "先进街道",
+                    "user_id": "59363e864f8fd64c4d3de0b4"
+                },
+                "work_order_detail":
+                [
+                    {
+                        "abnormal_list":
+                        [],
+                        "after_sale_tip": "",
+                        "buyer_remark": "777",
+                        "logistics_type": 7,
+                        "order_id": "P786025859645369941",
+                        "order_status": 4,
+                        "order_tag_info_list":
+                        [],
+                        "order_tag_list":
+                        [
+                            "BANK_ASSET_CUSTODY"
+                        ],
+                        "order_time": 1770473859000,
+                        "paid_time": 1770473866000,
+                        "promise_last_ship_time": 1770646666000,
+                        "skus":
+                        [
+                            {
+                                "after_sale_status_desc": "无售后",
+                                "child_skus":
+                                [],
+                                "composite_flag": false,
+                                "delivery_time_info":
+                                {
+                                    "good_mode": 1,
+                                    "time_config_id": 3,
+                                    "time_config_version": 1,
+                                    "time_type": 4,
+                                    "value": "48"
+                                },
+                                "display_name": "其他 【直播间专拍】17.9下单备注编码 2单飞",
+                                "first_after_sale_status": 1,
+                                "second_after_sale_status": -1,
+                                "sku_after_sale_status": 1,
+                                "sku_id": "68ef98ff3f741f00016a02a4",
+                                "sku_image_url": "//qimg.xiaohongshu.com/arkgoods/104103ng31pva9tj8g076buua2bh00000000000a2vf85q?itemId=68ef98ff3f741f00016a02a4&imageView2/1/w/320/h/320/q/90.jpeg",
+                                "sku_name": "其他 【直播间专拍】17.9下单备注编码 2单飞",
+                                "sku_pick_status": 1,
+                                "sku_quantity": 1,
+                                "sku_sold_price": 1790,
+                                "sku_specification": "",
+                                "sku_tag": 0,
+                                "specification": ""
+                            }
+                        ],
+                        "user_info":
+                        {
+                            "address_token": "辽宁省 大连市 金州区 先进街道 ***",
+                            "city": "大连市",
+                            "district": "金州区",
+                            "name": "梁*",
+                            "nick_name": "一米阳光",
+                            "phone": "186***1238",
+                            "province": "辽宁省",
+                            "street_token": "****",
+                            "town": "先进街道",
+                            "user_id": "59363e864f8fd64c4d3de0b4"
+                        }
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "user_info":
+        {
+            "address_token": "新疆维吾尔自治区 乌鲁木齐市 天山区 解放北路街道 ***",
+            "city": "乌鲁木齐市",
+            "district": "天山区",
+            "name": "毛*",
+            "phone": "177***7112",
+            "province": "新疆维吾尔自治区",
+            "street_token": "****",
+            "town": "解放北路街道",
+            "user_id": "589944d682ec392088902f69"
+        },
+        "work_orders":
+        [
+            {
+                "id": "137789941104425294",
+                "merged_buyer_remark": "691",
+                "merged_seller_remark": "",
+                "seller_id": "66156c6aaeebf800015614ca",
+                "user_info":
+                {
+                    "address_token": "新疆维吾尔自治区 乌鲁木齐市 天山区 解放北路街道 ***",
+                    "city": "乌鲁木齐市",
+                    "district": "天山区",
+                    "name": "毛*",
+                    "phone": "177***7112",
+                    "province": "新疆维吾尔自治区",
+                    "street_token": "****",
+                    "town": "解放北路街道",
+                    "user_id": "589944d682ec392088902f69"
+                },
+                "work_order_detail":
+                [
+                    {
+                        "abnormal_list":
+                        [],
+                        "after_sale_tip": "",
+                        "buyer_remark": "691",
+                        "logistics_type": 7,
+                        "order_id": "P786021545296120001",
+                        "order_status": 4,
+                        "order_tag_info_list":
+                        [],
+                        "order_tag_list":
+                        [
+                            "BANK_ASSET_CUSTODY"
+                        ],
+                        "order_time": 1770469545000,
+                        "paid_time": 1770469549000,
+                        "promise_last_ship_time": 1770642349000,
+                        "skus":
+                        [
+                            {
+                                "after_sale_status_desc": "无售后",
+                                "child_skus":
+                                [],
+                                "composite_flag": false,
+                                "delivery_time_info":
+                                {
+                                    "good_mode": 1,
+                                    "time_config_id": 3,
+                                    "time_config_version": 1,
+                                    "time_type": 4,
+                                    "value": "48"
+                                },
+                                "display_name": "其他 【20以下两单包邮】直播间专拍 下单备注编码",
+                                "first_after_sale_status": 1,
+                                "second_after_sale_status": -1,
+                                "sku_after_sale_status": 1,
+                                "sku_id": "663f93bffa6f29000195a29e",
+                                "sku_image_url": "//qimg.xiaohongshu.com/arkgoods/104100ao312lojids1s0mbuua2bh00000000000ft9nr08?itemId=663f93bffa6f29000195a29e&imageView2/1/w/320/h/427/q/90.jpeg",
+                                "sku_name": "其他 【20以下两单包邮】直播间专拍 下单备注编码 9.9（两单包邮）",
+                                "sku_pick_status": 1,
+                                "sku_quantity": 2,
+                                "sku_sold_price": 990,
+                                "sku_specification": "9.9（两单包邮）",
+                                "sku_tag": 0,
+                                "specification": "9.9（两单包邮）"
+                            }
+                        ],
+                        "user_info":
+                        {
+                            "address_token": "新疆维吾尔自治区 乌鲁木齐市 天山区 解放北路街道 ***",
+                            "city": "乌鲁木齐市",
+                            "district": "天山区",
+                            "name": "毛*",
+                            "nick_name": "毛咕噜🍓",
+                            "phone": "177***7112",
+                            "province": "新疆维吾尔自治区",
+                            "street_token": "****",
+                            "town": "解放北路街道",
+                            "user_id": "589944d682ec392088902f69"
+                        }
+                    }
+                ]
+            },
+            {
+                "id": "137789968049623039",
+                "merged_buyer_remark": "726",
+                "merged_seller_remark": "",
+                "seller_id": "66156c6aaeebf800015614ca",
+                "user_info":
+                {
+                    "address_token": "新疆维吾尔自治区 乌鲁木齐市 天山区 解放北路街道 ***",
+                    "city": "乌鲁木齐市",
+                    "district": "天山区",
+                    "name": "毛*",
+                    "phone": "177***7112",
+                    "province": "新疆维吾尔自治区",
+                    "street_token": "****",
+                    "town": "解放北路街道",
+                    "user_id": "589944d682ec392088902f69"
+                },
+                "work_order_detail":
+                [
+                    {
+                        "abnormal_list":
+                        [],
+                        "after_sale_tip": "",
+                        "buyer_remark": "726",
+                        "logistics_type": 7,
+                        "order_id": "P786023151302120381",
+                        "order_status": 4,
+                        "order_tag_info_list":
+                        [],
+                        "order_tag_list":
+                        [
+                            "BANK_ASSET_CUSTODY"
+                        ],
+                        "order_time": 1770471151000,
+                        "paid_time": 1770471155000,
+                        "promise_last_ship_time": 1770643955000,
+                        "skus":
+                        [
+                            {
+                                "after_sale_status_desc": "无售后",
+                                "child_skus":
+                                [],
+                                "composite_flag": false,
+                                "delivery_time_info":
+                                {
+                                    "good_mode": 1,
+                                    "time_config_id": 3,
+                                    "time_config_version": 1,
+                                    "time_type": 4,
+                                    "value": "48"
+                                },
+                                "display_name": "其他 【直播间专拍】17.9下单备注编码 2单飞",
+                                "first_after_sale_status": 1,
+                                "second_after_sale_status": -1,
+                                "sku_after_sale_status": 1,
+                                "sku_id": "68ef98ff3f741f00016a02a4",
+                                "sku_image_url": "//qimg.xiaohongshu.com/arkgoods/104103ng31pva9tj8g076buua2bh00000000000a2vf85q?itemId=68ef98ff3f741f00016a02a4&imageView2/1/w/320/h/320/q/90.jpeg",
+                                "sku_name": "其他 【直播间专拍】17.9下单备注编码 2单飞",
+                                "sku_pick_status": 1,
+                                "sku_quantity": 1,
+                                "sku_sold_price": 1790,
+                                "sku_specification": "",
+                                "sku_tag": 0,
+                                "specification": ""
+                            }
+                        ],
+                        "user_info":
+                        {
+                            "address_token": "新疆维吾尔自治区 乌鲁木齐市 天山区 解放北路街道 ***",
+                            "city": "乌鲁木齐市",
+                            "district": "天山区",
+                            "name": "毛*",
+                            "nick_name": "毛咕噜🍓",
+                            "phone": "177***7112",
+                            "province": "新疆维吾尔自治区",
+                            "street_token": "****",
+                            "town": "解放北路街道",
+                            "user_id": "589944d682ec392088902f69"
+                        }
+                    }
+                ]
+            },
+            {
+                "id": "137789976742126366",
+                "merged_buyer_remark": "735/736",
+                "merged_seller_remark": "",
+                "seller_id": "66156c6aaeebf800015614ca",
+                "user_info":
+                {
+                    "address_token": "新疆维吾尔自治区 乌鲁木齐市 天山区 解放北路街道 ***",
+                    "city": "乌鲁木齐市",
+                    "district": "天山区",
+                    "name": "毛*",
+                    "phone": "177***7112",
+                    "province": "新疆维吾尔自治区",
+                    "street_token": "****",
+                    "town": "解放北路街道",
+                    "user_id": "589944d682ec392088902f69"
+                },
+                "work_order_detail":
+                [
+                    {
+                        "abnormal_list":
+                        [],
+                        "after_sale_tip": "",
+                        "buyer_remark": "735/736",
+                        "logistics_type": 7,
+                        "order_id": "P786023665214120921",
+                        "order_status": 4,
+                        "order_tag_info_list":
+                        [],
+                        "order_tag_list":
+                        [
+                            "BANK_ASSET_CUSTODY"
+                        ],
+                        "order_time": 1770471665000,
+                        "paid_time": 1770471672000,
+                        "promise_last_ship_time": 1770644472000,
+                        "skus":
+                        [
+                            {
+                                "after_sale_status_desc": "无售后",
+                                "child_skus":
+                                [],
+                                "composite_flag": false,
+                                "delivery_time_info":
+                                {
+                                    "good_mode": 1,
+                                    "time_config_id": 3,
+                                    "time_config_version": 1,
+                                    "time_type": 4,
+                                    "value": "48"
+                                },
+                                "display_name": "其他 【20以下两单包邮】直播间专拍 下单备注编码",
+                                "first_after_sale_status": 1,
+                                "second_after_sale_status": -1,
+                                "sku_after_sale_status": 1,
+                                "sku_id": "663f93bffa6f29000195a2a4",
+                                "sku_image_url": "//qimg.xiaohongshu.com/arkgoods/104100ao312lojids1s0mbuua2bh00000000000ft9nr08?itemId=663f93bffa6f29000195a2a4&imageView2/1/w/320/h/427/q/90.jpeg",
+                                "sku_name": "其他 【20以下两单包邮】直播间专拍 下单备注编码 16.9（两单包邮）",
+                                "sku_pick_status": 1,
+                                "sku_quantity": 3,
+                                "sku_sold_price": 1690,
+                                "sku_specification": "16.9（两单包邮）",
+                                "sku_tag": 0,
+                                "specification": "16.9（两单包邮）"
+                            }
+                        ],
+                        "user_info":
+                        {
+                            "address_token": "新疆维吾尔自治区 乌鲁木齐市 天山区 解放北路街道 ***",
+                            "city": "乌鲁木齐市",
+                            "district": "天山区",
+                            "name": "毛*",
+                            "nick_name": "毛咕噜🍓",
+                            "phone": "177***7112",
+                            "province": "新疆维吾尔自治区",
+                            "street_token": "****",
+                            "town": "解放北路街道",
+                            "user_id": "589944d682ec392088902f69"
+                        }
+                    }
+                ]
+            },
+            {
+                "id": "137790002156415113",
+                "merged_buyer_remark": "763/764",
+                "merged_seller_remark": "",
+                "seller_id": "66156c6aaeebf800015614ca",
+                "user_info":
+                {
+                    "address_token": "新疆维吾尔自治区 乌鲁木齐市 天山区 解放北路街道 ***",
+                    "city": "乌鲁木齐市",
+                    "district": "天山区",
+                    "name": "毛*",
+                    "phone": "177***7112",
+                    "province": "新疆维吾尔自治区",
+                    "street_token": "****",
+                    "town": "解放北路街道",
+                    "user_id": "589944d682ec392088902f69"
+                },
+                "work_order_detail":
+                [
+                    {
+                        "abnormal_list":
+                        [],
+                        "after_sale_tip": "",
+                        "buyer_remark": "763/764",
+                        "logistics_type": 7,
+                        "order_id": "P786025174702120961",
+                        "order_status": 4,
+                        "order_tag_info_list":
+                        [],
+                        "order_tag_list":
+                        [
+                            "BANK_ASSET_CUSTODY"
+                        ],
+                        "order_time": 1770473174000,
+                        "paid_time": 1770473187000,
+                        "promise_last_ship_time": 1770645987000,
+                        "skus":
+                        [
+                            {
+                                "after_sale_status_desc": "无售后",
+                                "child_skus":
+                                [],
+                                "composite_flag": false,
+                                "delivery_time_info":
+                                {
+                                    "good_mode": 1,
+                                    "time_config_id": 3,
+                                    "time_config_version": 1,
+                                    "time_type": 4,
+                                    "value": "48"
+                                },
+                                "display_name": "【直播间专拍】15.9下单备注编码～2单飞",
+                                "first_after_sale_status": 1,
+                                "second_after_sale_status": -1,
+                                "sku_after_sale_status": 1,
+                                "sku_id": "697073c7b05f880001169f3b",
+                                "sku_image_url": "//qimg.xiaohongshu.com/arkgoods/104103ng31rjgadhjim06buua2bh00000000000892k35m?itemId=697073c7b05f880001169f3b&imageView2/1/w/320/h/427/q/90.jpeg",
+                                "sku_name": "【直播间专拍】15.9下单备注编码～2单飞",
+                                "sku_pick_status": 1,
+                                "sku_quantity": 4,
+                                "sku_sold_price": 1590,
+                                "sku_specification": "",
+                                "sku_tag": 0,
+                                "specification": ""
+                            }
+                        ],
+                        "user_info":
+                        {
+                            "address_token": "新疆维吾尔自治区 乌鲁木齐市 天山区 解放北路街道 ***",
+                            "city": "乌鲁木齐市",
+                            "district": "天山区",
+                            "name": "毛*",
+                            "nick_name": "毛咕噜🍓",
+                            "phone": "177***7112",
+                            "province": "新疆维吾尔自治区",
+                            "street_token": "****",
+                            "town": "解放北路街道",
+                            "user_id": "589944d682ec392088902f69"
+                        }
+                    }
+                ]
+            },
+            {
+                "id": "137790013397646390",
+                "merged_buyer_remark": "776",
+                "merged_seller_remark": "",
+                "seller_id": "66156c6aaeebf800015614ca",
+                "user_info":
+                {
+                    "address_token": "新疆维吾尔自治区 乌鲁木齐市 天山区 解放北路街道 ***",
+                    "city": "乌鲁木齐市",
+                    "district": "天山区",
+                    "name": "毛*",
+                    "phone": "177***7112",
+                    "province": "新疆维吾尔自治区",
+                    "street_token": "****",
+                    "town": "解放北路街道",
+                    "user_id": "589944d682ec392088902f69"
+                },
+                "work_order_detail":
+                [
+                    {
+                        "abnormal_list":
+                        [],
+                        "after_sale_tip": "",
+                        "buyer_remark": "776",
+                        "logistics_type": 7,
+                        "order_id": "P786025846146120741",
+                        "order_status": 4,
+                        "order_tag_info_list":
+                        [],
+                        "order_tag_list":
+                        [
+                            "BANK_ASSET_CUSTODY"
+                        ],
+                        "order_time": 1770473846000,
+                        "paid_time": 1770473857000,
+                        "promise_last_ship_time": 1770646657000,
+                        "skus":
+                        [
+                            {
+                                "after_sale_status_desc": "无售后",
+                                "child_skus":
+                                [],
+                                "composite_flag": false,
+                                "delivery_time_info":
+                                {
+                                    "good_mode": 1,
+                                    "time_config_id": 3,
+                                    "time_config_version": 1,
+                                    "time_type": 4,
+                                    "value": "48"
+                                },
+                                "display_name": "其他 【直播间专拍】17.9下单备注编码 2单飞",
+                                "first_after_sale_status": 1,
+                                "second_after_sale_status": -1,
+                                "sku_after_sale_status": 1,
+                                "sku_id": "68ef98ff3f741f00016a02a4",
+                                "sku_image_url": "//qimg.xiaohongshu.com/arkgoods/104103ng31pva9tj8g076buua2bh00000000000a2vf85q?itemId=68ef98ff3f741f00016a02a4&imageView2/1/w/320/h/320/q/90.jpeg",
+                                "sku_name": "其他 【直播间专拍】17.9下单备注编码 2单飞",
+                                "sku_pick_status": 1,
+                                "sku_quantity": 2,
+                                "sku_sold_price": 1790,
+                                "sku_specification": "",
+                                "sku_tag": 0,
+                                "specification": ""
+                            }
+                        ],
+                        "user_info":
+                        {
+                            "address_token": "新疆维吾尔自治区 乌鲁木齐市 天山区 解放北路街道 ***",
+                            "city": "乌鲁木齐市",
+                            "district": "天山区",
+                            "name": "毛*",
+                            "nick_name": "毛咕噜🍓",
+                            "phone": "177***7112",
+                            "province": "新疆维吾尔自治区",
+                            "street_token": "****",
+                            "town": "解放北路街道",
+                            "user_id": "589944d682ec392088902f69"
+                        }
+                    }
+                ]
+            },
+            {
+                "id": "137790020847970780",
+                "merged_buyer_remark": "784",
+                "merged_seller_remark": "",
+                "seller_id": "66156c6aaeebf800015614ca",
+                "user_info":
+                {
+                    "address_token": "新疆维吾尔自治区 乌鲁木齐市 天山区 解放北路街道 ***",
+                    "city": "乌鲁木齐市",
+                    "district": "天山区",
+                    "name": "毛*",
+                    "phone": "177***7112",
+                    "province": "新疆维吾尔自治区",
+                    "street_token": "****",
+                    "town": "解放北路街道",
+                    "user_id": "589944d682ec392088902f69"
+                },
+                "work_order_detail":
+                [
+                    {
+                        "abnormal_list":
+                        [],
+                        "after_sale_tip": "",
+                        "buyer_remark": "784",
+                        "logistics_type": 7,
+                        "order_id": "P786026294348120721",
+                        "order_status": 4,
+                        "order_tag_info_list":
+                        [],
+                        "order_tag_list":
+                        [
+                            "BANK_ASSET_CUSTODY"
+                        ],
+                        "order_time": 1770474294000,
+                        "paid_time": 1770474302000,
+                        "promise_last_ship_time": 1770647102000,
+                        "skus":
+                        [
+                            {
+                                "after_sale_status_desc": "无售后",
+                                "child_skus":
+                                [],
+                                "composite_flag": false,
+                                "delivery_time_info":
+                                {
+                                    "good_mode": 1,
+                                    "time_config_id": 3,
+                                    "time_config_version": 1,
+                                    "time_type": 4,
+                                    "value": "48"
+                                },
+                                "display_name": "【直播间专拍】15.9下单备注编码～2单飞",
+                                "first_after_sale_status": 1,
+                                "second_after_sale_status": -1,
+                                "sku_after_sale_status": 1,
+                                "sku_id": "697073c7b05f880001169f3b",
+                                "sku_image_url": "//qimg.xiaohongshu.com/arkgoods/104103ng31rjgadhjim06buua2bh00000000000892k35m?itemId=697073c7b05f880001169f3b&imageView2/1/w/320/h/427/q/90.jpeg",
+                                "sku_name": "【直播间专拍】15.9下单备注编码～2单飞",
+                                "sku_pick_status": 1,
+                                "sku_quantity": 2,
+                                "sku_sold_price": 1590,
+                                "sku_specification": "",
+                                "sku_tag": 0,
+                                "specification": ""
+                            }
+                        ],
+                        "user_info":
+                        {
+                            "address_token": "新疆维吾尔自治区 乌鲁木齐市 天山区 解放北路街道 ***",
+                            "city": "乌鲁木齐市",
+                            "district": "天山区",
+                            "name": "毛*",
+                            "nick_name": "毛咕噜🍓",
+                            "phone": "177***7112",
+                            "province": "新疆维吾尔自治区",
+                            "street_token": "****",
+                            "town": "解放北路街道",
+                            "user_id": "589944d682ec392088902f69"
+                        }
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "user_info":
+        {
+            "address_token": "广东省 广州市 海珠区 南石头街道 ***",
+            "city": "广州市",
+            "district": "海珠区",
+            "name": "陆*",
+            "phone": "181***3155",
+            "province": "广东省",
+            "street_token": "****",
+            "town": "南石头街道",
+            "user_id": "56a0afd684edcd123299cde1"
+        },
+        "work_orders":
+        [
+            {
+                "id": "137790025428070952",
+                "merged_buyer_remark": "790",
+                "merged_seller_remark": "",
+                "seller_id": "66156c6aaeebf800015614ca",
+                "user_info":
+                {
+                    "address_token": "广东省 广州市 海珠区 南石头街道 ***",
+                    "city": "广州市",
+                    "district": "海珠区",
+                    "name": "陆*",
+                    "phone": "181***3155",
+                    "province": "广东省",
+                    "street_token": "****",
+                    "town": "南石头街道",
+                    "user_id": "56a0afd684edcd123299cde1"
+                },
+                "work_order_detail":
+                [
+                    {
+                        "abnormal_list":
+                        [],
+                        "after_sale_tip": "",
+                        "buyer_remark": "790",
+                        "logistics_type": 7,
+                        "order_id": "P786026573320208791",
+                        "order_status": 4,
+                        "order_tag_info_list":
+                        [],
+                        "order_tag_list":
+                        [
+                            "BANK_ASSET_CUSTODY"
+                        ],
+                        "order_time": 1770474573000,
+                        "paid_time": 1770474575000,
+                        "promise_last_ship_time": 1770647375000,
+                        "skus":
+                        [
+                            {
+                                "after_sale_status_desc": "无售后",
+                                "child_skus":
+                                [],
+                                "composite_flag": false,
+                                "delivery_time_info":
+                                {
+                                    "good_mode": 1,
+                                    "time_config_id": 3,
+                                    "time_config_version": 1,
+                                    "time_type": 4,
+                                    "value": "48"
+                                },
+                                "display_name": "其他 【直播间专拍】13.9 下单备注编码2单飞",
+                                "first_after_sale_status": 1,
+                                "second_after_sale_status": -1,
+                                "sku_after_sale_status": 1,
+                                "sku_id": "6762b0276a9b620001202c47",
+                                "sku_image_url": "//qimg.xiaohongshu.com/arkgoods/104100ao31bi24dbs100mbuua2bh00000000000d8ie7is?itemId=6762b0276a9b620001202c47&imageView2/1/w/320/h/427/q/90.jpeg",
+                                "sku_name": "其他 【直播间专拍】13.9 下单备注编码2单飞",
+                                "sku_pick_status": 1,
+                                "sku_quantity": 1,
+                                "sku_sold_price": 1390,
+                                "sku_specification": "",
+                                "sku_tag": 0,
+                                "specification": ""
+                            }
+                        ],
+                        "user_info":
+                        {
+                            "address_token": "广东省 广州市 海珠区 南石头街道 ***",
+                            "city": "广州市",
+                            "district": "海珠区",
+                            "name": "陆*",
+                            "nick_name": "棠梨煎雪",
+                            "phone": "181***3155",
+                            "province": "广东省",
+                            "street_token": "****",
+                            "town": "南石头街道",
+                            "user_id": "56a0afd684edcd123299cde1"
+                        }
+                    }
+                ]
+            },
+            {
+                "id": "137790030177749684",
+                "merged_buyer_remark": "796",
+                "merged_seller_remark": "",
+                "seller_id": "66156c6aaeebf800015614ca",
+                "user_info":
+                {
+                    "address_token": "广东省 广州市 海珠区 南石头街道 ***",
+                    "city": "广州市",
+                    "district": "海珠区",
+                    "name": "陆*",
+                    "phone": "181***3155",
+                    "province": "广东省",
+                    "street_token": "****",
+                    "town": "南石头街道",
+                    "user_id": "56a0afd684edcd123299cde1"
+                },
+                "work_order_detail":
+                [
+                    {
+                        "abnormal_list":
+                        [],
+                        "after_sale_tip": "",
+                        "buyer_remark": "796",
+                        "logistics_type": 7,
+                        "order_id": "P786026856028208151",
+                        "order_status": 4,
+                        "order_tag_info_list":
+                        [],
+                        "order_tag_list":
+                        [
+                            "BANK_ASSET_CUSTODY"
+                        ],
+                        "order_time": 1770474856000,
+                        "paid_time": 1770474857000,
+                        "promise_last_ship_time": 1770647657000,
+                        "skus":
+                        [
+                            {
+                                "after_sale_status_desc": "无售后",
+                                "child_skus":
+                                [],
+                                "composite_flag": false,
+                                "delivery_time_info":
+                                {
+                                    "good_mode": 1,
+                                    "time_config_id": 3,
+                                    "time_config_version": 1,
+                                    "time_type": 4,
+                                    "value": "48"
+                                },
+                                "display_name": "【直播间专拍】15.9下单备注编码～2单飞",
+                                "first_after_sale_status": 1,
+                                "second_after_sale_status": -1,
+                                "sku_after_sale_status": 1,
+                                "sku_id": "697073c7b05f880001169f3b",
+                                "sku_image_url": "//qimg.xiaohongshu.com/arkgoods/104103ng31rjgadhjim06buua2bh00000000000892k35m?itemId=697073c7b05f880001169f3b&imageView2/1/w/320/h/427/q/90.jpeg",
+                                "sku_name": "【直播间专拍】15.9下单备注编码～2单飞",
+                                "sku_pick_status": 1,
+                                "sku_quantity": 1,
+                                "sku_sold_price": 1590,
+                                "sku_specification": "",
+                                "sku_tag": 0,
+                                "specification": ""
+                            }
+                        ],
+                        "user_info":
+                        {
+                            "address_token": "广东省 广州市 海珠区 南石头街道 ***",
+                            "city": "广州市",
+                            "district": "海珠区",
+                            "name": "陆*",
+                            "nick_name": "棠梨煎雪",
+                            "phone": "181***3155",
+                            "province": "广东省",
+                            "street_token": "****",
+                            "town": "南石头街道",
+                            "user_id": "56a0afd684edcd123299cde1"
+                        }
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "user_info":
+        {
+            "address_token": "福建省 漳州市 龙海区 角美镇 ***",
+            "city": "漳州市",
+            "district": "龙海区",
+            "name": "小*",
+            "phone": "180***2212",
+            "province": "福建省",
+            "street_token": "****",
+            "town": "角美镇",
+            "user_id": "5d34252f00000000100362b9"
+        },
+        "work_orders":
+        [
+            {
+                "id": "137785805422502638",
+                "merged_buyer_remark": "235、246、270、309、391、418、434、\n贈：335、350、445",
+                "merged_seller_remark": "",
+                "seller_id": "66156c6aaeebf800015614ca",
+                "user_info":
+                {
+                    "address_token": "福建省 漳州市 龙海区 角美镇 ***",
+                    "city": "漳州市",
+                    "district": "龙海区",
+                    "name": "小*",
+                    "phone": "180***2212",
+                    "province": "福建省",
+                    "street_token": "****",
+                    "town": "角美镇",
+                    "user_id": "5d34252f00000000100362b9"
+                },
+                "work_order_detail":
+                [
+                    {
+                        "abnormal_list":
+                        [],
+                        "after_sale_tip": "",
+                        "buyer_remark": "235、246、270、309、391、418、434、\n贈：335、350、445\n",
+                        "logistics_type": 7,
+                        "order_id": "P785775029616125191",
+                        "order_status": 4,
+                        "order_tag_info_list":
+                        [],
+                        "order_tag_list":
+                        [
+                            "BANK_ASSET_CUSTODY",
+                            "CONSULT"
+                        ],
+                        "order_time": 1770223029000,
+                        "paid_time": 1770223043000,
+                        "promise_last_ship_time": 1773071999000,
+                        "skus":
+                        [
+                            {
+                                "after_sale_status_desc": "无售后",
+                                "child_skus":
+                                [],
+                                "composite_flag": false,
+                                "delivery_time_info":
+                                {
+                                    "good_mode": 1,
+                                    "time_config_id": 3,
+                                    "time_config_version": 1,
+                                    "time_type": 4,
+                                    "value": "48"
+                                },
+                                "display_name": "其他 【直播间专拍】19.9下单备注编码 2单飞",
+                                "first_after_sale_status": 1,
+                                "second_after_sale_status": -1,
+                                "sku_after_sale_status": 1,
+                                "sku_id": "678cf44020a16b0001398c78",
+                                "sku_image_url": "//qimg.xiaohongshu.com/arkgoods/104103ng31craad67gm7mbuua2bh00000000000amef1qe?itemId=678cf44020a16b0001398c78&imageView2/1/w/320/h/427/q/90.jpeg",
+                                "sku_name": "其他 【直播间专拍】19.9下单备注编码 2单飞",
+                                "sku_pick_status": 1,
+                                "sku_quantity": 1,
+                                "sku_sold_price": 1990,
+                                "sku_specification": "",
+                                "sku_tag": 0,
+                                "specification": ""
+                            },
+                            {
+                                "after_sale_status_desc": "无售后",
+                                "child_skus":
+                                [],
+                                "composite_flag": false,
+                                "delivery_time_info":
+                                {
+                                    "good_mode": 1,
+                                    "time_config_id": 3,
+                                    "time_config_version": 1,
+                                    "time_type": 4,
+                                    "value": "48"
+                                },
+                                "display_name": "【直播间专拍】15.9下单备注编码～2单飞",
+                                "first_after_sale_status": 1,
+                                "second_after_sale_status": -1,
+                                "sku_after_sale_status": 1,
+                                "sku_id": "697073c7b05f880001169f3b",
+                                "sku_image_url": "//qimg.xiaohongshu.com/arkgoods/104103ng31rjgadhjim06buua2bh00000000000892k35m?itemId=697073c7b05f880001169f3b&imageView2/1/w/320/h/427/q/90.jpeg",
+                                "sku_name": "【直播间专拍】15.9下单备注编码～2单飞",
+                                "sku_pick_status": 1,
+                                "sku_quantity": 1,
+                                "sku_sold_price": 1590,
+                                "sku_specification": "",
+                                "sku_tag": 0,
+                                "specification": ""
+                            },
+                            {
+                                "after_sale_status_desc": "无售后",
+                                "child_skus":
+                                [],
+                                "composite_flag": false,
+                                "delivery_time_info":
+                                {
+                                    "good_mode": 1,
+                                    "time_config_id": 3,
+                                    "time_config_version": 1,
+                                    "time_type": 4,
+                                    "value": "48"
+                                },
+                                "display_name": "其他 【直播间专拍】16.9下单备注编码 2单飞",
+                                "first_after_sale_status": 1,
+                                "second_after_sale_status": -1,
+                                "sku_after_sale_status": 1,
+                                "sku_id": "6762b0d367b3ca00012c5e7d",
+                                "sku_image_url": "//qimg.xiaohongshu.com/arkgoods/104100ao31bi24dbs1036buua2bh00000000000an2lm9u?itemId=6762b0d367b3ca00012c5e7d&imageView2/1/w/320/h/427/q/90.jpeg",
+                                "sku_name": "其他 【直播间专拍】16.9下单备注编码 2单飞",
+                                "sku_pick_status": 1,
+                                "sku_quantity": 3,
+                                "sku_sold_price": 1690,
+                                "sku_specification": "",
+                                "sku_tag": 0,
+                                "specification": ""
+                            },
+                            {
+                                "after_sale_status_desc": "无售后",
+                                "child_skus":
+                                [],
+                                "composite_flag": false,
+                                "delivery_time_info":
+                                {
+                                    "good_mode": 1,
+                                    "time_config_id": 3,
+                                    "time_config_version": 1,
+                                    "time_type": 4,
+                                    "value": "48"
+                                },
+                                "display_name": "其他 【直播间专拍】17.9下单备注编码 2单飞",
+                                "first_after_sale_status": 1,
+                                "second_after_sale_status": -1,
+                                "sku_after_sale_status": 1,
+                                "sku_id": "68ef98ff3f741f00016a02a4",
+                                "sku_image_url": "//qimg.xiaohongshu.com/arkgoods/104103ng31pva9tj8g076buua2bh00000000000a2vf85q?itemId=68ef98ff3f741f00016a02a4&imageView2/1/w/320/h/320/q/90.jpeg",
+                                "sku_name": "其他 【直播间专拍】17.9下单备注编码 2单飞",
+                                "sku_pick_status": 1,
+                                "sku_quantity": 1,
+                                "sku_sold_price": 1790,
+                                "sku_specification": "",
+                                "sku_tag": 0,
+                                "specification": ""
+                            },
+                            {
+                                "after_sale_status_desc": "无售后",
+                                "child_skus":
+                                [],
+                                "composite_flag": false,
+                                "delivery_time_info":
+                                {
+                                    "good_mode": 1,
+                                    "time_config_id": 3,
+                                    "time_config_version": 1,
+                                    "time_type": 4,
+                                    "value": "48"
+                                },
+                                "display_name": "其他 【直播间专拍】13.9 下单备注编码2单飞",
+                                "first_after_sale_status": 1,
+                                "second_after_sale_status": -1,
+                                "sku_after_sale_status": 1,
+                                "sku_id": "6762b0276a9b620001202c47",
+                                "sku_image_url": "//qimg.xiaohongshu.com/arkgoods/104100ao31bi24dbs100mbuua2bh00000000000d8ie7is?itemId=6762b0276a9b620001202c47&imageView2/1/w/320/h/427/q/90.jpeg",
+                                "sku_name": "其他 【直播间专拍】13.9 下单备注编码2单飞",
+                                "sku_pick_status": 1,
+                                "sku_quantity": 1,
+                                "sku_sold_price": 1390,
+                                "sku_specification": "",
+                                "sku_tag": 0,
+                                "specification": ""
+                            }
+                        ],
+                        "user_info":
+                        {
+                            "address_token": "福建省 漳州市 龙海区 角美镇 ***",
+                            "city": "漳州市",
+                            "district": "龙海区",
+                            "name": "小*",
+                            "nick_name": "小莞🐈🌸",
+                            "phone": "180***2212",
+                            "province": "福建省",
+                            "street_token": "****",
+                            "town": "角美镇",
+                            "user_id": "5d34252f00000000100362b9"
+                        }
+                    }
+                ]
+            },
+            {
+                "id": "137787178907001891",
+                "merged_buyer_remark": "543、549、553、571、587、612",
+                "merged_seller_remark": "",
+                "seller_id": "66156c6aaeebf800015614ca",
+                "user_info":
+                {
+                    "address_token": "福建省 漳州市 龙海区 角美镇 ***",
+                    "city": "漳州市",
+                    "district": "龙海区",
+                    "name": "小*",
+                    "phone": "180***2212",
+                    "province": "福建省",
+                    "street_token": "****",
+                    "town": "角美镇",
+                    "user_id": "5d34252f00000000100362b9"
+                },
+                "work_order_detail":
+                [
+                    {
+                        "abnormal_list":
+                        [],
+                        "after_sale_tip": "",
+                        "buyer_remark": "543、549、553、571、587、612",
+                        "logistics_type": 7,
+                        "order_id": "P785856896260125891",
+                        "order_status": 4,
+                        "order_tag_info_list":
+                        [],
+                        "order_tag_list":
+                        [
+                            "BANK_ASSET_CUSTODY",
+                            "CONSULT"
+                        ],
+                        "order_time": 1770304896000,
+                        "paid_time": 1770304909000,
+                        "promise_last_ship_time": 1773071999000,
+                        "skus":
+                        [
+                            {
+                                "after_sale_status_desc": "无售后",
+                                "child_skus":
+                                [],
+                                "composite_flag": false,
+                                "delivery_time_info":
+                                {
+                                    "good_mode": 1,
+                                    "time_config_id": 3,
+                                    "time_config_version": 1,
+                                    "time_type": 4,
+                                    "value": "48"
+                                },
+                                "display_name": "其他 【直播间专拍】19.9下单备注编码 2单飞",
+                                "first_after_sale_status": 1,
+                                "second_after_sale_status": -1,
+                                "sku_after_sale_status": 1,
+                                "sku_id": "678cf44020a16b0001398c78",
+                                "sku_image_url": "//qimg.xiaohongshu.com/arkgoods/104103ng31craad67gm7mbuua2bh00000000000amef1qe?itemId=678cf44020a16b0001398c78&imageView2/1/w/320/h/427/q/90.jpeg",
+                                "sku_name": "其他 【直播间专拍】19.9下单备注编码 2单飞",
+                                "sku_pick_status": 1,
+                                "sku_quantity": 3,
+                                "sku_sold_price": 1990,
+                                "sku_specification": "",
+                                "sku_tag": 0,
+                                "specification": ""
+                            },
+                            {
+                                "after_sale_status_desc": "无售后",
+                                "child_skus":
+                                [],
+                                "composite_flag": false,
+                                "delivery_time_info":
+                                {
+                                    "good_mode": 1,
+                                    "time_config_id": 3,
+                                    "time_config_version": 1,
+                                    "time_type": 4,
+                                    "value": "48"
+                                },
+                                "display_name": "【直播间专拍】15.9下单备注编码～2单飞",
+                                "first_after_sale_status": 1,
+                                "second_after_sale_status": -1,
+                                "sku_after_sale_status": 1,
+                                "sku_id": "697073c7b05f880001169f3b",
+                                "sku_image_url": "//qimg.xiaohongshu.com/arkgoods/104103ng31rjgadhjim06buua2bh00000000000892k35m?itemId=697073c7b05f880001169f3b&imageView2/1/w/320/h/427/q/90.jpeg",
+                                "sku_name": "【直播间专拍】15.9下单备注编码～2单飞",
+                                "sku_pick_status": 1,
+                                "sku_quantity": 1,
+                                "sku_sold_price": 1590,
+                                "sku_specification": "",
+                                "sku_tag": 0,
+                                "specification": ""
+                            },
+                            {
+                                "after_sale_status_desc": "无售后",
+                                "child_skus":
+                                [],
+                                "composite_flag": false,
+                                "delivery_time_info":
+                                {
+                                    "good_mode": 1,
+                                    "time_config_id": 3,
+                                    "time_config_version": 1,
+                                    "time_type": 4,
+                                    "value": "48"
+                                },
+                                "display_name": "其他 【直播间专拍】16.9下单备注编码 2单飞",
+                                "first_after_sale_status": 1,
+                                "second_after_sale_status": -1,
+                                "sku_after_sale_status": 1,
+                                "sku_id": "6762b0d367b3ca00012c5e7d",
+                                "sku_image_url": "//qimg.xiaohongshu.com/arkgoods/104100ao31bi24dbs1036buua2bh00000000000an2lm9u?itemId=6762b0d367b3ca00012c5e7d&imageView2/1/w/320/h/427/q/90.jpeg",
+                                "sku_name": "其他 【直播间专拍】16.9下单备注编码 2单飞",
+                                "sku_pick_status": 1,
+                                "sku_quantity": 1,
+                                "sku_sold_price": 1690,
+                                "sku_specification": "",
+                                "sku_tag": 0,
+                                "specification": ""
+                            },
+                            {
+                                "after_sale_status_desc": "无售后",
+                                "child_skus":
+                                [],
+                                "composite_flag": false,
+                                "delivery_time_info":
+                                {
+                                    "good_mode": 1,
+                                    "time_config_id": 3,
+                                    "time_config_version": 1,
+                                    "time_type": 4,
+                                    "value": "48"
+                                },
+                                "display_name": "其他 【直播间专拍】13.9 下单备注编码2单飞",
+                                "first_after_sale_status": 1,
+                                "second_after_sale_status": -1,
+                                "sku_after_sale_status": 1,
+                                "sku_id": "6762b0276a9b620001202c47",
+                                "sku_image_url": "//qimg.xiaohongshu.com/arkgoods/104100ao31bi24dbs100mbuua2bh00000000000d8ie7is?itemId=6762b0276a9b620001202c47&imageView2/1/w/320/h/427/q/90.jpeg",
+                                "sku_name": "其他 【直播间专拍】13.9 下单备注编码2单飞",
+                                "sku_pick_status": 1,
+                                "sku_quantity": 1,
+                                "sku_sold_price": 1390,
+                                "sku_specification": "",
+                                "sku_tag": 0,
+                                "specification": ""
+                            }
+                        ],
+                        "user_info":
+                        {
+                            "address_token": "福建省 漳州市 龙海区 角美镇 ***",
+                            "city": "漳州市",
+                            "district": "龙海区",
+                            "name": "小*",
+                            "nick_name": "小莞🐈🌸",
+                            "phone": "180***2212",
+                            "province": "福建省",
+                            "street_token": "****",
+                            "town": "角美镇",
+                            "user_id": "5d34252f00000000100362b9"
+                        }
+                    }
+                ]
+            },
+            {
+                "id": "137790054686953842",
+                "merged_buyer_remark": "688、689、718、723、733、751、767、789、803",
+                "merged_seller_remark": "",
+                "seller_id": "66156c6aaeebf800015614ca",
+                "user_info":
+                {
+                    "address_token": "福建省 漳州市 龙海区 角美镇 ***",
+                    "city": "漳州市",
+                    "district": "龙海区",
+                    "name": "小*",
+                    "phone": "180***2212",
+                    "province": "福建省",
+                    "street_token": "****",
+                    "town": "角美镇",
+                    "user_id": "5d34252f00000000100362b9"
+                },
+                "work_order_detail":
+                [
+                    {
+                        "abnormal_list":
+                        [],
+                        "after_sale_tip": "",
+                        "buyer_remark": "688、689、718、723、733、751、767、789、803",
+                        "logistics_type": 7,
+                        "order_id": "P786028312992125471",
+                        "order_status": 4,
+                        "order_tag_info_list":
+                        [],
+                        "order_tag_list":
+                        [
+                            "BANK_ASSET_CUSTODY",
+                            "CONSULT"
+                        ],
+                        "order_time": 1770476313000,
+                        "paid_time": 1770476318000,
+                        "promise_last_ship_time": 1773244799000,
+                        "skus":
+                        [
+                            {
+                                "after_sale_status_desc": "无售后",
+                                "child_skus":
+                                [],
+                                "composite_flag": false,
+                                "delivery_time_info":
+                                {
+                                    "good_mode": 1,
+                                    "time_config_id": 3,
+                                    "time_config_version": 1,
+                                    "time_type": 4,
+                                    "value": "48"
+                                },
+                                "display_name": "【直播间专拍】15.9下单备注编码～2单飞",
+                                "first_after_sale_status": 1,
+                                "second_after_sale_status": -1,
+                                "sku_after_sale_status": 1,
+                                "sku_id": "697073c7b05f880001169f3b",
+                                "sku_image_url": "//qimg.xiaohongshu.com/arkgoods/104103ng31rjgadhjim06buua2bh00000000000892k35m?itemId=697073c7b05f880001169f3b&imageView2/1/w/320/h/427/q/90.jpeg",
+                                "sku_name": "【直播间专拍】15.9下单备注编码～2单飞",
+                                "sku_pick_status": 1,
+                                "sku_quantity": 2,
+                                "sku_sold_price": 1590,
+                                "sku_specification": "",
+                                "sku_tag": 0,
+                                "specification": ""
+                            },
+                            {
+                                "after_sale_status_desc": "无售后",
+                                "child_skus":
+                                [],
+                                "composite_flag": false,
+                                "delivery_time_info":
+                                {
+                                    "good_mode": 1,
+                                    "time_config_id": 3,
+                                    "time_config_version": 1,
+                                    "time_type": 4,
+                                    "value": "48"
+                                },
+                                "display_name": "其他 【直播间专拍】16.9下单备注编码 2单飞",
+                                "first_after_sale_status": 1,
+                                "second_after_sale_status": -1,
+                                "sku_after_sale_status": 1,
+                                "sku_id": "6762b0d367b3ca00012c5e7d",
+                                "sku_image_url": "//qimg.xiaohongshu.com/arkgoods/104100ao31bi24dbs1036buua2bh00000000000an2lm9u?itemId=6762b0d367b3ca00012c5e7d&imageView2/1/w/320/h/427/q/90.jpeg",
+                                "sku_name": "其他 【直播间专拍】16.9下单备注编码 2单飞",
+                                "sku_pick_status": 1,
+                                "sku_quantity": 1,
+                                "sku_sold_price": 1690,
+                                "sku_specification": "",
+                                "sku_tag": 0,
+                                "specification": ""
+                            },
+                            {
+                                "after_sale_status_desc": "无售后",
+                                "child_skus":
+                                [],
+                                "composite_flag": false,
+                                "delivery_time_info":
+                                {
+                                    "good_mode": 1,
+                                    "time_config_id": 3,
+                                    "time_config_version": 1,
+                                    "time_type": 4,
+                                    "value": "48"
+                                },
+                                "display_name": "其他 【直播间专拍】17.9下单备注编码 2单飞",
+                                "first_after_sale_status": 1,
+                                "second_after_sale_status": -1,
+                                "sku_after_sale_status": 1,
+                                "sku_id": "68ef98ff3f741f00016a02a4",
+                                "sku_image_url": "//qimg.xiaohongshu.com/arkgoods/104103ng31pva9tj8g076buua2bh00000000000a2vf85q?itemId=68ef98ff3f741f00016a02a4&imageView2/1/w/320/h/320/q/90.jpeg",
+                                "sku_name": "其他 【直播间专拍】17.9下单备注编码 2单飞",
+                                "sku_pick_status": 1,
+                                "sku_quantity": 3,
+                                "sku_sold_price": 1790,
+                                "sku_specification": "",
+                                "sku_tag": 0,
+                                "specification": ""
+                            },
+                            {
+                                "after_sale_status_desc": "无售后",
+                                "child_skus":
+                                [],
+                                "composite_flag": false,
+                                "delivery_time_info":
+                                {
+                                    "good_mode": 1,
+                                    "time_config_id": 3,
+                                    "time_config_version": 1,
+                                    "time_type": 4,
+                                    "value": "48"
+                                },
+                                "display_name": "其他 【直播间专拍】9.9 下单备注编码 2单飞",
+                                "first_after_sale_status": 1,
+                                "second_after_sale_status": -1,
+                                "sku_after_sale_status": 1,
+                                "sku_id": "66dc5a6eb39d0f00012a16a5",
+                                "sku_image_url": "//qimg.xiaohongshu.com/arkgoods/104100ao317ersnjn440mbuua2bh00000000000beqp8rc?itemId=66dc5a6eb39d0f00012a16a5&imageView2/1/w/320/h/320/q/90.jpeg",
+                                "sku_name": "其他 【直播间专拍】9.9 下单备注编码 2单飞",
+                                "sku_pick_status": 1,
+                                "sku_quantity": 2,
+                                "sku_sold_price": 990,
+                                "sku_specification": "",
+                                "sku_tag": 0,
+                                "specification": ""
+                            },
+                            {
+                                "after_sale_status_desc": "无售后",
+                                "child_skus":
+                                [],
+                                "composite_flag": false,
+                                "delivery_time_info":
+                                {
+                                    "good_mode": 1,
+                                    "time_config_id": 3,
+                                    "time_config_version": 1,
+                                    "time_type": 4,
+                                    "value": "48"
+                                },
+                                "display_name": "其他 【直播间专拍】13.9 下单备注编码2单飞",
+                                "first_after_sale_status": 1,
+                                "second_after_sale_status": -1,
+                                "sku_after_sale_status": 1,
+                                "sku_id": "6762b0276a9b620001202c47",
+                                "sku_image_url": "//qimg.xiaohongshu.com/arkgoods/104100ao31bi24dbs100mbuua2bh00000000000d8ie7is?itemId=6762b0276a9b620001202c47&imageView2/1/w/320/h/427/q/90.jpeg",
+                                "sku_name": "其他 【直播间专拍】13.9 下单备注编码2单飞",
+                                "sku_pick_status": 1,
+                                "sku_quantity": 1,
+                                "sku_sold_price": 1390,
+                                "sku_specification": "",
+                                "sku_tag": 0,
+                                "specification": ""
+                            }
+                        ],
+                        "user_info":
+                        {
+                            "address_token": "福建省 漳州市 龙海区 角美镇 ***",
+                            "city": "漳州市",
+                            "district": "龙海区",
+                            "name": "小*",
+                            "nick_name": "小莞🐈🌸",
+                            "phone": "180***2212",
+                            "province": "福建省",
+                            "street_token": "****",
+                            "town": "角美镇",
+                            "user_id": "5d34252f00000000100362b9"
+                        }
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "user_info":
+        {
+            "address_token": "河北省 唐山市 路北区 韩城镇 ***",
+            "city": "唐山市",
+            "district": "路北区",
+            "name": "琳*",
+            "phone": "177***1075",
+            "province": "河北省",
+            "street_token": "****",
+            "town": "韩城镇",
+            "user_id": "5ca07ad00000000016014741"
+        },
+        "work_orders":
+        [
+            {
+                "id": "137784170751679767",
+                "merged_buyer_remark": "140",
+                "merged_seller_remark": "",
+                "seller_id": "66156c6aaeebf800015614ca",
+                "user_info":
+                {
+                    "address_token": "河北省 唐山市 路北区 韩城镇 ***",
+                    "city": "唐山市",
+                    "district": "路北区",
+                    "name": "琳*",
+                    "phone": "177***1075",
+                    "province": "河北省",
+                    "street_token": "****",
+                    "town": "韩城镇",
+                    "user_id": "5ca07ad00000000016014741"
+                },
+                "work_order_detail":
+                [
+                    {
+                        "abnormal_list":
+                        [],
+                        "after_sale_tip": "",
+                        "buyer_remark": "140",
+                        "logistics_type": 7,
+                        "order_id": "P785677600432279471",
+                        "order_status": 4,
+                        "order_tag_info_list":
+                        [],
+                        "order_tag_list":
+                        [
+                            "BANK_ASSET_CUSTODY",
+                            "CONSULT"
+                        ],
+                        "order_time": 1770125600000,
+                        "paid_time": 1770125609000,
+                        "promise_last_ship_time": 1770739199000,
+                        "skus":
+                        [
+                            {
+                                "after_sale_status_desc": "无售后",
+                                "child_skus":
+                                [],
+                                "composite_flag": false,
+                                "delivery_time_info":
+                                {
+                                    "good_mode": 1,
+                                    "time_config_id": 3,
+                                    "time_config_version": 1,
+                                    "time_type": 4,
+                                    "value": "48"
+                                },
+                                "display_name": "其他 【直播间专拍】19.9下单备注编码 2单飞",
+                                "first_after_sale_status": 1,
+                                "second_after_sale_status": -1,
+                                "sku_after_sale_status": 1,
+                                "sku_id": "678cf44020a16b0001398c78",
+                                "sku_image_url": "//qimg.xiaohongshu.com/arkgoods/104103ng31craad67gm7mbuua2bh00000000000amef1qe?itemId=678cf44020a16b0001398c78&imageView2/1/w/320/h/427/q/90.jpeg",
+                                "sku_name": "其他 【直播间专拍】19.9下单备注编码 2单飞",
+                                "sku_pick_status": 1,
+                                "sku_quantity": 1,
+                                "sku_sold_price": 1990,
+                                "sku_specification": "",
+                                "sku_tag": 0,
+                                "specification": ""
+                            }
+                        ],
+                        "user_info":
+                        {
+                            "address_token": "河北省 唐山市 路北区 韩城镇 ***",
+                            "city": "唐山市",
+                            "district": "路北区",
+                            "name": "琳*",
+                            "nick_name": "爱琳",
+                            "phone": "177***1075",
+                            "province": "河北省",
+                            "street_token": "****",
+                            "town": "韩城镇",
+                            "user_id": "5ca07ad00000000016014741"
+                        }
+                    }
+                ]
+            },
+            {
+                "id": "137784171252250495",
+                "merged_buyer_remark": "141",
+                "merged_seller_remark": "",
+                "seller_id": "66156c6aaeebf800015614ca",
+                "user_info":
+                {
+                    "address_token": "河北省 唐山市 路北区 韩城镇 ***",
+                    "city": "唐山市",
+                    "district": "路北区",
+                    "name": "琳*",
+                    "phone": "177***1075",
+                    "province": "河北省",
+                    "street_token": "****",
+                    "town": "韩城镇",
+                    "user_id": "5ca07ad00000000016014741"
+                },
+                "work_order_detail":
+                [
+                    {
+                        "abnormal_list":
+                        [],
+                        "after_sale_tip": "",
+                        "buyer_remark": "141",
+                        "logistics_type": 7,
+                        "order_id": "P785677633182279871",
+                        "order_status": 4,
+                        "order_tag_info_list":
+                        [],
+                        "order_tag_list":
+                        [
+                            "BANK_ASSET_CUSTODY",
+                            "CONSULT"
+                        ],
+                        "order_time": 1770125633000,
+                        "paid_time": 1770125639000,
+                        "promise_last_ship_time": 1770739199000,
+                        "skus":
+                        [
+                            {
+                                "after_sale_status_desc": "无售后",
+                                "child_skus":
+                                [],
+                                "composite_flag": false,
+                                "delivery_time_info":
+                                {
+                                    "good_mode": 1,
+                                    "time_config_id": 3,
+                                    "time_config_version": 1,
+                                    "time_type": 4,
+                                    "value": "48"
+                                },
+                                "display_name": "其他 【直播间专拍】16.9下单备注编码 2单飞",
+                                "first_after_sale_status": 1,
+                                "second_after_sale_status": -1,
+                                "sku_after_sale_status": 1,
+                                "sku_id": "6762b0d367b3ca00012c5e7d",
+                                "sku_image_url": "//qimg.xiaohongshu.com/arkgoods/104100ao31bi24dbs1036buua2bh00000000000an2lm9u?itemId=6762b0d367b3ca00012c5e7d&imageView2/1/w/320/h/427/q/90.jpeg",
+                                "sku_name": "其他 【直播间专拍】16.9下单备注编码 2单飞",
+                                "sku_pick_status": 1,
+                                "sku_quantity": 1,
+                                "sku_sold_price": 1690,
+                                "sku_specification": "",
+                                "sku_tag": 0,
+                                "specification": ""
+                            }
+                        ],
+                        "user_info":
+                        {
+                            "address_token": "河北省 唐山市 路北区 韩城镇 ***",
+                            "city": "唐山市",
+                            "district": "路北区",
+                            "name": "琳*",
+                            "nick_name": "爱琳",
+                            "phone": "177***1075",
+                            "province": "河北省",
+                            "street_token": "****",
+                            "town": "韩城镇",
+                            "user_id": "5ca07ad00000000016014741"
+                        }
+                    }
+                ]
+            },
+            {
+                "id": "137785659206778779",
+                "merged_buyer_remark": "237和238",
+                "merged_seller_remark": "",
+                "seller_id": "66156c6aaeebf800015614ca",
+                "user_info":
+                {
+                    "address_token": "河北省 唐山市 路北区 韩城镇 ***",
+                    "city": "唐山市",
+                    "district": "路北区",
+                    "name": "琳*",
+                    "phone": "177***1075",
+                    "province": "河北省",
+                    "street_token": "****",
+                    "town": "韩城镇",
+                    "user_id": "5ca07ad00000000016014741"
+                },
+                "work_order_detail":
+                [
+                    {
+                        "abnormal_list":
+                        [],
+                        "after_sale_tip": "",
+                        "buyer_remark": "237和238",
+                        "logistics_type": 7,
+                        "order_id": "P785766321230279511",
+                        "order_status": 4,
+                        "order_tag_info_list":
+                        [],
+                        "order_tag_list":
+                        [
+                            "BANK_ASSET_CUSTODY",
+                            "CONSULT"
+                        ],
+                        "order_time": 1770214321000,
+                        "paid_time": 1770214328000,
+                        "promise_last_ship_time": 1770739199000,
+                        "skus":
+                        [
+                            {
+                                "after_sale_status_desc": "无售后",
+                                "child_skus":
+                                [],
+                                "composite_flag": false,
+                                "delivery_time_info":
+                                {
+                                    "good_mode": 1,
+                                    "time_config_id": 3,
+                                    "time_config_version": 1,
+                                    "time_type": 4,
+                                    "value": "48"
+                                },
+                                "display_name": "【直播间专拍】15.9下单备注编码～2单飞",
+                                "first_after_sale_status": 1,
+                                "second_after_sale_status": -1,
+                                "sku_after_sale_status": 1,
+                                "sku_id": "697073c7b05f880001169f3b",
+                                "sku_image_url": "//qimg.xiaohongshu.com/arkgoods/104103ng31rjgadhjim06buua2bh00000000000892k35m?itemId=697073c7b05f880001169f3b&imageView2/1/w/320/h/427/q/90.jpeg",
+                                "sku_name": "【直播间专拍】15.9下单备注编码～2单飞",
+                                "sku_pick_status": 1,
+                                "sku_quantity": 2,
+                                "sku_sold_price": 1590,
+                                "sku_specification": "",
+                                "sku_tag": 0,
+                                "specification": ""
+                            }
+                        ],
+                        "user_info":
+                        {
+                            "address_token": "河北省 唐山市 路北区 韩城镇 ***",
+                            "city": "唐山市",
+                            "district": "路北区",
+                            "name": "琳*",
+                            "nick_name": "爱琳",
+                            "phone": "177***1075",
+                            "province": "河北省",
+                            "street_token": "****",
+                            "town": "韩城镇",
+                            "user_id": "5ca07ad00000000016014741"
+                        }
+                    }
+                ]
+            },
+            {
+                "id": "137785668269406544",
+                "merged_buyer_remark": "315",
+                "merged_seller_remark": "342宠",
+                "seller_id": "66156c6aaeebf800015614ca",
+                "user_info":
+                {
+                    "address_token": "河北省 唐山市 路北区 韩城镇 ***",
+                    "city": "唐山市",
+                    "district": "路北区",
+                    "name": "琳*",
+                    "phone": "177***1075",
+                    "province": "河北省",
+                    "street_token": "****",
+                    "town": "韩城镇",
+                    "user_id": "5ca07ad00000000016014741"
+                },
+                "work_order_detail":
+                [
+                    {
+                        "abnormal_list":
+                        [],
+                        "after_sale_tip": "",
+                        "buyer_remark": "315",
+                        "logistics_type": 7,
+                        "order_id": "P785766861176279371",
+                        "order_status": 4,
+                        "order_tag_info_list":
+                        [],
+                        "order_tag_list":
+                        [
+                            "BANK_ASSET_CUSTODY",
+                            "CONSULT"
+                        ],
+                        "order_time": 1770214861000,
+                        "paid_time": 1770214868000,
+                        "promise_last_ship_time": 1770739199000,
+                        "seller_remark":
+                        {
+                            "operator": "阿楠有个小喜多",
+                            "seller_mark_note": "342宠",
+                            "seller_mark_priority": 2,
+                            "updated_at": "1770216335967"
+                        },
+                        "skus":
+                        [
+                            {
+                                "after_sale_status_desc": "无售后",
+                                "child_skus":
+                                [],
+                                "composite_flag": false,
+                                "delivery_time_info":
+                                {
+                                    "good_mode": 1,
+                                    "time_config_id": 3,
+                                    "time_config_version": 1,
+                                    "time_type": 4,
+                                    "value": "48"
+                                },
+                                "display_name": "其他 【直播间专拍】16.9下单备注编码 2单飞",
+                                "first_after_sale_status": 1,
+                                "second_after_sale_status": -1,
+                                "sku_after_sale_status": 1,
+                                "sku_id": "6762b0d367b3ca00012c5e7d",
+                                "sku_image_url": "//qimg.xiaohongshu.com/arkgoods/104100ao31bi24dbs1036buua2bh00000000000an2lm9u?itemId=6762b0d367b3ca00012c5e7d&imageView2/1/w/320/h/427/q/90.jpeg",
+                                "sku_name": "其他 【直播间专拍】16.9下单备注编码 2单飞",
+                                "sku_pick_status": 1,
+                                "sku_quantity": 1,
+                                "sku_sold_price": 1690,
+                                "sku_specification": "",
+                                "sku_tag": 0,
+                                "specification": ""
+                            }
+                        ],
+                        "user_info":
+                        {
+                            "address_token": "河北省 唐山市 路北区 韩城镇 ***",
+                            "city": "唐山市",
+                            "district": "路北区",
+                            "name": "琳*",
+                            "nick_name": "爱琳",
+                            "phone": "177***1075",
+                            "province": "河北省",
+                            "street_token": "****",
+                            "town": "韩城镇",
+                            "user_id": "5ca07ad00000000016014741"
+                        }
+                    }
+                ]
+            },
+            {
+                "id": "137785737123099262",
+                "merged_buyer_remark": "389",
+                "merged_seller_remark": "要盒子和袋子，工具包",
+                "seller_id": "66156c6aaeebf800015614ca",
+                "user_info":
+                {
+                    "address_token": "河北省 唐山市 路北区 韩城镇 ***",
+                    "city": "唐山市",
+                    "district": "路北区",
+                    "name": "琳*",
+                    "phone": "177***1075",
+                    "province": "河北省",
+                    "street_token": "****",
+                    "town": "韩城镇",
+                    "user_id": "5ca07ad00000000016014741"
+                },
+                "work_order_detail":
+                [
+                    {
+                        "abnormal_list":
+                        [],
+                        "after_sale_tip": "",
+                        "buyer_remark": "389",
+                        "logistics_type": 7,
+                        "order_id": "P785770963769279711",
+                        "order_status": 4,
+                        "order_tag_info_list":
+                        [],
+                        "order_tag_list":
+                        [
+                            "BANK_ASSET_CUSTODY",
+                            "CONSULT"
+                        ],
+                        "order_time": 1770218963000,
+                        "paid_time": 1770218971000,
+                        "promise_last_ship_time": 1770739199000,
+                        "seller_remark":
+                        {
+                            "operator": "阿楠有个小喜多",
+                            "seller_mark_note": "要盒子和袋子，工具包",
+                            "seller_mark_priority": 2,
+                            "updated_at": "1770219100983"
+                        },
+                        "skus":
+                        [
+                            {
+                                "after_sale_status_desc": "无售后",
+                                "child_skus":
+                                [],
+                                "composite_flag": false,
+                                "delivery_time_info":
+                                {
+                                    "good_mode": 1,
+                                    "time_config_id": 3,
+                                    "time_config_version": 1,
+                                    "time_type": 4,
+                                    "value": "48"
+                                },
+                                "display_name": "其他 【直播间专拍】16.9下单备注编码 2单飞",
+                                "first_after_sale_status": 1,
+                                "second_after_sale_status": -1,
+                                "sku_after_sale_status": 1,
+                                "sku_id": "6762b0d367b3ca00012c5e7d",
+                                "sku_image_url": "//qimg.xiaohongshu.com/arkgoods/104100ao31bi24dbs1036buua2bh00000000000an2lm9u?itemId=6762b0d367b3ca00012c5e7d&imageView2/1/w/320/h/427/q/90.jpeg",
+                                "sku_name": "其他 【直播间专拍】16.9下单备注编码 2单飞",
+                                "sku_pick_status": 1,
+                                "sku_quantity": 1,
+                                "sku_sold_price": 1690,
+                                "sku_specification": "",
+                                "sku_tag": 0,
+                                "specification": ""
+                            }
+                        ],
+                        "user_info":
+                        {
+                            "address_token": "河北省 唐山市 路北区 韩城镇 ***",
+                            "city": "唐山市",
+                            "district": "路北区",
+                            "name": "琳*",
+                            "nick_name": "爱琳",
+                            "phone": "177***1075",
+                            "province": "河北省",
+                            "street_token": "****",
+                            "town": "韩城镇",
+                            "user_id": "5ca07ad00000000016014741"
+                        }
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "user_info":
+        {
+            "address_token": "河北省 唐山市 古冶区 赵各庄街道 ***",
+            "city": "唐山市",
+            "district": "古冶区",
+            "name": "安*",
+            "phone": "183***4241",
+            "province": "河北省",
+            "street_token": "****",
+            "town": "赵各庄街道",
+            "user_id": "5b66d65be8ac2b5366f78c0e"
+        },
+        "work_orders":
+        [
+            {
+                "id": "137749337577539324",
+                "merged_buyer_remark": "230，胶要m，不要工具包，不要盒子",
+                "merged_seller_remark": "",
+                "seller_id": "66156c6aaeebf800015614ca",
+                "user_info":
+                {
+                    "address_token": "河北省 唐山市 古冶区 赵各庄街道 ***",
+                    "city": "唐山市",
+                    "district": "古冶区",
+                    "name": "安*",
+                    "phone": "183***4241",
+                    "province": "河北省",
+                    "street_token": "****",
+                    "town": "赵各庄街道",
+                    "user_id": "5b66d65be8ac2b5366f78c0e"
+                },
+                "work_order_detail":
+                [
+                    {
+                        "abnormal_list":
+                        [],
+                        "after_sale_tip": "",
+                        "buyer_remark": "230，胶要m，不要工具包，不要盒子",
+                        "logistics_type": 7,
+                        "order_id": "P783601382916176031",
+                        "order_status": 4,
+                        "order_tag_info_list":
+                        [],
+                        "order_tag_list":
+                        [
+                            "BANK_ASSET_CUSTODY",
+                            "CONSULT"
+                        ],
+                        "order_time": 1768049382000,
+                        "paid_time": 1768049390000,
+                        "promise_last_ship_time": 1770825599000,
+                        "skus":
+                        [
+                            {
+                                "after_sale_status_desc": "无售后",
+                                "child_skus":
+                                [],
+                                "composite_flag": false,
+                                "delivery_time_info":
+                                {
+                                    "good_mode": 1,
+                                    "time_config_id": 3,
+                                    "time_config_version": 1,
+                                    "time_type": 4,
+                                    "value": "48"
+                                },
+                                "display_name": "其他 【直播间专拍】9.9 下单备注编码 2单飞",
+                                "first_after_sale_status": 1,
+                                "second_after_sale_status": -1,
+                                "sku_after_sale_status": 1,
+                                "sku_id": "66dc5a6eb39d0f00012a16a5",
+                                "sku_image_url": "//qimg.xiaohongshu.com/arkgoods/104100ao317ersnjn440mbuua2bh00000000000beqp8rc?itemId=66dc5a6eb39d0f00012a16a5&imageView2/1/w/320/h/320/q/90.jpeg",
+                                "sku_name": "其他 【直播间专拍】9.9 下单备注编码 2单飞",
+                                "sku_pick_status": 1,
+                                "sku_quantity": 3,
+                                "sku_sold_price": 990,
+                                "sku_specification": "",
+                                "sku_tag": 0,
+                                "specification": ""
+                            }
+                        ],
+                        "user_info":
+                        {
+                            "address_token": "河北省 唐山市 古冶区 赵各庄街道 ***",
+                            "city": "唐山市",
+                            "district": "古冶区",
+                            "name": "安*",
+                            "nick_name": "黑炭6岁半🙀",
+                            "phone": "183***4241",
+                            "province": "河北省",
+                            "street_token": "****",
+                            "town": "赵各庄街道",
+                            "user_id": "5b66d65be8ac2b5366f78c0e"
+                        }
+                    }
+                ]
+            },
+            {
+                "id": "137749453290202067",
+                "merged_buyer_remark": "205.206.207.208.209.310，胶要m，不要工具包只要胶",
+                "merged_seller_remark": "",
+                "seller_id": "66156c6aaeebf800015614ca",
+                "user_info":
+                {
+                    "address_token": "河北省 唐山市 古冶区 赵各庄街道 ***",
+                    "city": "唐山市",
+                    "district": "古冶区",
+                    "name": "安*",
+                    "phone": "183***4241",
+                    "province": "河北省",
+                    "street_token": "****",
+                    "town": "赵各庄街道",
+                    "user_id": "5b66d65be8ac2b5366f78c0e"
+                },
+                "work_order_detail":
+                [
+                    {
+                        "abnormal_list":
+                        [],
+                        "after_sale_tip": "",
+                        "buyer_remark": "205.206.207.208.209.310，胶要m，不要工具包只要胶",
+                        "logistics_type": 7,
+                        "order_id": "P783608273436176771",
+                        "order_status": 4,
+                        "order_tag_info_list":
+                        [],
+                        "order_tag_list":
+                        [
+                            "BANK_ASSET_CUSTODY",
+                            "CONSULT"
+                        ],
+                        "order_time": 1768056273000,
+                        "paid_time": 1768056287000,
+                        "promise_last_ship_time": 1770825599000,
+                        "skus":
+                        [
+                            {
+                                "after_sale_status_desc": "无售后",
+                                "child_skus":
+                                [],
+                                "composite_flag": false,
+                                "delivery_time_info":
+                                {
+                                    "good_mode": 1,
+                                    "time_config_id": 3,
+                                    "time_config_version": 1,
+                                    "time_type": 4,
+                                    "value": "48"
+                                },
+                                "display_name": "其他 【20以下两单包邮】直播间专拍 下单备注编码",
+                                "first_after_sale_status": 1,
+                                "second_after_sale_status": -1,
+                                "sku_after_sale_status": 1,
+                                "sku_id": "663f93bffa6f29000195a2a4",
+                                "sku_image_url": "//qimg.xiaohongshu.com/arkgoods/104100ao312lojids1s0mbuua2bh00000000000ft9nr08?itemId=663f93bffa6f29000195a2a4&imageView2/1/w/320/h/427/q/90.jpeg",
+                                "sku_name": "其他 【20以下两单包邮】直播间专拍 下单备注编码 16.9（两单包邮）",
+                                "sku_pick_status": 1,
+                                "sku_quantity": 3,
+                                "sku_sold_price": 1690,
+                                "sku_specification": "16.9（两单包邮）",
+                                "sku_tag": 0,
+                                "specification": "16.9（两单包邮）"
+                            },
+                            {
+                                "after_sale_status_desc": "无售后",
+                                "child_skus":
+                                [],
+                                "composite_flag": false,
+                                "delivery_time_info":
+                                {
+                                    "good_mode": 1,
+                                    "time_config_id": 3,
+                                    "time_config_version": 1,
+                                    "time_type": 4,
+                                    "value": "48"
+                                },
+                                "display_name": "其他 【20以下两单包邮】直播间专拍 下单备注编码",
+                                "first_after_sale_status": 1,
+                                "second_after_sale_status": -1,
+                                "sku_after_sale_status": 1,
+                                "sku_id": "692328f34a1766000162935f",
+                                "sku_image_url": "//qimg.xiaohongshu.com/arkgoods/104100ao312lojids1s0mbuua2bh00000000000ft9nr08?itemId=692328f34a1766000162935f&imageView2/1/w/320/h/427/q/90.jpeg",
+                                "sku_name": "其他 【20以下两单包邮】直播间专拍 下单备注编码 17.9（两单包邮）",
+                                "sku_pick_status": 1,
+                                "sku_quantity": 1,
+                                "sku_sold_price": 1790,
+                                "sku_specification": "17.9（两单包邮）",
+                                "sku_tag": 0,
+                                "specification": "17.9（两单包邮）"
+                            },
+                            {
+                                "after_sale_status_desc": "无售后",
+                                "child_skus":
+                                [],
+                                "composite_flag": false,
+                                "delivery_time_info":
+                                {
+                                    "good_mode": 1,
+                                    "time_config_id": 3,
+                                    "time_config_version": 1,
+                                    "time_type": 4,
+                                    "value": "48"
+                                },
+                                "display_name": "其他 【20以下两单包邮】直播间专拍 下单备注编码",
+                                "first_after_sale_status": 1,
+                                "second_after_sale_status": -1,
+                                "sku_after_sale_status": 1,
+                                "sku_id": "663f93bffa6f29000195a2aa",
+                                "sku_image_url": "//qimg.xiaohongshu.com/arkgoods/104100ao312lojids1s0mbuua2bh00000000000ft9nr08?itemId=663f93bffa6f29000195a2aa&imageView2/1/w/320/h/427/q/90.jpeg",
+                                "sku_name": "其他 【20以下两单包邮】直播间专拍 下单备注编码 23.9",
+                                "sku_pick_status": 1,
+                                "sku_quantity": 2,
+                                "sku_sold_price": 2390,
+                                "sku_specification": "23.9",
+                                "sku_tag": 0,
+                                "specification": "23.9"
+                            }
+                        ],
+                        "user_info":
+                        {
+                            "address_token": "河北省 唐山市 古冶区 赵各庄街道 ***",
+                            "city": "唐山市",
+                            "district": "古冶区",
+                            "name": "安*",
+                            "nick_name": "黑炭6岁半🙀",
+                            "phone": "183***4241",
+                            "province": "河北省",
+                            "street_token": "****",
+                            "town": "赵各庄街道",
+                            "user_id": "5b66d65be8ac2b5366f78c0e"
+                        }
+                    }
+                ]
+            },
+            {
+                "id": "137755259296248722",
+                "merged_buyer_remark": "498，506，515，516，596，487，585宠，胶要m，不要盒子和工具包",
+                "merged_seller_remark": "",
+                "seller_id": "66156c6aaeebf800015614ca",
+                "user_info":
+                {
+                    "address_token": "河北省 唐山市 古冶区 赵各庄街道 ***",
+                    "city": "唐山市",
+                    "district": "古冶区",
+                    "name": "安*",
+                    "phone": "183***4241",
+                    "province": "河北省",
+                    "street_token": "****",
+                    "town": "赵各庄街道",
+                    "user_id": "5b66d65be8ac2b5366f78c0e"
+                },
+                "work_order_detail":
+                [
+                    {
+                        "abnormal_list":
+                        [],
+                        "after_sale_tip": "",
+                        "buyer_remark": "498，506，515，516，596，487，585宠，胶要m，不要盒子和工具包",
+                        "logistics_type": 7,
+                        "order_id": "P783954344280176431",
+                        "order_status": 4,
+                        "order_tag_info_list":
+                        [],
+                        "order_tag_list":
+                        [
+                            "BANK_ASSET_CUSTODY",
+                            "CONSULT"
+                        ],
+                        "order_time": 1768402344000,
+                        "paid_time": 1768402352000,
+                        "promise_last_ship_time": 1771171199000,
+                        "skus":
+                        [
+                            {
+                                "after_sale_status_desc": "无售后",
+                                "child_skus":
+                                [],
+                                "composite_flag": false,
+                                "delivery_time_info":
+                                {
+                                    "good_mode": 1,
+                                    "time_config_id": 3,
+                                    "time_config_version": 1,
+                                    "time_type": 4,
+                                    "value": "48"
+                                },
+                                "display_name": "其他 【20以下两单包邮】直播间专拍 下单备注编码",
+                                "first_after_sale_status": 1,
+                                "second_after_sale_status": -1,
+                                "sku_after_sale_status": 1,
+                                "sku_id": "663f93bffa6f29000195a29e",
+                                "sku_image_url": "//qimg.xiaohongshu.com/arkgoods/104100ao312lojids1s0mbuua2bh00000000000ft9nr08?itemId=663f93bffa6f29000195a29e&imageView2/1/w/320/h/427/q/90.jpeg",
+                                "sku_name": "其他 【20以下两单包邮】直播间专拍 下单备注编码 9.9（两单包邮）",
+                                "sku_pick_status": 1,
+                                "sku_quantity": 2,
+                                "sku_sold_price": 990,
+                                "sku_specification": "9.9（两单包邮）",
+                                "sku_tag": 0,
+                                "specification": "9.9（两单包邮）"
+                            },
+                            {
+                                "after_sale_status_desc": "无售后",
+                                "child_skus":
+                                [],
+                                "composite_flag": false,
+                                "delivery_time_info":
+                                {
+                                    "good_mode": 1,
+                                    "time_config_id": 3,
+                                    "time_config_version": 1,
+                                    "time_type": 4,
+                                    "value": "48"
+                                },
+                                "display_name": "其他 【20以下两单包邮】直播间专拍 下单备注编码",
+                                "first_after_sale_status": 1,
+                                "second_after_sale_status": -1,
+                                "sku_after_sale_status": 1,
+                                "sku_id": "663f93bffa6f29000195a2a4",
+                                "sku_image_url": "//qimg.xiaohongshu.com/arkgoods/104100ao312lojids1s0mbuua2bh00000000000ft9nr08?itemId=663f93bffa6f29000195a2a4&imageView2/1/w/320/h/427/q/90.jpeg",
+                                "sku_name": "其他 【20以下两单包邮】直播间专拍 下单备注编码 16.9（两单包邮）",
+                                "sku_pick_status": 1,
+                                "sku_quantity": 7,
+                                "sku_sold_price": 1690,
+                                "sku_specification": "16.9（两单包邮）",
+                                "sku_tag": 0,
+                                "specification": "16.9（两单包邮）"
+                            }
+                        ],
+                        "user_info":
+                        {
+                            "address_token": "河北省 唐山市 古冶区 赵各庄街道 ***",
+                            "city": "唐山市",
+                            "district": "古冶区",
+                            "name": "安*",
+                            "nick_name": "黑炭6岁半🙀",
+                            "phone": "183***4241",
+                            "province": "河北省",
+                            "street_token": "****",
+                            "town": "赵各庄街道",
+                            "user_id": "5b66d65be8ac2b5366f78c0e"
+                        }
+                    }
+                ]
+            },
+            {
+                "id": "137761052117702533",
+                "merged_buyer_remark": "797，844✖️4，884宠",
+                "merged_seller_remark": "",
+                "seller_id": "66156c6aaeebf800015614ca",
+                "user_info":
+                {
+                    "address_token": "河北省 唐山市 古冶区 赵各庄街道 ***",
+                    "city": "唐山市",
+                    "district": "古冶区",
+                    "name": "安*",
+                    "phone": "183***4241",
+                    "province": "河北省",
+                    "street_token": "****",
+                    "town": "赵各庄街道",
+                    "user_id": "5b66d65be8ac2b5366f78c0e"
+                },
+                "work_order_detail":
+                [
+                    {
+                        "abnormal_list":
+                        [],
+                        "after_sale_tip": "",
+                        "buyer_remark": "797，844✖️4，884宠",
+                        "logistics_type": 7,
+                        "order_id": "P784299623940176351",
+                        "order_status": 4,
+                        "order_tag_info_list":
+                        [],
+                        "order_tag_list":
+                        [
+                            "BANK_ASSET_CUSTODY",
+                            "CONSULT"
+                        ],
+                        "order_time": 1768747623000,
+                        "paid_time": 1768747631000,
+                        "promise_last_ship_time": 1771516799000,
+                        "skus":
+                        [
+                            {
+                                "after_sale_status_desc": "无售后",
+                                "child_skus":
+                                [],
+                                "composite_flag": false,
+                                "delivery_time_info":
+                                {
+                                    "good_mode": 1,
+                                    "time_config_id": 3,
+                                    "time_config_version": 1,
+                                    "time_type": 4,
+                                    "value": "48"
+                                },
+                                "display_name": "其他 【20以下两单包邮】直播间专拍 下单备注编码",
+                                "first_after_sale_status": 1,
+                                "second_after_sale_status": -1,
+                                "sku_after_sale_status": 1,
+                                "sku_id": "663f93bffa6f29000195a2a4",
+                                "sku_image_url": "//qimg.xiaohongshu.com/arkgoods/104100ao312lojids1s0mbuua2bh00000000000ft9nr08?itemId=663f93bffa6f29000195a2a4&imageView2/1/w/320/h/427/q/90.jpeg",
+                                "sku_name": "其他 【20以下两单包邮】直播间专拍 下单备注编码 16.9（两单包邮）",
+                                "sku_pick_status": 1,
+                                "sku_quantity": 1,
+                                "sku_sold_price": 1690,
+                                "sku_specification": "16.9（两单包邮）",
+                                "sku_tag": 0,
+                                "specification": "16.9（两单包邮）"
+                            },
+                            {
+                                "after_sale_status_desc": "无售后",
+                                "child_skus":
+                                [],
+                                "composite_flag": false,
+                                "delivery_time_info":
+                                {
+                                    "good_mode": 1,
+                                    "time_config_id": 3,
+                                    "time_config_version": 1,
+                                    "time_type": 4,
+                                    "value": "48"
+                                },
+                                "display_name": "其他 【20以下两单包邮】直播间专拍 下单备注编码",
+                                "first_after_sale_status": 1,
+                                "second_after_sale_status": -1,
+                                "sku_after_sale_status": 1,
+                                "sku_id": "692328f34a1766000162935f",
+                                "sku_image_url": "//qimg.xiaohongshu.com/arkgoods/104100ao312lojids1s0mbuua2bh00000000000ft9nr08?itemId=692328f34a1766000162935f&imageView2/1/w/320/h/427/q/90.jpeg",
+                                "sku_name": "其他 【20以下两单包邮】直播间专拍 下单备注编码 17.9（两单包邮）",
+                                "sku_pick_status": 1,
+                                "sku_quantity": 4,
+                                "sku_sold_price": 1790,
+                                "sku_specification": "17.9（两单包邮）",
+                                "sku_tag": 0,
+                                "specification": "17.9（两单包邮）"
+                            }
+                        ],
+                        "user_info":
+                        {
+                            "address_token": "河北省 唐山市 古冶区 赵各庄街道 ***",
+                            "city": "唐山市",
+                            "district": "古冶区",
+                            "name": "安*",
+                            "nick_name": "黑炭6岁半🙀",
+                            "phone": "183***4241",
+                            "province": "河北省",
+                            "street_token": "****",
+                            "town": "赵各庄街道",
+                            "user_id": "5b66d65be8ac2b5366f78c0e"
+                        }
+                    }
+                ]
+            },
+            {
+                "id": "137764914115655187",
+                "merged_buyer_remark": "005.006.007.008.009.010.011",
+                "merged_seller_remark": "",
+                "seller_id": "66156c6aaeebf800015614ca",
+                "user_info":
+                {
+                    "address_token": "河北省 唐山市 古冶区 赵各庄街道 ***",
+                    "city": "唐山市",
+                    "district": "古冶区",
+                    "name": "安*",
+                    "phone": "183***4241",
+                    "province": "河北省",
+                    "street_token": "****",
+                    "town": "赵各庄街道",
+                    "user_id": "5b66d65be8ac2b5366f78c0e"
+                },
+                "work_order_detail":
+                [
+                    {
+                        "abnormal_list":
+                        [],
+                        "after_sale_tip": "",
+                        "buyer_remark": "005.006.007.008.009.010.011",
+                        "logistics_type": 7,
+                        "order_id": "P784529816013176291",
+                        "order_status": 4,
+                        "order_tag_info_list":
+                        [],
+                        "order_tag_list":
+                        [
+                            "BANK_ASSET_CUSTODY",
+                            "CONSULT"
+                        ],
+                        "order_time": 1768977816000,
+                        "paid_time": 1768977823000,
+                        "promise_last_ship_time": 1770739199000,
+                        "skus":
+                        [
+                            {
+                                "after_sale_status_desc": "无售后",
+                                "child_skus":
+                                [],
+                                "composite_flag": false,
+                                "delivery_time_info":
+                                {
+                                    "good_mode": 1,
+                                    "time_config_id": 3,
+                                    "time_config_version": 1,
+                                    "time_type": 4,
+                                    "value": "48"
+                                },
+                                "display_name": "【直播间专拍】15.9下单备注编码～2单飞",
+                                "first_after_sale_status": 1,
+                                "second_after_sale_status": -1,
+                                "sku_after_sale_status": 1,
+                                "sku_id": "697073c7b05f880001169f3b",
+                                "sku_image_url": "//qimg.xiaohongshu.com/arkgoods/104103ng31rjgadhjim06buua2bh00000000000892k35m?itemId=697073c7b05f880001169f3b&imageView2/1/w/320/h/427/q/90.jpeg",
+                                "sku_name": "【直播间专拍】15.9下单备注编码～2单飞",
+                                "sku_pick_status": 1,
+                                "sku_quantity": 2,
+                                "sku_sold_price": 1590,
+                                "sku_specification": "",
+                                "sku_tag": 0,
+                                "specification": ""
+                            },
+                            {
+                                "after_sale_status_desc": "无售后",
+                                "child_skus":
+                                [],
+                                "composite_flag": false,
+                                "delivery_time_info":
+                                {
+                                    "good_mode": 1,
+                                    "time_config_id": 3,
+                                    "time_config_version": 1,
+                                    "time_type": 4,
+                                    "value": "48"
+                                },
+                                "display_name": "其他 【直播间专拍】16.9下单备注编码 2单飞",
+                                "first_after_sale_status": 1,
+                                "second_after_sale_status": -1,
+                                "sku_after_sale_status": 1,
+                                "sku_id": "6762b0d367b3ca00012c5e7d",
+                                "sku_image_url": "//qimg.xiaohongshu.com/arkgoods/104100ao31bi24dbs1036buua2bh00000000000an2lm9u?itemId=6762b0d367b3ca00012c5e7d&imageView2/1/w/320/h/427/q/90.jpeg",
+                                "sku_name": "其他 【直播间专拍】16.9下单备注编码 2单飞",
+                                "sku_pick_status": 1,
+                                "sku_quantity": 5,
+                                "sku_sold_price": 1690,
+                                "sku_specification": "",
+                                "sku_tag": 0,
+                                "specification": ""
+                            }
+                        ],
+                        "user_info":
+                        {
+                            "address_token": "河北省 唐山市 古冶区 赵各庄街道 ***",
+                            "city": "唐山市",
+                            "district": "古冶区",
+                            "name": "安*",
+                            "nick_name": "黑炭6岁半🙀",
+                            "phone": "183***4241",
+                            "province": "河北省",
+                            "street_token": "****",
+                            "town": "赵各庄街道",
+                            "user_id": "5b66d65be8ac2b5366f78c0e"
+                        }
+                    }
+                ]
+            },
+            {
+                "id": "137765380519257000",
+                "merged_buyer_remark": "002，003，032，033，099，114宠，148✖️2宠",
+                "merged_seller_remark": "",
+                "seller_id": "66156c6aaeebf800015614ca",
+                "user_info":
+                {
+                    "address_token": "河北省 唐山市 古冶区 赵各庄街道 ***",
+                    "city": "唐山市",
+                    "district": "古冶区",
+                    "name": "安*",
+                    "phone": "183***4241",
+                    "province": "河北省",
+                    "street_token": "****",
+                    "town": "赵各庄街道",
+                    "user_id": "5b66d65be8ac2b5366f78c0e"
+                },
+                "work_order_detail":
+                [
+                    {
+                        "abnormal_list":
+                        [],
+                        "after_sale_tip": "",
+                        "buyer_remark": "002，003，032，033，099，114宠，148✖️2宠",
+                        "logistics_type": 7,
+                        "order_id": "P784557615888176051",
+                        "order_status": 4,
+                        "order_tag_info_list":
+                        [],
+                        "order_tag_list":
+                        [
+                            "BANK_ASSET_CUSTODY",
+                            "CONSULT"
+                        ],
+                        "order_time": 1769005615000,
+                        "paid_time": 1769005623000,
+                        "promise_last_ship_time": 1770739199000,
+                        "skus":
+                        [
+                            {
+                                "after_sale_status_desc": "无售后",
+                                "child_skus":
+                                [],
+                                "composite_flag": false,
+                                "delivery_time_info":
+                                {
+                                    "good_mode": 1,
+                                    "time_config_id": 3,
+                                    "time_config_version": 1,
+                                    "time_type": 4,
+                                    "value": "48"
+                                },
+                                "display_name": "其他 【直播间专拍】16.9下单备注编码 2单飞",
+                                "first_after_sale_status": 1,
+                                "second_after_sale_status": -1,
+                                "sku_after_sale_status": 1,
+                                "sku_id": "6762b0d367b3ca00012c5e7d",
+                                "sku_image_url": "//qimg.xiaohongshu.com/arkgoods/104100ao31bi24dbs1036buua2bh00000000000an2lm9u?itemId=6762b0d367b3ca00012c5e7d&imageView2/1/w/320/h/427/q/90.jpeg",
+                                "sku_name": "其他 【直播间专拍】16.9下单备注编码 2单飞",
+                                "sku_pick_status": 1,
+                                "sku_quantity": 5,
+                                "sku_sold_price": 1690,
+                                "sku_specification": "",
+                                "sku_tag": 0,
+                                "specification": ""
+                            }
+                        ],
+                        "user_info":
+                        {
+                            "address_token": "河北省 唐山市 古冶区 赵各庄街道 ***",
+                            "city": "唐山市",
+                            "district": "古冶区",
+                            "name": "安*",
+                            "nick_name": "黑炭6岁半🙀",
+                            "phone": "183***4241",
+                            "province": "河北省",
+                            "street_token": "****",
+                            "town": "赵各庄街道",
+                            "user_id": "5b66d65be8ac2b5366f78c0e"
+                        }
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "user_info":
+        {
+            "address_token": "山东省 临沂市 兰山区 金雀山街道 ***",
+            "city": "临沂市",
+            "district": "兰山区",
+            "name": "王*",
+            "phone": "156***1626",
+            "province": "山东省",
+            "street_token": "****",
+            "town": "金雀山街道",
+            "user_id": "5a420d5811be105d7897c79a"
+        },
+        "work_orders":
+        [
+            {
+                "id": "137789996355283625",
+                "merged_buyer_remark": "759",
+                "merged_seller_remark": "",
+                "seller_id": "66156c6aaeebf800015614ca",
+                "user_info":
+                {
+                    "address_token": "山东省 临沂市 兰山区 金雀山街道 ***",
+                    "city": "临沂市",
+                    "district": "兰山区",
+                    "name": "王*",
+                    "phone": "156***1626",
+                    "province": "山东省",
+                    "street_token": "****",
+                    "town": "金雀山街道",
+                    "user_id": "5a420d5811be105d7897c79a"
+                },
+                "work_order_detail":
+                [
+                    {
+                        "abnormal_list":
+                        [],
+                        "after_sale_tip": "",
+                        "buyer_remark": "759\n",
+                        "logistics_type": 7,
+                        "order_id": "P786024831581385911",
+                        "order_status": 4,
+                        "order_tag_info_list":
+                        [],
+                        "order_tag_list":
+                        [
+                            "BANK_ASSET_CUSTODY"
+                        ],
+                        "order_time": 1770472831000,
+                        "paid_time": 1770472842000,
+                        "promise_last_ship_time": 1770645642000,
+                        "skus":
+                        [
+                            {
+                                "after_sale_status_desc": "无售后",
+                                "child_skus":
+                                [],
+                                "composite_flag": false,
+                                "delivery_time_info":
+                                {
+                                    "good_mode": 1,
+                                    "time_config_id": 3,
+                                    "time_config_version": 1,
+                                    "time_type": 4,
+                                    "value": "48"
+                                },
+                                "display_name": "其他 【直播间专拍】17.9下单备注编码 2单飞",
+                                "first_after_sale_status": 1,
+                                "second_after_sale_status": -1,
+                                "sku_after_sale_status": 1,
+                                "sku_id": "68ef98ff3f741f00016a02a4",
+                                "sku_image_url": "//qimg.xiaohongshu.com/arkgoods/104103ng31pva9tj8g076buua2bh00000000000a2vf85q?itemId=68ef98ff3f741f00016a02a4&imageView2/1/w/320/h/320/q/90.jpeg",
+                                "sku_name": "其他 【直播间专拍】17.9下单备注编码 2单飞",
+                                "sku_pick_status": 1,
+                                "sku_quantity": 1,
+                                "sku_sold_price": 1790,
+                                "sku_specification": "",
+                                "sku_tag": 0,
+                                "specification": ""
+                            }
+                        ],
+                        "user_info":
+                        {
+                            "address_token": "山东省 临沂市 兰山区 金雀山街道 ***",
+                            "city": "临沂市",
+                            "district": "兰山区",
+                            "name": "王*",
+                            "nick_name": "momo",
+                            "phone": "156***1626",
+                            "province": "山东省",
+                            "street_token": "****",
+                            "town": "金雀山街道",
+                            "user_id": "5a420d5811be105d7897c79a"
+                        }
+                    }
+                ]
+            },
+            {
+                "id": "137790045896267696",
+                "merged_buyer_remark": "810",
+                "merged_seller_remark": "",
+                "seller_id": "66156c6aaeebf800015614ca",
+                "user_info":
+                {
+                    "address_token": "山东省 临沂市 兰山区 金雀山街道 ***",
+                    "city": "临沂市",
+                    "district": "兰山区",
+                    "name": "王*",
+                    "phone": "156***1626",
+                    "province": "山东省",
+                    "street_token": "****",
+                    "town": "金雀山街道",
+                    "user_id": "5a420d5811be105d7897c79a"
+                },
+                "work_order_detail":
+                [
+                    {
+                        "abnormal_list":
+                        [],
+                        "after_sale_tip": "",
+                        "buyer_remark": "810",
+                        "logistics_type": 7,
+                        "order_id": "P786027783745385831",
+                        "order_status": 4,
+                        "order_tag_info_list":
+                        [],
+                        "order_tag_list":
+                        [
+                            "BANK_ASSET_CUSTODY"
+                        ],
+                        "order_time": 1770475783000,
+                        "paid_time": 1770475795000,
+                        "promise_last_ship_time": 1770648595000,
+                        "skus":
+                        [
+                            {
+                                "after_sale_status_desc": "无售后",
+                                "child_skus":
+                                [],
+                                "composite_flag": false,
+                                "delivery_time_info":
+                                {
+                                    "good_mode": 1,
+                                    "time_config_id": 3,
+                                    "time_config_version": 1,
+                                    "time_type": 4,
+                                    "value": "48"
+                                },
+                                "display_name": "其他 【直播间专拍】13.9 下单备注编码2单飞",
+                                "first_after_sale_status": 1,
+                                "second_after_sale_status": -1,
+                                "sku_after_sale_status": 1,
+                                "sku_id": "6762b0276a9b620001202c47",
+                                "sku_image_url": "//qimg.xiaohongshu.com/arkgoods/104100ao31bi24dbs100mbuua2bh00000000000d8ie7is?itemId=6762b0276a9b620001202c47&imageView2/1/w/320/h/427/q/90.jpeg",
+                                "sku_name": "其他 【直播间专拍】13.9 下单备注编码2单飞",
+                                "sku_pick_status": 1,
+                                "sku_quantity": 1,
+                                "sku_sold_price": 1390,
+                                "sku_specification": "",
+                                "sku_tag": 0,
+                                "specification": ""
+                            }
+                        ],
+                        "user_info":
+                        {
+                            "address_token": "山东省 临沂市 兰山区 金雀山街道 ***",
+                            "city": "临沂市",
+                            "district": "兰山区",
+                            "name": "王*",
+                            "nick_name": "momo",
+                            "phone": "156***1626",
+                            "province": "山东省",
+                            "street_token": "****",
+                            "town": "金雀山街道",
+                            "user_id": "5a420d5811be105d7897c79a"
+                        }
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "user_info":
+        {
+            "address_token": "北京 北京市 朝阳区 ***",
+            "city": "北京市",
+            "district": "朝阳区",
+            "name": "马*",
+            "phone": "186***8914",
+            "province": "北京",
+            "street_token": "****",
+            "town": "",
+            "user_id": "5f32bf08000000000101cca7"
+        },
+        "work_orders":
+        [
+            {
+                "id": "137789976388899653",
+                "merged_buyer_remark": "734",
+                "merged_seller_remark": "",
+                "seller_id": "66156c6aaeebf800015614ca",
+                "user_info":
+                {
+                    "address_token": "北京 北京市 朝阳区 ***",
+                    "city": "北京市",
+                    "district": "朝阳区",
+                    "name": "马*",
+                    "phone": "186***8914",
+                    "province": "北京",
+                    "street_token": "****",
+                    "town": "",
+                    "user_id": "5f32bf08000000000101cca7"
+                },
+                "work_order_detail":
+                [
+                    {
+                        "abnormal_list":
+                        [],
+                        "after_sale_tip": "",
+                        "buyer_remark": "734",
+                        "logistics_type": 7,
+                        "order_id": "P786023644128239961",
+                        "order_status": 4,
+                        "order_tag_info_list":
+                        [],
+                        "order_tag_list":
+                        [
+                            "BANK_ASSET_CUSTODY"
+                        ],
+                        "order_time": 1770471644000,
+                        "paid_time": 1770471652000,
+                        "promise_last_ship_time": 1770644452000,
+                        "skus":
+                        [
+                            {
+                                "after_sale_status_desc": "无售后",
+                                "child_skus":
+                                [],
+                                "composite_flag": false,
+                                "delivery_time_info":
+                                {
+                                    "good_mode": 1,
+                                    "time_config_id": 3,
+                                    "time_config_version": 1,
+                                    "time_type": 4,
+                                    "value": "48"
+                                },
+                                "display_name": "其他 【直播间专拍】16.9下单备注编码 2单飞",
+                                "first_after_sale_status": 1,
+                                "second_after_sale_status": -1,
+                                "sku_after_sale_status": 1,
+                                "sku_id": "6762b0d367b3ca00012c5e7d",
+                                "sku_image_url": "//qimg.xiaohongshu.com/arkgoods/104100ao31bi24dbs1036buua2bh00000000000an2lm9u?itemId=6762b0d367b3ca00012c5e7d&imageView2/1/w/320/h/427/q/90.jpeg",
+                                "sku_name": "其他 【直播间专拍】16.9下单备注编码 2单飞",
+                                "sku_pick_status": 1,
+                                "sku_quantity": 1,
+                                "sku_sold_price": 1690,
+                                "sku_specification": "",
+                                "sku_tag": 0,
+                                "specification": ""
+                            }
+                        ],
+                        "user_info":
+                        {
+                            "address_token": "北京 北京市 朝阳区 ***",
+                            "city": "北京市",
+                            "district": "朝阳区",
+                            "name": "马*",
+                            "nick_name": "youtou0-0",
+                            "phone": "186***8914",
+                            "province": "北京",
+                            "street_token": "****",
+                            "town": "",
+                            "user_id": "5f32bf08000000000101cca7"
+                        }
+                    }
+                ]
+            },
+            {
+                "id": "137789991906045795",
+                "merged_buyer_remark": "755",
+                "merged_seller_remark": "",
+                "seller_id": "66156c6aaeebf800015614ca",
+                "user_info":
+                {
+                    "address_token": "北京 北京市 朝阳区 ***",
+                    "city": "北京市",
+                    "district": "朝阳区",
+                    "name": "马*",
+                    "phone": "186***8914",
+                    "province": "北京",
+                    "street_token": "****",
+                    "town": "",
+                    "user_id": "5f32bf08000000000101cca7"
+                },
+                "work_order_detail":
+                [
+                    {
+                        "abnormal_list":
+                        [],
+                        "after_sale_tip": "",
+                        "buyer_remark": "755",
+                        "logistics_type": 7,
+                        "order_id": "P786024570494239661",
+                        "order_status": 4,
+                        "order_tag_info_list":
+                        [],
+                        "order_tag_list":
+                        [
+                            "BANK_ASSET_CUSTODY"
+                        ],
+                        "order_time": 1770472570000,
+                        "paid_time": 1770472576000,
+                        "promise_last_ship_time": 1770645376000,
+                        "skus":
+                        [
+                            {
+                                "after_sale_status_desc": "无售后",
+                                "child_skus":
+                                [],
+                                "composite_flag": false,
+                                "delivery_time_info":
+                                {
+                                    "good_mode": 1,
+                                    "time_config_id": 3,
+                                    "time_config_version": 1,
+                                    "time_type": 4,
+                                    "value": "48"
+                                },
+                                "display_name": "其他 【直播间专拍】17.9下单备注编码 2单飞",
+                                "first_after_sale_status": 1,
+                                "second_after_sale_status": -1,
+                                "sku_after_sale_status": 1,
+                                "sku_id": "68ef98ff3f741f00016a02a4",
+                                "sku_image_url": "//qimg.xiaohongshu.com/arkgoods/104103ng31pva9tj8g076buua2bh00000000000a2vf85q?itemId=68ef98ff3f741f00016a02a4&imageView2/1/w/320/h/320/q/90.jpeg",
+                                "sku_name": "其他 【直播间专拍】17.9下单备注编码 2单飞",
+                                "sku_pick_status": 1,
+                                "sku_quantity": 1,
+                                "sku_sold_price": 1790,
+                                "sku_specification": "",
+                                "sku_tag": 0,
+                                "specification": ""
+                            }
+                        ],
+                        "user_info":
+                        {
+                            "address_token": "北京 北京市 朝阳区 ***",
+                            "city": "北京市",
+                            "district": "朝阳区",
+                            "name": "马*",
+                            "nick_name": "youtou0-0",
+                            "phone": "186***8914",
+                            "province": "北京",
+                            "street_token": "****",
+                            "town": "",
+                            "user_id": "5f32bf08000000000101cca7"
+                        }
+                    }
+                ]
+            },
+            {
+                "id": "137790026168003396",
+                "merged_buyer_remark": "794",
+                "merged_seller_remark": "",
+                "seller_id": "66156c6aaeebf800015614ca",
+                "user_info":
+                {
+                    "address_token": "北京 北京市 朝阳区 ***",
+                    "city": "北京市",
+                    "district": "朝阳区",
+                    "name": "马*",
+                    "phone": "186***8914",
+                    "province": "北京",
+                    "street_token": "****",
+                    "town": "",
+                    "user_id": "5f32bf08000000000101cca7"
+                },
+                "work_order_detail":
+                [
+                    {
+                        "abnormal_list":
+                        [],
+                        "after_sale_tip": "",
+                        "buyer_remark": "794",
+                        "logistics_type": 7,
+                        "order_id": "P786026611865239441",
+                        "order_status": 4,
+                        "order_tag_info_list":
+                        [],
+                        "order_tag_list":
+                        [
+                            "BANK_ASSET_CUSTODY"
+                        ],
+                        "order_time": 1770474611000,
+                        "paid_time": 1770474618000,
+                        "promise_last_ship_time": 1770647418000,
+                        "skus":
+                        [
+                            {
+                                "after_sale_status_desc": "无售后",
+                                "child_skus":
+                                [],
+                                "composite_flag": false,
+                                "delivery_time_info":
+                                {
+                                    "good_mode": 1,
+                                    "time_config_id": 3,
+                                    "time_config_version": 1,
+                                    "time_type": 4,
+                                    "value": "48"
+                                },
+                                "display_name": "其他 【直播间专拍】13.9 下单备注编码2单飞",
+                                "first_after_sale_status": 1,
+                                "second_after_sale_status": -1,
+                                "sku_after_sale_status": 1,
+                                "sku_id": "6762b0276a9b620001202c47",
+                                "sku_image_url": "//qimg.xiaohongshu.com/arkgoods/104100ao31bi24dbs100mbuua2bh00000000000d8ie7is?itemId=6762b0276a9b620001202c47&imageView2/1/w/320/h/427/q/90.jpeg",
+                                "sku_name": "其他 【直播间专拍】13.9 下单备注编码2单飞",
+                                "sku_pick_status": 1,
+                                "sku_quantity": 1,
+                                "sku_sold_price": 1390,
+                                "sku_specification": "",
+                                "sku_tag": 0,
+                                "specification": ""
+                            }
+                        ],
+                        "user_info":
+                        {
+                            "address_token": "北京 北京市 朝阳区 ***",
+                            "city": "北京市",
+                            "district": "朝阳区",
+                            "name": "马*",
+                            "nick_name": "youtou0-0",
+                            "phone": "186***8914",
+                            "province": "北京",
+                            "street_token": "****",
+                            "town": "",
+                            "user_id": "5f32bf08000000000101cca7"
+                        }
+                    }
+                ]
+            },
+            {
+                "id": "137790068798934606",
+                "merged_buyer_remark": "819",
+                "merged_seller_remark": "",
+                "seller_id": "66156c6aaeebf800015614ca",
+                "user_info":
+                {
+                    "address_token": "北京 北京市 朝阳区 ***",
+                    "city": "北京市",
+                    "district": "朝阳区",
+                    "name": "马*",
+                    "phone": "186***8914",
+                    "province": "北京",
+                    "street_token": "****",
+                    "town": "",
+                    "user_id": "5f32bf08000000000101cca7"
+                },
+                "work_order_detail":
+                [
+                    {
+                        "abnormal_list":
+                        [],
+                        "after_sale_tip": "",
+                        "buyer_remark": "819",
+                        "logistics_type": 7,
+                        "order_id": "P786029152008239441",
+                        "order_status": 4,
+                        "order_tag_info_list":
+                        [],
+                        "order_tag_list":
+                        [
+                            "BANK_ASSET_CUSTODY"
+                        ],
+                        "order_time": 1770477152000,
+                        "paid_time": 1770477160000,
+                        "promise_last_ship_time": 1770649960000,
+                        "skus":
+                        [
+                            {
+                                "after_sale_status_desc": "无售后",
+                                "child_skus":
+                                [],
+                                "composite_flag": false,
+                                "delivery_time_info":
+                                {
+                                    "good_mode": 1,
+                                    "time_config_id": 3,
+                                    "time_config_version": 1,
+                                    "time_type": 4,
+                                    "value": "48"
+                                },
+                                "display_name": "其他 【直播间专拍】17.9下单备注编码 2单飞",
+                                "first_after_sale_status": 1,
+                                "second_after_sale_status": -1,
+                                "sku_after_sale_status": 1,
+                                "sku_id": "68ef98ff3f741f00016a02a4",
+                                "sku_image_url": "//qimg.xiaohongshu.com/arkgoods/104103ng31pva9tj8g076buua2bh00000000000a2vf85q?itemId=68ef98ff3f741f00016a02a4&imageView2/1/w/320/h/320/q/90.jpeg",
+                                "sku_name": "其他 【直播间专拍】17.9下单备注编码 2单飞",
+                                "sku_pick_status": 1,
+                                "sku_quantity": 1,
+                                "sku_sold_price": 1790,
+                                "sku_specification": "",
+                                "sku_tag": 0,
+                                "specification": ""
+                            }
+                        ],
+                        "user_info":
+                        {
+                            "address_token": "北京 北京市 朝阳区 ***",
+                            "city": "北京市",
+                            "district": "朝阳区",
+                            "name": "马*",
+                            "nick_name": "youtou0-0",
+                            "phone": "186***8914",
+                            "province": "北京",
+                            "street_token": "****",
+                            "town": "",
+                            "user_id": "5f32bf08000000000101cca7"
+                        }
+                    }
+                ]
+            }
+        ]
+    }
+]

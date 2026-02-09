@@ -1,0 +1,181 @@
+## 一、最终需求冻结版（我将严格按下面来写代码）
+
+### 1️⃣ 输入数据
+
+* 输入是一个 **JSON 数组**
+* 每个元素包含：
+
+  * `merged_buyer_remark`
+  * `merged_seller_remark`
+  * `work_order_detail[]`（订单数组）
+* 同一个 `user_id`：
+
+  * 可能在 **同一个元素中有多个订单**
+  * 也可能在 **不同元素中出现**
+
+---
+
+### 2️⃣ 需要从每个订单中提取的信息
+
+来自 `work_order_detail[i]`：
+
+* 订单号：`order_id`
+* 支付时间：`paid_time`
+* 承诺发货时间：`promise_last_ship_time`
+* 用户信息：
+
+  * `user_info.nick_name`
+  * `user_info.user_id`
+* 商品数量：
+
+  * `skus[].sku_quantity`（**需要累加**）
+
+来自外层对象（与你确认后）：
+
+* 买家留言：`merged_buyer_remark`
+* 卖家留言：`merged_seller_remark`
+
+> ✅ **不使用订单级 buyer_remark**
+>
+> ✅ **留言按订单顺序拼接**
+>
+> 形式是：
+> `订单1 买家留言 + 卖家留言 → 订单2 买家留言 + 卖家留言 → ...`
+
+---
+
+### 3️⃣ 单个订单是否“需要发货”的判断规则
+
+#### 常量定义
+
+* `TWO_DAYS = 48 * 60 * 60 * 1000`
+* `FIVE_MIN = 5 * 60 * 1000`
+* `ONE_DAY = 24 * 60 * 60 * 1000`
+
+#### 规则 A（48 小时标准发货）
+
+```ts
+diff = promise_last_ship_time - paid_time
+
+|diff - TWO_DAYS| <= FIVE_MIN
+→ 该订单判定为【需要发货】
+```
+
+#### 规则 B（即将超时）
+
+```ts
+diff > TWO_DAYS
+AND (promise_last_ship_time - now) < ONE_DAY
+→ 该订单判定为【需要发货】
+```
+
+---
+
+### 4️⃣ 用户级是否需要发货（聚合规则）
+
+> **只要该用户任意一个订单需要发货 → 用户需要发货**
+
+逻辑：`OR`
+
+---
+
+### 5️⃣ 用户级聚合规则（同一 user_id 合并）
+
+对同一 `user_id`，需要聚合为 **一条输出记录**：
+
+| 字段     | 规则                                      |
+| ------ | --------------------------------------- |
+| 昵称     | 使用任意一个订单的 `nick_name`                   |
+| 买家留言   | 按订单顺序拼接所有 `merged_buyer_remark`         |
+| 卖家留言   | 按订单顺序拼接所有 `merged_seller_remark`        |
+| 是否发货   | 只要有一个订单需要发货                             |
+| 承诺发货时间 | **最早的 `promise_last_ship_time`（时间戳最小）** |
+| 订单号    | 所有订单号数组，不合并                             |
+| 商品数量   | 所有订单中 `skus[].sku_quantity` 总和          |
+
+---
+
+### 6️⃣ 时间格式化规则
+
+* 使用 **北京时间（UTC+8）**
+* 输出格式：
+
+```text
+YYYY-MM-DD HH:mm
+```
+
+例如：
+
+```text
+2026-02-08 15:30
+```
+
+---
+
+### 7️⃣ 最终输出格式
+
+* 返回一个 **数组**
+* 每个对象包含（字段顺序我会保持可读性）：
+
+  * 昵称
+  * 买家留言
+  * 卖家留言
+  * 是否发货
+  * 格式化后的承诺发货时间
+  * 商品数量
+  * 订单号数组
+
+---
+
+### 8️⃣ 排序规则（最终结果）
+
+> **按商品数量从大到小排序**
+
+```ts
+b.totalSkuQuantity - a.totalSkuQuantity
+```
+
+---
+
+## 二、我将采用的实现策略（你可以放心）
+
+### 数据结构
+
+```ts
+Map<user_id, UserAggregate>
+```
+
+每个 `UserAggregate` 内部维护：
+
+* `nickName`
+* `buyerRemarks: string[]`
+* `sellerRemarks: string[]`
+* `needShip: boolean`
+* `earliestPromiseShipTime: number`
+* `orderIds: string[]`
+* `totalSkuQuantity: number`
+* `ordersCount`（仅用于留言顺序控制）
+
+---
+
+### 处理流程（高层）
+
+1. 遍历输入数组
+2. 遍历 `work_order_detail`
+3. 提取订单信息
+4. 计算：
+
+   * 订单是否需要发货
+   * 商品数量
+5. 写入 / 更新 `Map`
+6. Map → Array
+7. 格式化时间
+8. 排序
+9. 返回结果
+
+---
+
+## 三、补充
+
+👉 **当某个订单的 `merged_buyer_remark` 和 `merged_seller_remark` 都是空字符串时：**
+**保留空行占位**（例如 `买家：` / `卖家：`）

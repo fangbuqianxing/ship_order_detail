@@ -5,8 +5,10 @@
 [
   {
     "nickName": "jst",
-    "buyerRemarks": "订单1\n买家：\n卖家：\n\n订单2\n买家：857.863.896.911.017.019\n卖家：只果",
-    "sellerRemarks": "订单1\n买家：\n卖家：\n\n订单2\n买家：857.863.896.911.017.019\n卖家：只果",
+    "remarks": [
+      "订单1\n买家：",
+      "订单2\n买家：857.863.896.911.017.019\n卖家：只果"
+    ],
     "needShip": true,
     "promiseLastShipTimeFormatted": "2026-02-11 00:45",
     "totalSkuQuantity": 9,
@@ -17,8 +19,10 @@
   },
   {
     "nickName": "世界末日我上班",
-    "buyerRemarks": "订单1\n买家：965 952 另外30是充值\n卖家：\n\n订单2\n买家：40 46 2 985 只要果冻胶\n卖家：",
-    "sellerRemarks": "订单1\n买家：965 952 另外30是充值\n卖家：\n\n订单2\n买家：40 46 2 985 只要果冻胶\n卖家：",
+    "remarks": [
+      "订单1\n买家：965 952 另外30是充值",
+      "订单2\n买家：40 46 2 985 只要果冻胶"
+    ],
     "needShip": true,
     "promiseLastShipTimeFormatted": "2026-02-11 00:49",
     "totalSkuQuantity": 9,
@@ -29,8 +33,9 @@
   },
   {
     "nickName": "雪梨梨要早睡",
-    "buyerRemarks": "订单1\n买家：不要工具包和胶 927 928 982 009 007 028\n卖家：",
-    "sellerRemarks": "订单1\n买家：不要工具包和胶 927 928 982 009 007 028\n卖家：",
+    "remarks": [
+      "订单1\n买家：不要工具包和胶 927 928 982 009 007 028"
+    ],
     "needShip": true,
     "promiseLastShipTimeFormatted": "2026-02-11 00:46",
     "totalSkuQuantity": 6,
@@ -40,8 +45,9 @@
   },
   {
     "nickName": "小莞🐈🌸",
-    "buyerRemarks": "订单1\n买家：968、986、987、001、018、039\n卖家：",
-    "sellerRemarks": "订单1\n买家：968、986、987、001、018、039\n卖家：",
+    "remarks": [
+      "订单1\n买家：968、986、987、001、018、039"
+    ],
     "needShip": false,
     "promiseLastShipTimeFormatted": "2026-03-13 23:59",
     "totalSkuQuantity": 6,
@@ -51,8 +57,9 @@
   },
   {
     "nickName": "旺喜喜🍑",
-    "buyerRemarks": "订单1\n买家：979   918     874    870    846\n卖家：",
-    "sellerRemarks": "订单1\n买家：979   918     874    870    846\n卖家：",
+    "remarks": [
+      "订单1\n买家：979   918     874    870    846"
+    ],
     "needShip": true,
     "promiseLastShipTimeFormatted": "2026-02-11 07:56",
     "totalSkuQuantity": 5,
@@ -62,8 +69,9 @@
   },
   {
     "nickName": "追剧小能手",
-    "buyerRemarks": "订单1\n买家：084/085/086\n卖家：",
-    "sellerRemarks": "订单1\n买家：084/085/086\n卖家：",
+    "remarks": [
+      "订单1\n买家：084/085/086"
+    ],
     "needShip": true,
     "promiseLastShipTimeFormatted": "2026-02-11 01:30",
     "totalSkuQuantity": 4,
@@ -73,8 +81,9 @@
   },
   {
     "nickName": "zelenka卡卡",
-    "buyerRemarks": "订单1\n买家：82.83.66.76\n卖家：只果",
-    "sellerRemarks": "订单1\n买家：82.83.66.76\n卖家：只果",
+    "remarks": [
+      "订单1\n买家：82.83.66.76\n卖家：只果"
+    ],
     "needShip": true,
     "promiseLastShipTimeFormatted": "2026-02-11 01:28",
     "totalSkuQuantity": 4,
@@ -84,8 +93,10 @@
   },
   {
     "nickName": "哈吖",
-    "buyerRemarks": "订单1\n买家：050\n卖家：\n\n订单2\n买家：887 929 032\n卖家：",
-    "sellerRemarks": "订单1\n买家：050\n卖家：\n\n订单2\n买家：887 929 032\n卖家：",
+    "remarks": [
+      "订单1\n买家：050",
+      "订单2\n买家：887 929 032"
+    ],
     "needShip": true,
     "promiseLastShipTimeFormatted": "2026-02-11 00:43",
     "totalSkuQuantity": 4,
@@ -96,8 +107,9 @@
   },
   {
     "nickName": "Lucky🎊（戒甲版）",
-    "buyerRemarks": "订单1\n买家：932 030 062 lucky 不要工具包\n卖家：",
-    "sellerRemarks": "订单1\n买家：932 030 062 lucky 不要工具包\n卖家：",
+    "remarks": [
+      "订单1\n买家：932 030 062 lucky 不要工具包"
+    ],
     "needShip": true,
     "promiseLastShipTimeFormatted": "2026-02-11 08:58",
     "totalSkuQuantity": 3,
@@ -107,8 +119,9 @@
   },
   {
     "nickName": "黑炭6岁半🙀",
-    "buyerRemarks": "订单1\n买家：\n卖家：",
-    "sellerRemarks": "订单1\n买家：\n卖家：",
+    "remarks": [
+      "订单1\n买家："
+    ],
     "needShip": false,
     "promiseLastShipTimeFormatted": "2026-03-13 23:59",
     "totalSkuQuantity": 3,
@@ -118,8 +131,9 @@
   },
   {
     "nickName": "星冰乐",
-    "buyerRemarks": "订单1\n买家：11、12、34、还有一个送的\n卖家：",
-    "sellerRemarks": "订单1\n买家：11、12、34、还有一个送的\n卖家：",
+    "remarks": [
+      "订单1\n买家：11、12、34、还有一个送的"
+    ],
     "needShip": true,
     "promiseLastShipTimeFormatted": "2026-02-11 03:32",
     "totalSkuQuantity": 3,
@@ -129,8 +143,10 @@
   },
   {
     "nickName": "butterfly RF",
-    "buyerRemarks": "订单1\n买家：77\n卖家：宠75 发圆通除了袋子别的都不要\n\n订单2\n买家：843 847\n卖家：",
-    "sellerRemarks": "订单1\n买家：77\n卖家：宠75 发圆通除了袋子别的都不要\n\n订单2\n买家：843 847\n卖家：",
+    "remarks": [
+      "订单1\n买家：77\n卖家：宠75 发圆通除了袋子别的都不要",
+      "订单2\n买家：843 847"
+    ],
     "needShip": true,
     "promiseLastShipTimeFormatted": "2026-02-11 00:22",
     "totalSkuQuantity": 3,
@@ -141,8 +157,9 @@
   },
   {
     "nickName": "Y",
-    "buyerRemarks": "订单1\n买家：936➕022➕041  盒子  工具包（上次没给我发工具包，麻烦多给几个） 谢谢\n卖家：",
-    "sellerRemarks": "订单1\n买家：936➕022➕041  盒子  工具包（上次没给我发工具包，麻烦多给几个） 谢谢\n卖家：",
+    "remarks": [
+      "订单1\n买家：936➕022➕041  盒子  工具包（上次没给我发工具包，麻烦多给几个） 谢谢"
+    ],
     "needShip": true,
     "promiseLastShipTimeFormatted": "2026-02-11 00:35",
     "totalSkuQuantity": 3,
@@ -152,8 +169,9 @@
   },
   {
     "nickName": "小紫薯008",
-    "buyerRemarks": "订单1\n买家：908 931 957 只要果冻胶 密封袋\n卖家：",
-    "sellerRemarks": "订单1\n买家：908 931 957 只要果冻胶 密封袋\n卖家：",
+    "remarks": [
+      "订单1\n买家：908 931 957 只要果冻胶 密封袋"
+    ],
     "needShip": true,
     "promiseLastShipTimeFormatted": "2026-02-11 00:12",
     "totalSkuQuantity": 3,
@@ -163,8 +181,9 @@
   },
   {
     "nickName": "蕾蕾",
-    "buyerRemarks": "订单1\n买家：853，981 不需要工具包，果冻胶可以 谢谢☺️\n卖家：",
-    "sellerRemarks": "订单1\n买家：853，981 不需要工具包，果冻胶可以 谢谢☺️\n卖家：",
+    "remarks": [
+      "订单1\n买家：853，981 不需要工具包，果冻胶可以 谢谢☺️"
+    ],
     "needShip": true,
     "promiseLastShipTimeFormatted": "2026-02-11 08:02",
     "totalSkuQuantity": 2,
@@ -174,8 +193,10 @@
   },
   {
     "nickName": "时光静好",
-    "buyerRemarks": "订单1\n买家：补邮\n卖家：\n\n订单2\n买家：946、要盒子\n卖家：",
-    "sellerRemarks": "订单1\n买家：补邮\n卖家：\n\n订单2\n买家：946、要盒子\n卖家：",
+    "remarks": [
+      "订单1\n买家：补邮",
+      "订单2\n买家：946、要盒子"
+    ],
     "needShip": true,
     "promiseLastShipTimeFormatted": "2026-02-11 01:04",
     "totalSkuQuantity": 2,
@@ -186,8 +207,9 @@
   },
   {
     "nickName": "嘛哩嘛哩哄",
-    "buyerRemarks": "订单1\n买家：080 081\n卖家：",
-    "sellerRemarks": "订单1\n买家：080 081\n卖家：",
+    "remarks": [
+      "订单1\n买家：080 081"
+    ],
     "needShip": true,
     "promiseLastShipTimeFormatted": "2026-02-11 01:15",
     "totalSkuQuantity": 2,
@@ -197,8 +219,9 @@
   },
   {
     "nickName": "伴🐾",
-    "buyerRemarks": "订单1\n买家：060  079\n卖家：",
-    "sellerRemarks": "订单1\n买家：060  079\n卖家：",
+    "remarks": [
+      "订单1\n买家：060  079"
+    ],
     "needShip": true,
     "promiseLastShipTimeFormatted": "2026-02-11 01:13",
     "totalSkuQuantity": 2,
@@ -208,8 +231,10 @@
   },
   {
     "nickName": "领导克星",
-    "buyerRemarks": "订单1\n买家：078\n卖家：\n\n订单2\n买家：072\n卖家：",
-    "sellerRemarks": "订单1\n买家：078\n卖家：\n\n订单2\n买家：072\n卖家：",
+    "remarks": [
+      "订单1\n买家：078",
+      "订单2\n买家：072"
+    ],
     "needShip": true,
     "promiseLastShipTimeFormatted": "2026-02-11 00:52",
     "totalSkuQuantity": 2,
@@ -220,8 +245,9 @@
   },
   {
     "nickName": "🍧奶昔DD.",
-    "buyerRemarks": "订单1\n买家：051/068\n卖家：",
-    "sellerRemarks": "订单1\n买家：051/068\n卖家：",
+    "remarks": [
+      "订单1\n买家：051/068"
+    ],
     "needShip": true,
     "promiseLastShipTimeFormatted": "2026-02-11 01:08",
     "totalSkuQuantity": 2,
@@ -231,8 +257,9 @@
   },
   {
     "nickName": "Jongjong",
-    "buyerRemarks": "订单1\n买家：071和956\n卖家：",
-    "sellerRemarks": "订单1\n买家：071和956\n卖家：",
+    "remarks": [
+      "订单1\n买家：071和956"
+    ],
     "needShip": true,
     "promiseLastShipTimeFormatted": "2026-02-11 01:00",
     "totalSkuQuantity": 2,
@@ -242,8 +269,10 @@
   },
   {
     "nickName": "椰",
-    "buyerRemarks": "订单1\n买家：073\n卖家：\n\n订单2\n买家：015\n卖家：",
-    "sellerRemarks": "订单1\n买家：073\n卖家：\n\n订单2\n买家：015\n卖家：",
+    "remarks": [
+      "订单1\n买家：073",
+      "订单2\n买家：015"
+    ],
     "needShip": true,
     "promiseLastShipTimeFormatted": "2026-02-11 00:05",
     "totalSkuQuantity": 2,
@@ -254,8 +283,9 @@
   },
   {
     "nickName": "猪猪欢喜🐷",
-    "buyerRemarks": "订单1\n买家：064  069\n卖家：",
-    "sellerRemarks": "订单1\n买家：064  069\n卖家：",
+    "remarks": [
+      "订单1\n买家：064  069"
+    ],
     "needShip": true,
     "promiseLastShipTimeFormatted": "2026-02-11 00:53",
     "totalSkuQuantity": 2,
@@ -265,8 +295,9 @@
   },
   {
     "nickName": "望海潮",
-    "buyerRemarks": "订单1\n买家：873  995\n卖家：",
-    "sellerRemarks": "订单1\n买家：873  995\n卖家：",
+    "remarks": [
+      "订单1\n买家：873  995"
+    ],
     "needShip": true,
     "promiseLastShipTimeFormatted": "2026-02-11 00:50",
     "totalSkuQuantity": 2,
@@ -276,8 +307,9 @@
   },
   {
     "nickName": "玉米",
-    "buyerRemarks": "订单1\n买家：989.067不要工具包只要果冻胶，不要盒子要袋子\n卖家：",
-    "sellerRemarks": "订单1\n买家：989.067不要工具包只要果冻胶，不要盒子要袋子\n卖家：",
+    "remarks": [
+      "订单1\n买家：989.067不要工具包只要果冻胶，不要盒子要袋子"
+    ],
     "needShip": true,
     "promiseLastShipTimeFormatted": "2026-02-11 00:44",
     "totalSkuQuantity": 2,
@@ -287,8 +319,10 @@
   },
   {
     "nickName": "紫薇月色",
-    "buyerRemarks": "订单1\n买家：065果冻胶和盒子\n卖家：\n\n订单2\n买家：058果冻胶和盒子\n卖家：",
-    "sellerRemarks": "订单1\n买家：065果冻胶和盒子\n卖家：\n\n订单2\n买家：058果冻胶和盒子\n卖家：",
+    "remarks": [
+      "订单1\n买家：065果冻胶和盒子",
+      "订单2\n买家：058果冻胶和盒子"
+    ],
     "needShip": true,
     "promiseLastShipTimeFormatted": "2026-02-11 00:37",
     "totalSkuQuantity": 2,
@@ -299,8 +333,10 @@
   },
   {
     "nickName": "山鬼不识字",
-    "buyerRemarks": "订单1\n买家：063\n卖家：\n\n订单2\n买家：057\n卖家：",
-    "sellerRemarks": "订单1\n买家：063\n卖家：\n\n订单2\n买家：057\n卖家：",
+    "remarks": [
+      "订单1\n买家：063",
+      "订单2\n买家：057"
+    ],
     "needShip": true,
     "promiseLastShipTimeFormatted": "2026-02-11 00:32",
     "totalSkuQuantity": 2,
@@ -311,8 +347,10 @@
   },
   {
     "nickName": "亚米亚米",
-    "buyerRemarks": "订单1\n买家：\n卖家：\n\n订单2\n买家：910\n卖家：",
-    "sellerRemarks": "订单1\n买家：\n卖家：\n\n订单2\n买家：910\n卖家：",
+    "remarks": [
+      "订单1\n买家：",
+      "订单2\n买家：910"
+    ],
     "needShip": true,
     "promiseLastShipTimeFormatted": "2026-02-11 00:34",
     "totalSkuQuantity": 2,
@@ -323,8 +361,10 @@
   },
   {
     "nickName": "大猪蹄在带娃",
-    "buyerRemarks": "订单1\n买家：56\n卖家：\n\n订单2\n买家：43\n卖家：",
-    "sellerRemarks": "订单1\n买家：56\n卖家：\n\n订单2\n买家：43\n卖家：",
+    "remarks": [
+      "订单1\n买家：56",
+      "订单2\n买家：43"
+    ],
     "needShip": true,
     "promiseLastShipTimeFormatted": "2026-02-11 00:11",
     "totalSkuQuantity": 2,
@@ -335,8 +375,9 @@
   },
   {
     "nickName": "炫炫饭（被吞评版）",
-    "buyerRemarks": "订单1\n买家：027  954\n卖家：",
-    "sellerRemarks": "订单1\n买家：027  954\n卖家：",
+    "remarks": [
+      "订单1\n买家：027  954"
+    ],
     "needShip": true,
     "promiseLastShipTimeFormatted": "2026-02-11 00:24",
     "totalSkuQuantity": 2,
@@ -346,8 +387,9 @@
   },
   {
     "nickName": "包包公主",
-    "buyerRemarks": "订单1\n买家：955/972 要盒子，只要果冻胶\n卖家：",
-    "sellerRemarks": "订单1\n买家：955/972 要盒子，只要果冻胶\n卖家：",
+    "remarks": [
+      "订单1\n买家：955/972 要盒子，只要果冻胶"
+    ],
     "needShip": true,
     "promiseLastShipTimeFormatted": "2026-02-11 00:06",
     "totalSkuQuantity": 2,
@@ -357,8 +399,9 @@
   },
   {
     "nickName": "棠梨煎雪",
-    "buyerRemarks": "订单1\n买家：\n卖家：",
-    "sellerRemarks": "订单1\n买家：\n卖家：",
+    "remarks": [
+      "订单1\n买家："
+    ],
     "needShip": true,
     "promiseLastShipTimeFormatted": "2026-02-11 07:18",
     "totalSkuQuantity": 1,
@@ -368,8 +411,9 @@
   },
   {
     "nickName": "天色好红。",
-    "buyerRemarks": "订单1\n买家：074\n卖家：",
-    "sellerRemarks": "订单1\n买家：074\n卖家：",
+    "remarks": [
+      "订单1\n买家：074"
+    ],
     "needShip": true,
     "promiseLastShipTimeFormatted": "2026-02-11 01:04",
     "totalSkuQuantity": 1,
@@ -379,8 +423,9 @@
   },
   {
     "nickName": "Rainer",
-    "buyerRemarks": "订单1\n买家：昨天707，今天055，盒子。不要工具只要多果冻胶\n卖家：",
-    "sellerRemarks": "订单1\n买家：昨天707，今天055，盒子。不要工具只要多果冻胶\n卖家：",
+    "remarks": [
+      "订单1\n买家：昨天707，今天055，盒子。不要工具只要多果冻胶"
+    ],
     "needShip": true,
     "promiseLastShipTimeFormatted": "2026-02-11 00:44",
     "totalSkuQuantity": 1,
@@ -390,8 +435,9 @@
   },
   {
     "nickName": "橘络",
-    "buyerRemarks": "订单1\n买家：919.942.944.960.047.053.052.054\n卖家：",
-    "sellerRemarks": "订单1\n买家：919.942.944.960.047.053.052.054\n卖家：",
+    "remarks": [
+      "订单1\n买家：919.942.944.960.047.053.052.054"
+    ],
     "needShip": true,
     "promiseLastShipTimeFormatted": "2026-02-11 00:37",
     "totalSkuQuantity": 1,
@@ -401,8 +447,9 @@
   },
   {
     "nickName": "祝绪",
-    "buyerRemarks": "订单1\n买家：\n卖家：",
-    "sellerRemarks": "订单1\n买家：\n卖家：",
+    "remarks": [
+      "订单1\n买家："
+    ],
     "needShip": true,
     "promiseLastShipTimeFormatted": "2026-02-11 00:17",
     "totalSkuQuantity": 1,
@@ -412,8 +459,9 @@
   },
   {
     "nickName": "郑小仓🐹",
-    "buyerRemarks": "订单1\n买家：049\n卖家：",
-    "sellerRemarks": "订单1\n买家：049\n卖家：",
+    "remarks": [
+      "订单1\n买家：049"
+    ],
     "needShip": true,
     "promiseLastShipTimeFormatted": "2026-02-11 00:14",
     "totalSkuQuantity": 1,
@@ -423,8 +471,9 @@
   },
   {
     "nickName": "啊啊啊清",
-    "buyerRemarks": "订单1\n买家：045\n卖家：",
-    "sellerRemarks": "订单1\n买家：045\n卖家：",
+    "remarks": [
+      "订单1\n买家：045"
+    ],
     "needShip": true,
     "promiseLastShipTimeFormatted": "2026-02-11 00:11",
     "totalSkuQuantity": 1,
@@ -434,8 +483,9 @@
   },
   {
     "nickName": "佳洺🌟",
-    "buyerRemarks": "订单1\n买家：038，要盒子\n卖家：",
-    "sellerRemarks": "订单1\n买家：038，要盒子\n卖家：",
+    "remarks": [
+      "订单1\n买家：038，要盒子"
+    ],
     "needShip": true,
     "promiseLastShipTimeFormatted": "2026-02-11 00:05",
     "totalSkuQuantity": 1,

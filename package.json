@@ -8,6 +8,9 @@
     "start": "node dist/index.js",
     "dev": "ts-node src/index.ts"
   },
+  "dependencies": {
+    "puppeteer": "^23.6.0"
+  },
   "devDependencies": {
     "@types/node": "^20.12.7",
     "ts-node": "^10.9.2",

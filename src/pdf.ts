@@ -35,22 +35,32 @@ function buildHtml(items: OutputItem[]): string {
     .map((item) => {
       const nickName = escapeHtml(item.nickName || "-");
       const statusText = item.needShip ? "发货" : "不发货";
-      const totalText = `${statusText} · 共${item.totalSkuQuantity}件`;
+      const statusType = item.needShip ? "ship" : "hold";
+      const qtyText = `共${item.totalSkuQuantity}件`;
       const timeText = escapeHtml(item.promiseLastShipTimeFormatted || "-");
       const remarksHtml = item.remarks
         .map((r) => `<div class="remark-line">${escapeHtml(r)}</div>`)
         .join("");
-      const orderIdsText = escapeHtml(item.orderIds.join(", "));
+      const orderIdsHtml = item.orderIds.map((id) => `<div class="order-line">${escapeHtml(id)}</div>`).join("");
 
       return `
-      <div class="page">
-        <div class="line line1">
+      <div class="page" data-status="${statusType}">
+        <div class="header">
           <div class="nick">${nickName}</div>
-          <div class="status">${totalText}</div>
+          <div class="meta">
+            <span class="badge">${statusText}</span>
+            <span class="qty">${qtyText}</span>
+          </div>
         </div>
-        <div class="line line2">最早承诺发货：${timeText}</div>
-        <div class="section remarks">${remarksHtml}</div>
-        <div class="section order-ids">${orderIdsText}</div>
+        <div class="time">最早承诺发货：${timeText}</div>
+        <div class="section remarks">
+          <div class="section-label">备注</div>
+          <div class="remark-lines">${remarksHtml}</div>
+        </div>
+        <div class="section order-ids">
+          <div class="section-label">订单号</div>
+          <div class="order-lines">${orderIdsHtml}</div>
+        </div>
       </div>
       `;
     })
@@ -74,58 +84,129 @@ function buildHtml(items: OutputItem[]): string {
       height: 100%;
     }
     body {
-      font-family: "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", "Heiti SC", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", sans-serif;
-      color: #111;
-      background: #fff;
+      --paper: #fbf9f6;
+      --ink: #141414;
+      --muted: #5f5f5f;
+      --line: #e0dacd;
+      --line-strong: #2f2f2f;
+      --accent-ship: #d04a3a;
+      --accent-ship-soft: #fde7e4;
+      --accent-hold: #5a5a5a;
+      --accent-hold-soft: #eef0f2;
+      font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", "Heiti SC",
+        "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
     }
     .page {
       width: ${PAGE_WIDTH_MM}mm;
       height: ${PAGE_HEIGHT_MM}mm;
-      padding: ${PAGE_PADDING_MM}mm;
+      padding: calc(${PAGE_PADDING_MM}mm * 2) ${PAGE_PADDING_MM}mm ${PAGE_PADDING_MM}mm;
       display: flex;
       flex-direction: column;
-      gap: 2mm;
+      gap: 2.2mm;
       page-break-after: always;
       overflow: hidden;
+      position: relative;
+      background: var(--paper);
+      border: 0.25mm solid var(--line);
+      border-radius: 2.4mm;
     }
     .page:last-child { page-break-after: auto; }
-    .line1 {
+    .page[data-status="ship"] {
+      --accent: var(--accent-ship);
+      --accent-soft: var(--accent-ship-soft);
+    }
+    .page[data-status="hold"] {
+      --accent: var(--accent-hold);
+      --accent-soft: var(--accent-hold-soft);
+    }
+    .header {
       display: flex;
-      align-items: baseline;
+      align-items: flex-end;
+      justify-content: space-between;
       gap: 2mm;
-      font-size: 10.5pt;
-      font-weight: 600;
     }
     .nick {
       flex: 1 1 auto;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
+      font-size: 13.6pt;
+      font-weight: 700;
+      letter-spacing: 0.2px;
     }
-    .status {
+    .meta {
+      display: flex;
+      align-items: center;
+      gap: 1.4mm;
       flex: 0 0 auto;
       white-space: nowrap;
-      font-size: 9.5pt;
-      font-weight: 600;
-      color: #222;
     }
-    .line2 {
-      font-size: 8.8pt;
-      color: #444;
+    .badge {
+      font-size: 7.4pt;
+      font-weight: 700;
+      padding: 0.5mm 1.5mm;
+      border-radius: 999px;
+      border: 0.2mm solid var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+      letter-spacing: 0.2px;
+    }
+    .qty {
+      font-size: 8.2pt;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .time {
+      font-size: 8.6pt;
+      color: var(--muted);
+      padding: 1mm 1.6mm;
+      border-radius: 1.4mm;
+      background: #fff;
+      box-shadow: inset 0 0 0 0.28mm var(--line-strong);
     }
     .section {
-      font-size: 8.8pt;
+      font-size: 8.6pt;
       line-height: 1.35;
       color: #222;
+      position: relative;
+      padding: 2.6mm 1.8mm 1.8mm;
+      border-radius: 1.8mm;
+      background: #fff;
+      box-shadow: inset 0 0 0 0.28mm var(--line-strong);
     }
-    .remarks {
+    .section-label {
+      position: absolute;
+      top: -1.5mm;
+      left: 1.6mm;
+      font-size: 6.6pt;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      color: var(--muted);
+      background: var(--paper);
+      padding: 0 1mm;
+    }
+    .remark-lines {
       display: flex;
       flex-direction: column;
-      gap: 1mm;
+      gap: 0.9mm;
+    }
+    .remark-line {
+      white-space: pre-wrap;
     }
     .order-ids {
-      word-break: break-all;
       color: #333;
+    }
+    .order-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8mm;
+    }
+    .order-line {
+      word-break: break-all;
     }
   </style>
 </head>
@@ -197,13 +278,35 @@ function buildHtml(items: OutputItem[]): string {
       }
 
       function clampOrderIds(orderEl, page) {
-        const fullText = orderEl.textContent || "";
-        if (!fullText) return;
-        if (isOverflow(page)) clampText(orderEl, fullText, page, false);
+        const lineEls = Array.from(orderEl.querySelectorAll(".order-line"));
+        const originalLines = lineEls.map((el) => el.textContent || "");
+
+        let removed = false;
+        while (isOverflow(page) && lineEls.length > 1) {
+          const last = lineEls.pop();
+          if (last && last.parentNode) last.parentNode.removeChild(last);
+          removed = true;
+        }
+
+        if (lineEls.length === 0) return;
+
+        const lastEl = lineEls[lineEls.length - 1];
+        const lastOriginal = originalLines[lineEls.length - 1] || "";
+
+        if (isOverflow(page)) {
+          clampText(lastEl, lastOriginal, page, removed);
+          return;
+        }
+
+        if (removed && lastEl) {
+          const base = lastEl.textContent || "";
+          if (!base.endsWith("…")) lastEl.textContent = base + "…";
+          if (isOverflow(page)) clampText(lastEl, lastOriginal, page, true);
+        }
       }
 
       function clampPage(page) {
-        const orderEl = page.querySelector(".order-ids");
+        const orderEl = page.querySelector(".order-lines");
         const remarksEl = page.querySelector(".remarks");
 
         if (orderEl) clampOrderIds(orderEl, page);

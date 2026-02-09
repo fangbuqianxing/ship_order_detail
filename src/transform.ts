@@ -189,7 +189,10 @@ export function transformOrders(rawInput: unknown, nowMs: number = Date.now()): 
     });
   }
 
-  out.sort((a, b) => b.totalSkuQuantity - a.totalSkuQuantity);
+  out.sort((a, b) => {
+    if (a.needShip !== b.needShip) return a.needShip ? -1 : 1;
+    return b.totalSkuQuantity - a.totalSkuQuantity;
+  });
 
   return out;
 }

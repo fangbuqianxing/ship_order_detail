@@ -3,6 +3,28 @@ import path from "node:path";
 import { generatePdf } from "./pdf";
 import { transformOrders } from "./transform";
 
+const KEYWORDS = ["只果", "果冻胶", "不要工具包", "裸甲", "什么都不要"];
+const HOUR_MS = 60 * 60 * 1000;
+
+function formatBeijing(tsMs: number): string {
+  const d = new Date(tsMs + 8 * HOUR_MS);
+  const yyyy = d.getUTCFullYear();
+  const mm = String(d.getUTCMonth() + 1).padStart(2, "0");
+  const dd = String(d.getUTCDate()).padStart(2, "0");
+  const hh = String(d.getUTCHours()).padStart(2, "0");
+  const mi = String(d.getUTCMinutes()).padStart(2, "0");
+  return `${yyyy}-${mm}-${dd} ${hh}:${mi}`;
+}
+
+function hasKeywordInRemarks(remarks: string[]): boolean {
+  for (const remark of remarks) {
+    for (const keyword of KEYWORDS) {
+      if (remark.includes(keyword)) return true;
+    }
+  }
+  return false;
+}
+
 function printUsage(): void {
   process.stderr.write(
     [
@@ -54,7 +76,40 @@ async function main(): Promise<void> {
   const json = JSON.parse(raw);
   const result = transformOrders(json);
 
+  const totalCount = result.length;
+  const needShipCount = result.filter((item) => item.needShip).length;
+  const needShipLargeCount = result.filter((item) => item.needShip && item.totalSkuQuantity > 3).length;
+
+  const needShipLargeSorted = result
+    .filter((item) => item.needShip && item.totalSkuQuantity > 3)
+    .sort((a, b) => b.totalSkuQuantity - a.totalSkuQuantity)
+    .map((item) => {
+      const name = item.nickName || "-";
+      const qty = item.totalSkuQuantity;
+      const flag = hasKeywordInRemarks(item.remarks) ? " 只果" : "";
+      return `${name}: ${qty}幅 ${flag}`;
+    });
+
+  process.stdout.write(`总数: ${totalCount}\n`);
+  process.stdout.write(`发货总数: ${needShipCount}\n`);
+  process.stdout.write(`发货且 totalSkuQuantity 大于 3 的数量: ${needShipLargeCount}\n`);
+  if (needShipLargeSorted.length > 0) {
+    process.stdout.write(`发货且 totalSkuQuantity 大于 3 列表:\n${needShipLargeSorted.join("\n")}\n`);
+  }
+
   if (pdfMode) {
+    result.unshift({
+      nickName: "郭三岁",
+      remarks: [
+        `发货总数: ${needShipCount}`,
+        `预估大盒数量: ${needShipLargeCount}`,
+      ],
+      needShip: true,
+      promiseLastShipTimeFormatted: formatBeijing(Date.now()),
+      totalSkuQuantity: totalCount,
+      orderIds: needShipLargeSorted,
+    });
+
     const pdfPath = await generatePdf(result, outputPath);
     process.stdout.write(`PDF generated: ${pdfPath}\n`);
     return;

@@ -52,7 +52,7 @@ function buildHtml(items: OutputItem[]): string {
             <span class="qty">${qtyText}</span>
           </div>
         </div>
-        <div class="time">最早承诺发货：${timeText}</div>
+        <div class="time">承诺发货时间：${timeText}</div>
         <div class="section remarks">
           <div class="section-label">备注</div>
           <div class="remark-lines">${remarksHtml}</div>

@@ -103,9 +103,6 @@ async function main(): Promise<void> {
 
     return `${name}: ${qty}幅 ${flag} ${prices}`;
   });
-  if (needShipOneOrderIds.length > 0) {
-    needShipLargeSorted.push(...needShipOneOrderIds);
-  }
 
   process.stdout.write(`总数: ${totalCount}\n`);
   process.stdout.write(`发货总数: ${needShipCount}\n`);
@@ -120,6 +117,9 @@ async function main(): Promise<void> {
   }
 
   if (pdfMode) {
+    if (needShipOneOrderIds.length > 0) {
+      needShipLargeSorted.push(...needShipOneOrderIds);
+    }
     result.unshift({
       nickName: "郭三岁",
       remarks: [

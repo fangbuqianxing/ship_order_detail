@@ -88,21 +88,24 @@ async function main(): Promise<void> {
     .map((item) => {
       const name = item.nickName || "-";
       const qty = item.totalSkuQuantity;
-      const flag = hasKeywordInRemarks(item.remarks) ? " 只果" : "";
+      const flag = hasKeywordInRemarks(item.remarks) ? "只果" : "";
       return `${name}: ${qty}幅 ${flag}`;
     });
-  const needShipOneOrderIds = result.filter((item) => item.needShip && item.totalSkuQuantity === 1).map((item) => {
-    const name = item.nickName || "-";
-    const qty = item.totalSkuQuantity;
-    const flag = hasKeywordInRemarks(item.remarks) ? " 只果" : "";
-    const prices = item.prices.map((price) => {
-      if (!Number.isFinite(price)) return "-";
-      const value = (price / 100).toFixed(2).replace(/\.?0+$/, "");
-      return `¥${value}`;
-    }).join(", ");
+  const needShipOneOrderIds = result
+    .filter((item) => item.needShip && item.totalSkuQuantity === 1)
+    .sort((a, b) => a.prices[0] - b.prices[0])
+    .map((item) => {
+      const name = item.nickName || "-";
+      const qty = item.totalSkuQuantity;
+      const flag = hasKeywordInRemarks(item.remarks) ? "只果" : "";
+      const prices = item.prices.map((price) => {
+        if (!Number.isFinite(price)) return "-";
+        const value = (price / 100).toFixed(2).replace(/\.?0+$/, "");
+        return `¥${value}`;
+      }).join(", ");
 
-    return `${name}: ${qty}幅 ${flag} ${prices}`;
-  });
+      return `${name}: ${qty}幅 ${flag} ${prices}`;
+    });
 
   process.stdout.write(`总数: ${totalCount}\n`);
   process.stdout.write(`发货总数: ${needShipCount}\n`);

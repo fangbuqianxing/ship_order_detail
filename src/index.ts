@@ -79,6 +79,8 @@ async function main(): Promise<void> {
   const totalCount = result.length;
   const needShipCount = result.filter((item) => item.needShip).length;
   const needShipLargeCount = result.filter((item) => item.needShip && item.totalSkuQuantity > 3).length;
+  const needShipOneCount = result.filter((item) => item.needShip && item.totalSkuQuantity === 1).length;
+  const needShipMediumCount = result.filter((item) => item.needShip && item.totalSkuQuantity > 1 && item.totalSkuQuantity <= 3).length;
 
   const needShipLargeSorted = result
     .filter((item) => item.needShip && item.totalSkuQuantity > 3)
@@ -93,6 +95,8 @@ async function main(): Promise<void> {
   process.stdout.write(`总数: ${totalCount}\n`);
   process.stdout.write(`发货总数: ${needShipCount}\n`);
   process.stdout.write(`发货且 totalSkuQuantity 大于 3 的数量: ${needShipLargeCount}\n`);
+  process.stdout.write(`发货且 totalSkuQuantity 大于 1 且小于等于 3 的数量: ${needShipMediumCount}\n`);
+  process.stdout.write(`发货且 totalSkuQuantity 等于 1 的数量: ${needShipOneCount}\n`);
   if (needShipLargeSorted.length > 0) {
     process.stdout.write(`发货且 totalSkuQuantity 大于 3 列表:\n${needShipLargeSorted.join("\n")}\n`);
   }
@@ -102,7 +106,7 @@ async function main(): Promise<void> {
       nickName: "郭三岁",
       remarks: [
         `发货总数: ${needShipCount}`,
-        `预估大盒数量: ${needShipLargeCount}`,
+        `大盒数量: ${needShipLargeCount}, 中盒数量: ${needShipMediumCount}, 一幅数量: ${needShipOneCount}`,
       ],
       needShip: true,
       promiseLastShipTimeFormatted: formatBeijing(Date.now()),

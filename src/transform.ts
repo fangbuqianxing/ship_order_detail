@@ -32,7 +32,12 @@ export type OutputItem = {
   promiseLastShipTimeFormatted: string;
   totalSkuQuantity: number;
   orderIds: string[];
-  prices: number[];
+  prices: OutputPrice[];
+};
+
+export type OutputPrice = {
+  price: number;
+  quantity: number;
 };
 
 type UserAgg = {
@@ -42,7 +47,7 @@ type UserAgg = {
   earliestPromiseLastShipTime: number | null;
   orderIds: string[];
   totalSkuQuantity: number;
-  prices: number[];
+  prices: OutputPrice[];
   remarkPairs: Array<{ buyer: string; seller: string }>;
 };
 
@@ -83,16 +88,31 @@ function calcOrderSkuQuantity(skus: WorkOrderDetail["skus"]): number {
   return sum;
 }
 
-function collectSkuSoldPrices(skus: WorkOrderDetail["skus"]): number[] {
+function collectSkuSoldPrices(skus: WorkOrderDetail["skus"]): OutputPrice[] {
   if (!Array.isArray(skus)) return [];
-  const prices: number[] = [];
+  const prices: OutputPrice[] = [];
   for (const s of skus) {
     const price = s?.sku_sold_price;
     if (typeof price === "number" && Number.isFinite(price)) {
-      prices.push(price);
+      prices.push({
+        price,
+        quantity: typeof s?.sku_quantity === "number" && Number.isFinite(s.sku_quantity) ? s.sku_quantity : 0,
+      });
     }
   }
   return prices;
+}
+
+function mergePrices(target: OutputPrice[], incoming: OutputPrice[]): void {
+  for (const item of incoming) {
+    const existing = target.find((priceItem) => priceItem.price === item.price);
+    if (existing) {
+      existing.quantity += item.quantity;
+      continue;
+    }
+
+    target.push({ ...item });
+  }
 }
 
 function buildRemarksText(pairs: Array<{ buyer: string; seller: string }>): string[] {
@@ -170,7 +190,7 @@ export function transformOrders(rawInput: unknown, nowMs: number = Date.now()): 
 
       agg.orderIds.push(orderId);
       agg.totalSkuQuantity += orderSkuQty;
-      agg.prices.push(...orderPrices);
+      mergePrices(agg.prices, orderPrices);
       agg.needShip = agg.needShip || orderNeedShip;
 
       if (typeof promiseLastShipTime === "number" && Number.isFinite(promiseLastShipTime)) {

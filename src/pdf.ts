@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import puppeteer from "puppeteer";
-import type { OutputItem } from "./transform";
+import type { OutputItem, OutputPrice } from "./transform";
 
 const PAGE_WIDTH_MM = 76;
 const PAGE_HEIGHT_MM = 130;
@@ -30,10 +30,10 @@ function escapeHtml(input: string): string {
     .replace(/'/g, "&#39;");
 }
 
-function formatPrice(price: number): string {
-  if (!Number.isFinite(price)) return "-";
-  const value = (price / 100).toFixed(2).replace(/\.?0+$/, "");
-  return `¥${value}`;
+function formatPrice(item: OutputPrice): string {
+  if (!Number.isFinite(item.price)) return "-";
+  const value = (item.price / 100).toFixed(2).replace(/\.?0+$/, "");
+  return item.quantity > 1 ? `¥${value} * ${item.quantity}` : `¥${value}`;
 }
 
 function buildHtml(items: OutputItem[]): string {

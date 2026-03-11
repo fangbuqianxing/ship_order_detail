@@ -25,6 +25,12 @@ function hasKeywordInRemarks(remarks: string[]): boolean {
   return false;
 }
 
+function formatPriceWithQuantity(item: { price: number; quantity: number }): string {
+  if (!Number.isFinite(item.price)) return "-";
+  const value = (item.price / 100).toFixed(2).replace(/\.?0+$/, "");
+  return item.quantity !== 1 ? `¥${value} * ${item.quantity}` : `¥${value}`;
+}
+
 function printUsage(): void {
   process.stderr.write(
     [
@@ -93,16 +99,12 @@ async function main(): Promise<void> {
     });
   const needShipOneOrderIds = result
     .filter((item) => item.needShip && item.totalSkuQuantity === 1)
-    .sort((a, b) => a.prices[0] - b.prices[0])
+    .sort((a, b) => (a.prices[0]?.price ?? Number.POSITIVE_INFINITY) - (b.prices[0]?.price ?? Number.POSITIVE_INFINITY))
     .map((item) => {
       const name = item.nickName || "-";
       const qty = item.totalSkuQuantity;
       const flag = hasKeywordInRemarks(item.remarks) ? "只果" : "";
-      const prices = item.prices.map((price) => {
-        if (!Number.isFinite(price)) return "-";
-        const value = (price / 100).toFixed(2).replace(/\.?0+$/, "");
-        return `¥${value}`;
-      }).join(", ");
+      const prices = item.prices.map(formatPriceWithQuantity).join(", ");
 
       return `${name}: ${qty}幅 ${flag} ${prices}`;
     });

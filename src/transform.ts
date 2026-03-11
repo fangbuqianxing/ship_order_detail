@@ -18,6 +18,7 @@ type WorkOrderDetail = {
     sku_quantity?: number;
     sku_sold_price?: number;
   }>;
+  order_tag_list?: string[];
 };
 
 type TopLevelItem = {
@@ -50,8 +51,6 @@ const MIN = 60 * MS;
 const HOUR = 60 * MIN;
 const DAY = 24 * HOUR;
 
-const TWO_DAYS = 2 * DAY;
-const FIVE_MIN = 5 * MIN;
 const ONE_DAY = 1 * DAY;
 
 function formatBeijing(tsMs: number): string {
@@ -64,17 +63,14 @@ function formatBeijing(tsMs: number): string {
   return `${yyyy}-${mm}-${dd} ${hh}:${mi}`;
 }
 
-function isOrderNeedShip(paidTime: number, promiseLastShipTime: number, nowMs: number): boolean {
-  const diff = promiseLastShipTime - paidTime;
+function isOrderNeedShip(orderDetail: WorkOrderDetail, nowMs: number): boolean {
+  if (!orderDetail.order_tag_list?.includes("CONSULT")) return true;
 
-  if (Math.abs(diff - TWO_DAYS) <= FIVE_MIN) return true;
+  const promiseLastShipTime = orderDetail.promise_last_ship_time;
+  if (typeof promiseLastShipTime !== "number" || !Number.isFinite(promiseLastShipTime)) return true;
 
-  if (diff > TWO_DAYS) {
-    const left = promiseLastShipTime - nowMs;
-    if (left < ONE_DAY) return true;
-  }
-
-  return false;
+  const left = promiseLastShipTime - nowMs;
+  return left < ONE_DAY;
 }
 
 function calcOrderSkuQuantity(skus: WorkOrderDetail["skus"]): number {
@@ -149,11 +145,8 @@ export function transformOrders(rawInput: unknown, nowMs: number = Date.now()): 
       const nickName = od?.user_info?.nick_name ?? "";
       const orderId = od?.order_id ?? "";
 
-      const paidTime = od?.paid_time;
       const promiseLastShipTime = od?.promise_last_ship_time;
-
-      const canJudge = typeof paidTime === "number" && typeof promiseLastShipTime === "number";
-      const orderNeedShip = canJudge ? isOrderNeedShip(paidTime!, promiseLastShipTime!, nowMs) : false;
+      const orderNeedShip = isOrderNeedShip(od, nowMs);
 
       const orderSkuQty = calcOrderSkuQuantity(od?.skus);
       const orderPrices = collectSkuSoldPrices(od?.skus);

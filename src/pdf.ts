@@ -47,7 +47,8 @@ function buildHtml(items: OutputItem[]): string {
       const remarksHtml = item.remarks
         .map((r) => `<div class="remark-line">${escapeHtml(r)}</div>`)
         .join("");
-      const orderIdsHtml = item.orderIds.map((id) => `<div class="order-line">${escapeHtml(id)}</div>`).join("");
+      const orderIdsText = item.orderIds.map((id) => escapeHtml(id)).join(" | ");
+      const orderIdsHtml = `<div class="order-line">${orderIdsText}</div>`;
       const priceValues = item.prices;
       const pricesText = priceValues
         .map((price) => escapeHtml(formatPrice(price)).replace(/ /g, "&nbsp;"))
@@ -228,13 +229,13 @@ function buildHtml(items: OutputItem[]): string {
       gap: 0.8mm;
     }
     .order-line {
-      word-break: break-all;
-    }
-    .order-line {
-      font-size: 6.8pt;
+      font-size: 7.4pt;
+      word-break: normal;
+      overflow-wrap: normal;
     }
     .price-line {
       word-break: normal;
+      overflow-wrap: normal;
     }
   </style>
 </head>

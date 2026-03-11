@@ -30,6 +30,12 @@ function escapeHtml(input: string): string {
     .replace(/'/g, "&#39;");
 }
 
+function formatPrice(price: number): string {
+  if (!Number.isFinite(price)) return "-";
+  const value = (price / 100).toFixed(2).replace(/\.?0+$/, "");
+  return `¥${value}`;
+}
+
 function buildHtml(items: OutputItem[]): string {
   const pages = items
     .map((item) => {
@@ -42,6 +48,17 @@ function buildHtml(items: OutputItem[]): string {
         .map((r) => `<div class="remark-line">${escapeHtml(r)}</div>`)
         .join("");
       const orderIdsHtml = item.orderIds.map((id) => `<div class="order-line">${escapeHtml(id)}</div>`).join("");
+      const priceValues = Array.isArray(item.prices) && item.prices.length > 0 ? item.prices : [];
+      const pricesHtml = priceValues.map((price) => `<div class="price-line">${formatPrice(price)}</div>`).join("");
+      const priceSectionHtml =
+        item.totalSkuQuantity === 1
+          ? `
+        <div class="section prices">
+          <div class="section-label">价格</div>
+          <div class="price-lines">${pricesHtml || '<div class="price-line">-</div>'}</div>
+        </div>
+        `
+          : "";
 
       return `
       <div class="page" data-status="${statusType}">
@@ -61,6 +78,7 @@ function buildHtml(items: OutputItem[]): string {
           <div class="section-label">订单号</div>
           <div class="order-lines">${orderIdsHtml}</div>
         </div>
+        ${priceSectionHtml}
       </div>
       `;
     })
@@ -197,15 +215,18 @@ function buildHtml(items: OutputItem[]): string {
     .remark-line {
       white-space: pre-wrap;
     }
-    .order-ids {
+    .order-ids,
+    .prices {
       color: #333;
     }
-    .order-lines {
+    .order-lines,
+    .price-lines {
       display: flex;
       flex-direction: column;
       gap: 0.8mm;
     }
-    .order-line {
+    .order-line,
+    .price-line {
       word-break: break-all;
     }
   </style>

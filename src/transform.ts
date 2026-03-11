@@ -31,6 +31,7 @@ export type OutputItem = {
   promiseLastShipTimeFormatted: string;
   totalSkuQuantity: number;
   orderIds: string[];
+  prices: number[];
 };
 
 type UserAgg = {
@@ -40,6 +41,7 @@ type UserAgg = {
   earliestPromiseLastShipTime: number | null;
   orderIds: string[];
   totalSkuQuantity: number;
+  prices: number[];
   remarkPairs: Array<{ buyer: string; seller: string }>;
 };
 
@@ -83,6 +85,18 @@ function calcOrderSkuQuantity(skus: WorkOrderDetail["skus"]): number {
     if (Number.isFinite(q)) sum += q;
   }
   return sum;
+}
+
+function collectSkuSoldPrices(skus: WorkOrderDetail["skus"]): number[] {
+  if (!Array.isArray(skus)) return [];
+  const prices: number[] = [];
+  for (const s of skus) {
+    const price = s?.sku_sold_price;
+    if (typeof price === "number" && Number.isFinite(price)) {
+      prices.push(price);
+    }
+  }
+  return prices;
 }
 
 function buildRemarksText(pairs: Array<{ buyer: string; seller: string }>): string[] {
@@ -142,6 +156,7 @@ export function transformOrders(rawInput: unknown, nowMs: number = Date.now()): 
       const orderNeedShip = canJudge ? isOrderNeedShip(paidTime!, promiseLastShipTime!, nowMs) : false;
 
       const orderSkuQty = calcOrderSkuQuantity(od?.skus);
+      const orderPrices = collectSkuSoldPrices(od?.skus);
 
       let agg = map.get(userId);
       if (!agg) {
@@ -152,6 +167,7 @@ export function transformOrders(rawInput: unknown, nowMs: number = Date.now()): 
           earliestPromiseLastShipTime: null,
           orderIds: [],
           totalSkuQuantity: 0,
+          prices: [],
           remarkPairs: [],
         };
         map.set(userId, agg);
@@ -161,6 +177,7 @@ export function transformOrders(rawInput: unknown, nowMs: number = Date.now()): 
 
       agg.orderIds.push(orderId);
       agg.totalSkuQuantity += orderSkuQty;
+      agg.prices.push(...orderPrices);
       agg.needShip = agg.needShip || orderNeedShip;
 
       if (typeof promiseLastShipTime === "number" && Number.isFinite(promiseLastShipTime)) {
@@ -190,6 +207,7 @@ export function transformOrders(rawInput: unknown, nowMs: number = Date.now()): 
       promiseLastShipTimeFormatted: formattedPromise,
       totalSkuQuantity: agg.totalSkuQuantity,
       orderIds: agg.orderIds,
+      prices: agg.prices,
     });
   }
 

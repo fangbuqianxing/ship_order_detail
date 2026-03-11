@@ -9,12 +9,13 @@
 
 输出结果：
 - 数组，按 `totalSkuQuantity` 从大到小排序。
-- 字段：`nickName`、`buyerRemarks`、`sellerRemarks`、`needShip`、`promiseLastShipTimeFormatted`、`totalSkuQuantity`、`orderIds`。
+- 字段：`nickName`、`buyerRemarks`、`sellerRemarks`、`needShip`、`promiseLastShipTimeFormatted`、`totalSkuQuantity`、`orderIds`、`prices`。
 
 关键规则：
 - 同一 `user_id` 合并为一条记录。
 - “是否需要发货”满足任一订单即可。
 - `promiseLastShipTimeFormatted` 取最早承诺发货时间，按北京时间 `YYYY-MM-DD HH:mm` 输出。
+- `prices` 收集用户下所有 SKU 的 `sku_sold_price`，按原始遍历顺序输出。
 - 留言按订单顺序拼接，保留空行占位（如 `买家：` / `卖家：`）。
 
 使用方式：

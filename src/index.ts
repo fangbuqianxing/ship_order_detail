@@ -112,6 +112,7 @@ async function main(): Promise<void> {
       promiseLastShipTimeFormatted: formatBeijing(Date.now()),
       totalSkuQuantity: totalCount,
       orderIds: needShipLargeSorted,
+      prices: [],
     });
 
     const pdfPath = await generatePdf(result, outputPath);

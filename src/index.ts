@@ -91,6 +91,21 @@ async function main(): Promise<void> {
       const flag = hasKeywordInRemarks(item.remarks) ? " 只果" : "";
       return `${name}: ${qty}幅 ${flag}`;
     });
+  const needShipOneOrderIds = result.filter((item) => item.needShip && item.totalSkuQuantity === 1).map((item) => {
+    const name = item.nickName || "-";
+    const qty = item.totalSkuQuantity;
+    const flag = hasKeywordInRemarks(item.remarks) ? " 只果" : "";
+    const prices = item.prices.map((price) => {
+      if (!Number.isFinite(price)) return "-";
+      const value = (price / 100).toFixed(2).replace(/\.?0+$/, "");
+      return `¥${value}`;
+    }).join(", ");
+
+    return `${name}: ${qty}幅 ${flag} ${prices}`;
+  });
+  if (needShipOneOrderIds.length > 0) {
+    needShipLargeSorted.push(...needShipOneOrderIds);
+  }
 
   process.stdout.write(`总数: ${totalCount}\n`);
   process.stdout.write(`发货总数: ${needShipCount}\n`);
@@ -99,6 +114,9 @@ async function main(): Promise<void> {
   process.stdout.write(`发货且 totalSkuQuantity 等于 1 的数量: ${needShipOneCount}\n`);
   if (needShipLargeSorted.length > 0) {
     process.stdout.write(`发货且 totalSkuQuantity 大于 3 列表:\n${needShipLargeSorted.join("\n")}\n`);
+  }
+  if (needShipOneOrderIds.length > 0) {
+    process.stdout.write(`发货且 totalSkuQuantity 等于 1 列表:\n${needShipOneOrderIds.join("\n")}\n`);
   }
 
   if (pdfMode) {

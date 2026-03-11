@@ -74,11 +74,11 @@ function buildHtml(items: OutputItem[]): string {
           <div class="section-label">备注</div>
           <div class="remark-lines">${remarksHtml}</div>
         </div>
+        ${priceSectionHtml}
         <div class="section order-ids">
           <div class="section-label">订单号</div>
           <div class="order-lines">${orderIdsHtml}</div>
         </div>
-        ${priceSectionHtml}
       </div>
       `;
     })
@@ -228,6 +228,9 @@ function buildHtml(items: OutputItem[]): string {
     .order-line,
     .price-line {
       word-break: break-all;
+    }
+    .order-line {
+      font-size: 6.8pt;
     }
   </style>
 </head>

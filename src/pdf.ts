@@ -33,7 +33,7 @@ function escapeHtml(input: string): string {
 function formatPrice(item: OutputPrice): string {
   if (!Number.isFinite(item.price)) return "-";
   const value = (item.price / 100).toFixed(2).replace(/\.?0+$/, "");
-  return item.quantity > 1 ? `¥${value} * ${item.quantity}` : `¥${value}`;
+  return item.quantity > 1 ? `${value} * ${item.quantity}` : `${value}`;
 }
 
 function buildHtml(items: OutputItem[]): string {

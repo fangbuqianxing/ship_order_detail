@@ -48,16 +48,18 @@ function buildHtml(items: OutputItem[]): string {
         .map((r) => `<div class="remark-line">${escapeHtml(r)}</div>`)
         .join("");
       const orderIdsHtml = item.orderIds.map((id) => `<div class="order-line">${escapeHtml(id)}</div>`).join("");
-      const priceValues = Array.isArray(item.prices) && item.prices.length > 0 ? item.prices : [];
-      const pricesHtml = priceValues.map((price) => `<div class="price-line">${formatPrice(price)}</div>`).join("");
+      const priceValues = item.prices;
+      const pricesText = priceValues
+        .map((price) => escapeHtml(formatPrice(price)).replace(/ /g, "&nbsp;"))
+        .join("&nbsp;| ");
       const priceSectionHtml =
-        item.totalSkuQuantity === 1
+        priceValues.length > 0
           ? `
         <div class="section prices">
           <div class="section-label">价格</div>
-          <div class="price-lines">${pricesHtml || '<div class="price-line">-</div>'}</div>
+          <div class="price-lines"><div class="price-line">${pricesText}</div></div>
         </div>
-        `
+      `
           : "";
 
       return `
@@ -225,12 +227,14 @@ function buildHtml(items: OutputItem[]): string {
       flex-direction: column;
       gap: 0.8mm;
     }
-    .order-line,
-    .price-line {
+    .order-line {
       word-break: break-all;
     }
     .order-line {
       font-size: 6.8pt;
+    }
+    .price-line {
+      word-break: normal;
     }
   </style>
 </head>

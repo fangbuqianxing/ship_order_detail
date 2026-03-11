@@ -213,6 +213,7 @@ export function transformOrders(rawInput: unknown, nowMs: number = Date.now()): 
     const formattedPromise =
       typeof agg.earliestPromiseLastShipTime === "number" ? formatBeijing(agg.earliestPromiseLastShipTime) : "";
 
+    agg.prices.sort((a, b) => a.price - b.price);
     out.push({
       nickName: agg.nickName,
       remarks,

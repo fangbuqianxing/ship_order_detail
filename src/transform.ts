@@ -121,7 +121,7 @@ function buildRemarksText(pairs: Array<{ buyer: string; seller: string }>): stri
     const seller = (p.seller ?? "").trim();
     const lines = [`订单${idx + 1}`];
     if (buyer) {
-      lines[0] = lines[0] + ` 买家：${buyer}`;
+      lines[0] = lines[0] + `：${buyer}`;
     }
     if (seller) lines.push(`卖家：${seller}`);
     return lines.join("\n");

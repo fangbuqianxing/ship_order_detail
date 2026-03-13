@@ -25,7 +25,7 @@ function hasKeywordInRemarks(remarks: string[]): string {
   let hasBox = false;
 
   for (const remark of remarks) {
-    if (!primaryMatch) {
+    if (!primaryMatch || primaryMatch === "裸甲") {
       if (KEYWORDS.fruitOnly.some((keyword) => remark.includes(keyword))) {
         primaryMatch = "只果";
       } else if (KEYWORDS.bareNails.some((keyword) => remark.includes(keyword))) {

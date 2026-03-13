@@ -3,7 +3,11 @@ import path from "node:path";
 import { generatePdf } from "./pdf";
 import { transformOrders } from "./transform";
 
-const KEYWORDS = ["只果", "果冻胶", "不要工具包", "裸甲", "什么都不要"];
+const KEYWORDS = {
+  fruitOnly: ["只果", "果冻胶", "只m果"],
+  bareNails: ["不要工具包", "裸甲", "什么都不要"],
+  box: ["盒子"],
+} as const;
 const HOUR_MS = 60 * 60 * 1000;
 
 function formatBeijing(tsMs: number): string {
@@ -16,13 +20,28 @@ function formatBeijing(tsMs: number): string {
   return `${yyyy}-${mm}-${dd} ${hh}:${mi}`;
 }
 
-function hasKeywordInRemarks(remarks: string[]): boolean {
+function hasKeywordInRemarks(remarks: string[]): string {
+  let primaryMatch = "";
+  let hasBox = false;
+
   for (const remark of remarks) {
-    for (const keyword of KEYWORDS) {
-      if (remark.includes(keyword)) return true;
+    if (!primaryMatch) {
+      if (KEYWORDS.fruitOnly.some((keyword) => remark.includes(keyword))) {
+        primaryMatch = "只果";
+      } else if (KEYWORDS.bareNails.some((keyword) => remark.includes(keyword))) {
+        primaryMatch = "裸甲";
+      }
+    }
+
+    if (!hasBox && KEYWORDS.box.some((keyword) => remark.includes(keyword))) {
+      hasBox = true;
     }
   }
-  return false;
+
+  if (primaryMatch && hasBox) return `${primaryMatch}|盒子`;
+  if (primaryMatch) return primaryMatch;
+  if (hasBox) return "盒子";
+  return "";
 }
 
 function formatPriceWithQuantity(item: { price: number; quantity: number }): string {
@@ -94,8 +113,8 @@ async function main(): Promise<void> {
     .map((item) => {
       const name = item.nickName || "-";
       const qty = item.totalSkuQuantity;
-      const flag = hasKeywordInRemarks(item.remarks) ? "只果" : "";
-      return `${name}: ${qty}幅 ${flag}`;
+      const flag = hasKeywordInRemarks(item.remarks);
+      return `${name}: ${qty}幅${flag ? ` ${flag}` : ""}`;
     });
   const needShipOneOrderIds = result
     .filter((item) => item.needShip && item.totalSkuQuantity === 1)
@@ -103,10 +122,10 @@ async function main(): Promise<void> {
     .map((item) => {
       const name = item.nickName || "-";
       const qty = item.totalSkuQuantity;
-      const flag = hasKeywordInRemarks(item.remarks) ? "只果" : "";
+      const flag = hasKeywordInRemarks(item.remarks);
       const prices = item.prices.map(formatPriceWithQuantity).join(", ");
 
-      return `${name}: ${qty}幅 ${flag} ${prices}`;
+      return `${name}: ${qty}幅${flag ? ` ${flag}` : ""} ${prices}`;
     });
 
   process.stdout.write(`总数: ${totalCount}\n`);

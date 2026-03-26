@@ -30,6 +30,10 @@ type ParsedResponse = {
   workOrders: WorkOrder[];
 };
 
+type BrowserEndpointStatus = {
+  autoLaunched: boolean;
+};
+
 type CaptureResult =
   | {
       data: WorkOrder[];
@@ -219,8 +223,13 @@ async function waitForBrowserVersion(browserURL: string, timeoutMs: number): Pro
   return false;
 }
 
-async function ensureBrowserEndpoint(cliOptions: CliOptions, stdout: NodeJS.WriteStream): Promise<void> {
-  if (await fetchBrowserVersion(cliOptions.browserURL)) return;
+async function ensureBrowserEndpoint(
+  cliOptions: CliOptions,
+  stdout: NodeJS.WriteStream,
+): Promise<BrowserEndpointStatus> {
+  if (await fetchBrowserVersion(cliOptions.browserURL)) {
+    return { autoLaunched: false };
+  }
 
   const port = extractLocalDebugPort(cliOptions.browserURL);
   if (port === null) {
@@ -247,7 +256,6 @@ async function ensureBrowserEndpoint(cliOptions: CliOptions, stdout: NodeJS.Writ
       "--no-first-run",
       "--no-default-browser-check",
       "--new-window",
-      TARGET_PAGE_URL,
     ],
     {
       detached: true,
@@ -263,11 +271,31 @@ async function ensureBrowserEndpoint(cliOptions: CliOptions, stdout: NodeJS.Writ
   }
 
   stdout.write(`Chrome 调试端口已就绪: ${cliOptions.browserURL}\n`);
+  return { autoLaunched: true };
 }
 
 async function findTargetPage(browser: Browser): Promise<Page | null> {
   const pages = await browser.pages();
   return pages.find((page) => page.url().startsWith(TARGET_PAGE_URL)) ?? null;
+}
+
+function isStartupPage(page: Page): boolean {
+  const url = page.url();
+  return url === "" || url === "about:blank" || url === "chrome://newtab/" || url === "chrome://new-tab-page/";
+}
+
+async function openTargetPage(browser: Browser, stdout: NodeJS.WriteStream): Promise<void> {
+  const existingPage = await findTargetPage(browser);
+  if (existingPage) return;
+
+  const pages = await browser.pages();
+  const reusablePage = pages.find(isStartupPage) ?? pages[0] ?? (await browser.newPage());
+
+  stdout.write(`调试连接已建立，正在打开目标页面: ${TARGET_PAGE_URL}\n`);
+  await reusablePage.bringToFront();
+  await reusablePage.goto(TARGET_PAGE_URL, {
+    waitUntil: "domcontentloaded",
+  });
 }
 
 async function waitForTargetPage(browser: Browser, stdout: NodeJS.WriteStream): Promise<Page> {
@@ -450,16 +478,21 @@ async function main(): Promise<void> {
 
   const dataOutputPath = path.resolve(process.cwd(), cliOptions.dataOutputPath);
 
-  await ensureBrowserEndpoint(cliOptions, process.stdout);
+  const browserEndpointStatus = await ensureBrowserEndpoint(cliOptions, process.stdout);
 
   let browser: Browser;
   try {
     browser = await puppeteer.connect({
       browserURL: cliOptions.browserURL,
+      defaultViewport: null,
     });
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
     throw new Error(`无法连接到 Chrome 调试端口 ${cliOptions.browserURL}: ${message}`);
+  }
+
+  if (browserEndpointStatus.autoLaunched) {
+    await openTargetPage(browser, process.stdout);
   }
 
   const captureResult = await captureWorkOrders(browser, cliOptions.browserURL, dataOutputPath, process.stdout);

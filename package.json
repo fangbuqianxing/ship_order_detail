@@ -6,7 +6,9 @@
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "start": "node dist/index.js",
-    "dev": "ts-node src/index.ts"
+    "dev": "ts-node src/index.ts",
+    "capture": "ts-node src/capture.ts",
+    "test": "npm run build && node --test dist/capture-state.test.js"
   },
   "dependencies": {
     "puppeteer": "^23.6.0"

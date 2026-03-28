@@ -3,6 +3,7 @@
 type InputItem = {
   merged_buyer_remark?: string;
   merged_seller_remark?: string;
+  seller_id?: string;
   work_order_detail?: WorkOrderDetail[];
 };
 
@@ -26,6 +27,8 @@ type TopLevelItem = {
 };
 
 export type OutputItem = {
+  userId: string;
+  sellerId: string;
   nickName: string;
   remarks: string[];
   needShip: boolean;
@@ -42,6 +45,7 @@ export type OutputPrice = {
 
 type UserAgg = {
   userId: string;
+  sellerId: string;
   nickName: string;
   needShip: boolean;
   earliestPromiseLastShipTime: number | null;
@@ -152,6 +156,7 @@ export function transformOrders(rawInput: unknown, nowMs: number = Date.now()): 
   for (const rawItem of input) {
     const buyerRemarkMerged = typeof rawItem?.merged_buyer_remark === "string" ? rawItem.merged_buyer_remark : "";
     const sellerRemarkMerged = typeof rawItem?.merged_seller_remark === "string" ? rawItem.merged_seller_remark : "";
+    const sellerId = typeof rawItem?.seller_id === "string" ? rawItem.seller_id : "";
 
     const details = Array.isArray(rawItem?.work_order_detail) ? rawItem.work_order_detail : [];
     for (const od of details) {
@@ -175,6 +180,7 @@ export function transformOrders(rawInput: unknown, nowMs: number = Date.now()): 
       if (!agg) {
         agg = {
           userId,
+          sellerId,
           nickName,
           needShip: false,
           earliestPromiseLastShipTime: null,
@@ -187,6 +193,7 @@ export function transformOrders(rawInput: unknown, nowMs: number = Date.now()): 
       }
 
       if (!agg.nickName && nickName) agg.nickName = nickName;
+      if (!agg.sellerId && sellerId) agg.sellerId = sellerId;
 
       agg.orderIds.push(orderId);
       agg.totalSkuQuantity += orderSkuQty;
@@ -215,6 +222,8 @@ export function transformOrders(rawInput: unknown, nowMs: number = Date.now()): 
 
     agg.prices.sort((a, b) => a.price - b.price);
     out.push({
+      userId: agg.userId,
+      sellerId: agg.sellerId,
       nickName: agg.nickName,
       remarks,
       needShip: agg.needShip,

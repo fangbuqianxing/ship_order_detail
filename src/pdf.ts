@@ -36,10 +36,22 @@ function formatPrice(item: OutputPrice): string {
   return item.quantity > 1 ? `${value} * ${item.quantity}` : `${value}`;
 }
 
+function buildChatLink(item: OutputItem): string | null {
+  if (!item.userId || !item.sellerId) return null;
+
+  const customerId = encodeURIComponent(item.userId);
+  const sellerId = encodeURIComponent(item.sellerId);
+  return `eva:?type=createChat&customerId=${customerId}&sellerId=${sellerId}`;
+}
+
 function buildHtml(items: OutputItem[]): string {
   const pages = items
     .map((item) => {
       const nickName = escapeHtml(item.nickName || "-");
+      const chatLink = buildChatLink(item);
+      const nickHtml = chatLink
+        ? `<a class="nick-link" href="${escapeHtml(chatLink)}">${nickName}</a>`
+        : nickName;
       const statusText = item.needShip ? "发货" : "不发货";
       const statusType = item.needShip ? "ship" : "hold";
       const qtyText = `共${item.totalSkuQuantity}件`;
@@ -66,7 +78,7 @@ function buildHtml(items: OutputItem[]): string {
       return `
       <div class="page" data-status="${statusType}">
         <div class="header">
-          <div class="nick">${nickName}</div>
+          <div class="nick">${nickHtml}</div>
           <div class="meta">
             <span class="badge">${statusText}</span>
             <span class="qty">${qtyText}</span>
@@ -158,6 +170,10 @@ function buildHtml(items: OutputItem[]): string {
       font-size: 13.6pt;
       font-weight: 700;
       letter-spacing: 0.2px;
+    }
+    .nick-link {
+      color: inherit;
+      text-decoration: none;
     }
     .meta {
       display: flex;

@@ -117,6 +117,8 @@ export async function runPipeline(rawInput: unknown, options: RunPipelineOptions
       needShipLargeSorted.push(...needShipOneOrderIds);
     }
     result.unshift({
+      userId: "",
+      sellerId: "",
       nickName: "郭三岁",
       remarks: [
         `发货总数: ${needShipCount}`,

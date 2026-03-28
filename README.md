@@ -1,6 +1,6 @@
 # 项目说明
 
-本项目用于将订单 JSON 数据聚合为用户级汇总记录，输出可直接用于前端展示或后续生成可打印 PDF（PDF 部分等待后续需求）。
+本项目用于将订单 JSON 数据聚合为用户级汇总记录，输出可直接用于前端展示或生成可打印 PDF。
 
 输入要求：
 - JSON 数组。
@@ -9,7 +9,7 @@
 
 输出结果：
 - 数组，按 `totalSkuQuantity` 从大到小排序。
-- 字段：`nickName`、`buyerRemarks`、`sellerRemarks`、`needShip`、`promiseLastShipTimeFormatted`、`totalSkuQuantity`、`orderIds`、`prices`。
+- 字段：`userId`、`sellerId`、`nickName`、`remarks`、`needShip`、`promiseLastShipTimeFormatted`、`totalSkuQuantity`、`orderIds`、`prices`。
 
 关键规则：
 - 同一 `user_id` 合并为一条记录。
@@ -27,6 +27,7 @@
 - `npm run dev -- data.json --pdf`
 - 输出文件默认：`output/output-YYYYMMDD-HHmmss.pdf`
 - 自定义路径：`npm run dev -- data.json --pdf --out output/output.pdf`
+- PDF 中的昵称会带深链，点击后跳转到 `eva:?type=createChat&customerId=<userId>&sellerId=<sellerId>`
 
 半自动采集：
 - 运行 `npm run capture -- --pdf`

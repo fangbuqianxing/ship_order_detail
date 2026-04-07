@@ -48,7 +48,7 @@
           <button id="reset-button" class="text-button" type="button">重置筛选</button>
         </div>
 
-        <div class="filters-grid">
+        <div class="filter-row filter-row-primary">
           <label class="field">
             <span>昵称</span>
             <input id="filter-nickname" type="text" placeholder="支持部分匹配" />
@@ -72,7 +72,9 @@
               <option value="false">暂不发货</option>
             </select>
           </label>
+        </div>
 
+        <div class="filter-row filter-row-secondary">
           <label class="field">
             <span>下单时间开始</span>
             <input id="filter-order-time-start" type="datetime-local" />
@@ -82,7 +84,9 @@
             <span>下单时间结束</span>
             <input id="filter-order-time-end" type="datetime-local" />
           </label>
+        </div>
 
+        <div class="filter-row filter-row-tertiary">
           <label class="field">
             <span>承诺发货开始</span>
             <input id="filter-promise-start" type="datetime-local" />
@@ -92,16 +96,16 @@
             <span>承诺发货结束</span>
             <input id="filter-promise-end" type="datetime-local" />
           </label>
-        </div>
 
-        <div class="toolbar-row">
           <div class="quick-range-group">
             <span class="toolbar-label">快捷范围</span>
             <button class="quick-button" data-range="today" type="button">今天内</button>
             <button class="quick-button" data-range="twoDays" type="button">两天内</button>
             <button class="quick-button" data-range="threeDays" type="button">三天内</button>
           </div>
+        </div>
 
+        <div class="toolbar-row toolbar-row-actions">
           <label class="field field-sort">
             <span>排序方式</span>
             <select id="sort-select">
@@ -112,6 +116,7 @@
               <option value="earliestOrderTime:desc">最早下单时间降序</option>
             </select>
           </label>
+          <button id="query-button" class="action-button action-button-primary query-button" type="button">查询</button>
         </div>
       </section>
 

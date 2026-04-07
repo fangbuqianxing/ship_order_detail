@@ -66,6 +66,7 @@ const dom = {
   viewRoot: document.getElementById("view-root"),
   updateButton: document.getElementById("update-button"),
   pdfButton: document.getElementById("pdf-button"),
+  queryButton: document.getElementById("query-button"),
   resetButton: document.getElementById("reset-button"),
   filterNickname: document.getElementById("filter-nickname"),
   filterOrderId: document.getElementById("filter-order-id"),
@@ -93,6 +94,59 @@ function debounce(fn, wait) {
   return (...args) => {
     window.clearTimeout(timer);
     timer = window.setTimeout(() => fn(...args), wait);
+  };
+}
+
+function formatInputDateTime(date) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  const hour = String(date.getHours()).padStart(2, "0");
+  const minute = String(date.getMinutes()).padStart(2, "0");
+  return `${year}-${month}-${day}T${hour}:${minute}`;
+}
+
+function createDefaultFilters() {
+  const end = new Date();
+  const start = new Date(end);
+  start.setMonth(start.getMonth() - 3);
+
+  return {
+    keywordNickName: "",
+    orderId: "",
+    skuId: "",
+    needShip: "all",
+    orderTimeStart: formatInputDateTime(start),
+    orderTimeEnd: formatInputDateTime(end),
+    promiseStart: "",
+    promiseEnd: "",
+    promiseQuickRange: "",
+    sortSelection: "totalSkuQuantity:desc",
+  };
+}
+
+function buildQuickRangeInputs(range) {
+  const start = new Date();
+  const end = new Date(start);
+
+  if (range === "today") {
+    end.setHours(23, 59, 0, 0);
+  } else if (range === "twoDays") {
+    end.setDate(end.getDate() + 1);
+    end.setHours(23, 59, 0, 0);
+  } else if (range === "threeDays") {
+    end.setDate(end.getDate() + 2);
+    end.setHours(23, 59, 0, 0);
+  } else {
+    return {
+      promiseStart: "",
+      promiseEnd: "",
+    };
+  }
+
+  return {
+    promiseStart: formatInputDateTime(start),
+    promiseEnd: formatInputDateTime(end),
   };
 }
 
@@ -185,7 +239,7 @@ function renderMeta() {
     <article class="meta-card">
       <p class="meta-label">最近成功更新时间</p>
       <p class="meta-value">${escapeHtml(lastUpdate)}</p>
-      <p class="meta-caption">只在 `data.json` 成功重载后刷新</p>
+      <p class="meta-caption">只在 data.json 成功重载后刷新</p>
     </article>
     <article class="meta-card">
       <p class="meta-label">全量用户数</p>
@@ -234,8 +288,10 @@ function renderStatus() {
 
   dom.updateButton.disabled = state.updateStatus.isUpdating || state.loading.update;
   dom.pdfButton.disabled = state.loading.pdf;
+  dom.queryButton.disabled = state.loading.search;
   dom.updateButton.textContent = state.updateStatus.isUpdating ? "更新进行中" : state.loading.update ? "正在启动" : "更新数据";
   dom.pdfButton.textContent = state.loading.pdf ? "正在导出" : "导出全量 PDF";
+  dom.queryButton.textContent = state.loading.search ? "查询中" : "查询";
 }
 
 function renderSummary() {
@@ -656,19 +712,12 @@ async function pollUpdateStatus() {
   }
 }
 
-function updateTextFilter(key, value) {
+function updateFilterValue(key, value) {
   state.filters[key] = value;
-  debouncedSearch();
 }
 
-function updateImmediateFilter(key, value) {
-  state.filters[key] = value;
+const runSearchWithAlert = () =>
   runSearch().catch((error) => window.alert(error.message || "搜索失败"));
-}
-
-const debouncedSearch = debounce(() => {
-  runSearch().catch((error) => window.alert(error.message || "搜索失败"));
-}, 300);
 
 function attachEvents() {
   dom.updateButton.addEventListener("click", () => {
@@ -680,50 +729,61 @@ function attachEvents() {
   });
 
   dom.resetButton.addEventListener("click", () => {
-    state.filters = {
-      keywordNickName: "",
-      orderId: "",
-      skuId: "",
-      needShip: "all",
-      orderTimeStart: "",
-      orderTimeEnd: "",
-      promiseStart: "",
-      promiseEnd: "",
-      promiseQuickRange: "",
-      sortSelection: "totalSkuQuantity:desc",
-    };
+    state.filters = createDefaultFilters();
     syncFilterControls();
-    void runSearch();
+    void runSearchWithAlert();
   });
 
-  dom.filterNickname.addEventListener("input", (event) => updateTextFilter("keywordNickName", event.target.value));
-  dom.filterOrderId.addEventListener("input", (event) => updateTextFilter("orderId", event.target.value));
-  dom.filterSkuId.addEventListener("input", (event) => updateTextFilter("skuId", event.target.value));
-  dom.filterNeedShip.addEventListener("change", (event) => updateImmediateFilter("needShip", event.target.value));
-  dom.filterOrderTimeStart.addEventListener("change", (event) => updateImmediateFilter("orderTimeStart", event.target.value));
-  dom.filterOrderTimeEnd.addEventListener("change", (event) => updateImmediateFilter("orderTimeEnd", event.target.value));
+  dom.queryButton.addEventListener("click", () => {
+    void runSearchWithAlert();
+  });
+
+  dom.filterNickname.addEventListener("input", (event) => updateFilterValue("keywordNickName", event.target.value));
+  dom.filterOrderId.addEventListener("input", (event) => updateFilterValue("orderId", event.target.value));
+  dom.filterSkuId.addEventListener("input", (event) => updateFilterValue("skuId", event.target.value));
+  dom.filterNeedShip.addEventListener("change", (event) => updateFilterValue("needShip", event.target.value));
+  dom.filterOrderTimeStart.addEventListener("change", (event) => updateFilterValue("orderTimeStart", event.target.value));
+  dom.filterOrderTimeEnd.addEventListener("change", (event) => updateFilterValue("orderTimeEnd", event.target.value));
   dom.filterPromiseStart.addEventListener("change", (event) => {
     state.filters.promiseQuickRange = "";
     state.filters.promiseStart = event.target.value;
     syncFilterControls();
-    void runSearch();
   });
   dom.filterPromiseEnd.addEventListener("change", (event) => {
     state.filters.promiseQuickRange = "";
     state.filters.promiseEnd = event.target.value;
     syncFilterControls();
-    void runSearch();
   });
-  dom.sortSelect.addEventListener("change", (event) => updateImmediateFilter("sortSelection", event.target.value));
+  dom.sortSelect.addEventListener("change", (event) => updateFilterValue("sortSelection", event.target.value));
 
   for (const button of dom.quickButtons) {
     button.addEventListener("click", () => {
       const range = button.dataset.range || "";
-      state.filters.promiseQuickRange = state.filters.promiseQuickRange === range ? "" : range;
-      state.filters.promiseStart = "";
-      state.filters.promiseEnd = "";
+      const nextRange = state.filters.promiseQuickRange === range ? "" : range;
+      const nextInputs = buildQuickRangeInputs(nextRange);
+      state.filters.promiseQuickRange = nextRange;
+      state.filters.promiseStart = nextInputs.promiseStart;
+      state.filters.promiseEnd = nextInputs.promiseEnd;
       syncFilterControls();
-      void runSearch();
+    });
+  }
+
+  const searchableInputs = [
+    dom.filterNickname,
+    dom.filterOrderId,
+    dom.filterSkuId,
+    dom.filterNeedShip,
+    dom.filterOrderTimeStart,
+    dom.filterOrderTimeEnd,
+    dom.filterPromiseStart,
+    dom.filterPromiseEnd,
+    dom.sortSelect,
+  ];
+  for (const control of searchableInputs) {
+    control.addEventListener("keydown", (event) => {
+      if (event.key !== "Enter") return;
+      event.preventDefault();
+      void runSearchWithAlert();
     });
   }
 
@@ -764,6 +824,7 @@ function attachEvents() {
 }
 
 async function bootstrap() {
+  state.filters = createDefaultFilters();
   state.selectedUserId = getRouteUserId();
   syncFilterControls();
   attachEvents();

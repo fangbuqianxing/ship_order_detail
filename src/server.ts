@@ -1,6 +1,7 @@
 import { spawn, type ChildProcess } from "node:child_process";
 import fs from "node:fs";
 import http, { type IncomingMessage, type ServerResponse } from "node:http";
+import { type AddressInfo } from "node:net";
 import path from "node:path";
 import { URL } from "node:url";
 import {
@@ -582,16 +583,51 @@ async function handleRequest(app: LocalOrderWorkbench, req: IncomingMessage, res
   }
 }
 
+function listenOnce(server: http.Server, port: number, host: string): Promise<void> {
+  return new Promise((resolve, reject) => {
+    const onError = (error: NodeJS.ErrnoException) => {
+      server.off("listening", onListening);
+      reject(error);
+    };
+    const onListening = () => {
+      server.off("error", onError);
+      resolve();
+    };
+
+    server.once("error", onError);
+    server.once("listening", onListening);
+    server.listen(port, host);
+  });
+}
+
 async function main(): Promise<void> {
-  const port = Number(process.env.PORT ?? "3000");
+  const preferredPort = Number(process.env.PORT ?? "8888");
+  const host = "127.0.0.1";
   const app = new LocalOrderWorkbench(process.cwd());
   const server = http.createServer((req, res) => {
     void handleRequest(app, req, res);
   });
 
-  server.listen(port, "127.0.0.1", () => {
-    process.stdout.write(`Web workbench listening on http://127.0.0.1:${port}\n`);
-  });
+  let selectedPort = preferredPort;
+
+  try {
+    await listenOnce(server, preferredPort, host);
+  } catch (error) {
+    const err = error as NodeJS.ErrnoException;
+    if (err.code !== "EADDRINUSE") throw error;
+
+    process.stdout.write(`Port ${preferredPort} is occupied, falling back to an available port.\n`);
+    await listenOnce(server, 0, host);
+    const address = server.address() as AddressInfo | null;
+    selectedPort = address?.port ?? preferredPort;
+  }
+
+  if (selectedPort === preferredPort) {
+    const address = server.address() as AddressInfo | null;
+    selectedPort = address?.port ?? preferredPort;
+  }
+
+  process.stdout.write(`Web workbench listening on http://${host}:${selectedPort}\n`);
 }
 
 main().catch((error) => {

@@ -401,6 +401,13 @@ select {
   color: var(--muted);
 }
 
+.detail-user-id {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
 .table-wrap {
   overflow: auto;
   border: 1px solid var(--line);
@@ -410,7 +417,7 @@ select {
 table {
   width: 100%;
   border-collapse: collapse;
-  min-width: 980px;
+  min-width: 820px;
 }
 
 thead th {

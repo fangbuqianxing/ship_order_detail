@@ -50,6 +50,8 @@ export type OrderRecord = {
   promiseLastShipTime: number | null;
   consult: boolean;
   needShip: boolean;
+  mergedBuyerRemark: string;
+  mergedSellerRemark: string;
   buyerRemark: string;
   sellerRemarkNote: string;
   skus: OrderSku[];
@@ -64,6 +66,8 @@ export type UserAggregate = {
   needShip: boolean;
   earliestPromiseLastShipTime: number | null;
   earliestOrderTime: number | null;
+  mergedBuyerRemarks: string[];
+  mergedSellerRemarks: string[];
   totalOrderCount: number;
   totalSkuQuantity: number;
   orders: OrderRecord[];
@@ -129,6 +133,10 @@ type MutableUserAggregate = {
   needShip: boolean;
   earliestPromiseLastShipTime: number | null;
   earliestOrderTime: number | null;
+  mergedBuyerRemarks: string[];
+  mergedBuyerRemarkSet: Set<string>;
+  mergedSellerRemarks: string[];
+  mergedSellerRemarkSet: Set<string>;
   totalSkuQuantity: number;
   orders: OrderRecord[];
 };
@@ -234,6 +242,8 @@ export function buildDataSnapshot(rawInput: unknown, nowMs: number = Date.now())
         promiseLastShipTime,
         consult: Array.isArray(detail?.order_tag_list) ? detail.order_tag_list.includes("CONSULT") : false,
         needShip: isOrderNeedShip(detail, nowMs),
+        mergedBuyerRemark,
+        mergedSellerRemark,
         buyerRemark: sanitizeText(detail?.buyer_remark) || mergedBuyerRemark,
         sellerRemarkNote: sanitizeText(detail?.seller_remark?.seller_mark_note) || mergedSellerRemark,
         skus: normalizeSkus(detail?.skus),
@@ -253,6 +263,10 @@ export function buildDataSnapshot(rawInput: unknown, nowMs: number = Date.now())
           needShip: false,
           earliestPromiseLastShipTime: null,
           earliestOrderTime: null,
+          mergedBuyerRemarks: [],
+          mergedBuyerRemarkSet: new Set<string>(),
+          mergedSellerRemarks: [],
+          mergedSellerRemarkSet: new Set<string>(),
           totalSkuQuantity: 0,
           orders: [],
         };
@@ -276,6 +290,14 @@ export function buildDataSnapshot(rawInput: unknown, nowMs: number = Date.now())
       user.needShip = user.needShip || order.needShip;
       user.totalSkuQuantity += order.totalSkuQuantity;
       user.orders.push(order);
+      if (mergedBuyerRemark && !user.mergedBuyerRemarkSet.has(mergedBuyerRemark)) {
+        user.mergedBuyerRemarkSet.add(mergedBuyerRemark);
+        user.mergedBuyerRemarks.push(mergedBuyerRemark);
+      }
+      if (mergedSellerRemark && !user.mergedSellerRemarkSet.has(mergedSellerRemark)) {
+        user.mergedSellerRemarkSet.add(mergedSellerRemark);
+        user.mergedSellerRemarks.push(mergedSellerRemark);
+      }
 
       if (promiseLastShipTime !== null) {
         if (user.earliestPromiseLastShipTime === null || promiseLastShipTime < user.earliestPromiseLastShipTime) {
@@ -302,6 +324,8 @@ export function buildDataSnapshot(rawInput: unknown, nowMs: number = Date.now())
       needShip: user.needShip,
       earliestPromiseLastShipTime: user.earliestPromiseLastShipTime,
       earliestOrderTime: user.earliestOrderTime,
+      mergedBuyerRemarks: user.mergedBuyerRemarks.slice(),
+      mergedSellerRemarks: user.mergedSellerRemarks.slice(),
       totalOrderCount: user.orders.length,
       totalSkuQuantity: user.totalSkuQuantity,
       orders: user.orders.slice().sort(compareOrders),

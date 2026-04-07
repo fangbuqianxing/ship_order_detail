@@ -56,6 +56,8 @@ type DetailResponse = {
     totalSkuQuantity: number;
     earliestPromiseLastShipTime: number | null;
     earliestOrderTime: number | null;
+    mergedBuyerRemarks: string[];
+    mergedSellerRemarks: string[];
   };
   orders: ReturnType<typeof getUserDetail> extends infer T
     ? T extends { orders: infer U }
@@ -286,6 +288,8 @@ class LocalOrderWorkbench {
         totalSkuQuantity: user.totalSkuQuantity,
         earliestPromiseLastShipTime: user.earliestPromiseLastShipTime,
         earliestOrderTime: user.earliestOrderTime,
+        mergedBuyerRemarks: user.mergedBuyerRemarks.slice(),
+        mergedSellerRemarks: user.mergedSellerRemarks.slice(),
       },
       orders: user.orders,
     };

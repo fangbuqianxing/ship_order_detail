@@ -167,6 +167,11 @@ function formatPrice(value) {
   return `¥${text}`;
 }
 
+function renderMultiline(values) {
+  if (!Array.isArray(values) || values.length === 0) return "-";
+  return values.map((value) => escapeHtml(value)).join("<br />");
+}
+
 function getStatusTone(updateState) {
   if (updateState === "running") return "running";
   if (updateState === "success") return "success";
@@ -361,17 +366,14 @@ function renderListView() {
                   ? `<a class="nick-link" href="${escapeHtml(chatLink)}" data-chat-link="true">${escapeHtml(item.displayNickName)}</a>`
                   : `<span class="nick-link">${escapeHtml(item.displayNickName)}</span>`
               }
-              <span class="hint-text">${escapeHtml(item.userId)}</span>
             </div>
           </td>
-          <td title="${escapeHtml(item.nickNames.join(" / "))}">${escapeHtml(item.aliasCount)}</td>
           <td><span class="status-pill" data-tone="${item.needShip ? "ship" : "hold"}">${item.needShip ? "需发货" : "暂不发货"}</span></td>
           <td>${escapeHtml(item.matchedOrderCount)}</td>
           <td>${escapeHtml(item.totalOrderCount)}</td>
           <td>${escapeHtml(item.totalSkuQuantity)}</td>
           <td>${escapeHtml(formatDateTime(item.earliestPromiseLastShipTime))}</td>
           <td>${escapeHtml(formatDateTime(item.earliestOrderTime))}</td>
-          <td><button class="table-button" data-open-user="${escapeHtml(item.userId)}" type="button">查看详情</button></td>
         </tr>
       `;
     })
@@ -391,14 +393,12 @@ function renderListView() {
           <thead>
             <tr>
               <th>昵称</th>
-              <th>别名数</th>
               <th>发货状态</th>
               <th>命中订单数</th>
               <th>总订单数</th>
               <th>总件数</th>
               <th>最早承诺发货时间</th>
               <th>最早下单时间</th>
-              <th>操作</th>
             </tr>
           </thead>
           <tbody>${rows}</tbody>
@@ -503,6 +503,7 @@ function renderDetailView() {
                 : escapeHtml(user.displayNickName)
             }
           </h2>
+          <p class="detail-user-id">用户 ID：${escapeHtml(user.userId)}</p>
           <p class="detail-subtitle">保留该用户全部订单，并标记当前筛选命中的订单。</p>
         </div>
         <div class="detail-actions">
@@ -513,15 +514,18 @@ function renderDetailView() {
 
       <div class="chip-row">${nicknameChips}</div>
 
+      <div class="remark-grid detail-merged-remark-grid">
+        <section class="remark-card">
+          <h4>合并后的买家备注</h4>
+          <p>${renderMultiline(user.mergedBuyerRemarks)}</p>
+        </section>
+        <section class="remark-card">
+          <h4>合并后的卖家备注</h4>
+          <p>${renderMultiline(user.mergedSellerRemarks)}</p>
+        </section>
+      </div>
+
       <div class="detail-grid">
-        <article class="info-card">
-          <p class="info-label">用户 ID</p>
-          <p class="info-value">${escapeHtml(user.userId)}</p>
-        </article>
-        <article class="info-card">
-          <p class="info-label">卖家 ID</p>
-          <p class="info-value">${escapeHtml(user.sellerId || "-")}</p>
-        </article>
         <article class="info-card">
           <p class="info-label">总订单数</p>
           <p class="info-value">${escapeHtml(user.totalOrderCount)}</p>

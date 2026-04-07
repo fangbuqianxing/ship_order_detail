@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>订单工作台</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero-panel">
+        <div class="hero-copy">
+          <p class="eyebrow">Ship Order Detail</p>
+          <h1>本地 Web 订单工作台</h1>
+          <p class="hero-subtitle">围绕 `data.json` 工作，统一处理搜索、详情、半自动更新与全量 PDF 导出。</p>
+        </div>
+        <div class="hero-actions">
+          <button id="update-button" class="action-button action-button-primary" type="button">更新数据</button>
+          <button id="pdf-button" class="action-button action-button-secondary" type="button">导出全量 PDF</button>
+        </div>
+      </header>
+
+      <section class="panel meta-panel">
+        <div class="meta-grid" id="meta-grid"></div>
+      </section>
+
+      <section class="panel status-panel">
+        <div class="panel-head">
+          <div>
+            <p class="panel-kicker">运行状态</p>
+            <h2>更新任务</h2>
+          </div>
+          <span class="status-badge" id="status-badge">空闲</span>
+        </div>
+        <div class="status-copy">
+          <p id="status-message">空闲</p>
+          <p id="status-progress" class="status-progress">尚未开始更新任务</p>
+        </div>
+        <div id="status-logs" class="log-list"></div>
+      </section>
+
+      <section class="panel filter-panel">
+        <div class="panel-head">
+          <div>
+            <p class="panel-kicker">筛选与排序</p>
+            <h2>搜索条件</h2>
+          </div>
+          <button id="reset-button" class="text-button" type="button">重置筛选</button>
+        </div>
+
+        <div class="filters-grid">
+          <label class="field">
+            <span>昵称</span>
+            <input id="filter-nickname" type="text" placeholder="支持部分匹配" />
+          </label>
+
+          <label class="field">
+            <span>订单号</span>
+            <input id="filter-order-id" type="text" placeholder="输入订单号" />
+          </label>
+
+          <label class="field">
+            <span>商品 ID</span>
+            <input id="filter-sku-id" type="text" placeholder="输入 SKU ID" />
+          </label>
+
+          <label class="field">
+            <span>是否发货</span>
+            <select id="filter-need-ship">
+              <option value="all">全部</option>
+              <option value="true">需发货</option>
+              <option value="false">暂不发货</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>下单时间开始</span>
+            <input id="filter-order-time-start" type="datetime-local" />
+          </label>
+
+          <label class="field">
+            <span>下单时间结束</span>
+            <input id="filter-order-time-end" type="datetime-local" />
+          </label>
+
+          <label class="field">
+            <span>承诺发货开始</span>
+            <input id="filter-promise-start" type="datetime-local" />
+          </label>
+
+          <label class="field">
+            <span>承诺发货结束</span>
+            <input id="filter-promise-end" type="datetime-local" />
+          </label>
+        </div>
+
+        <div class="toolbar-row">
+          <div class="quick-range-group">
+            <span class="toolbar-label">快捷范围</span>
+            <button class="quick-button" data-range="today" type="button">今天内</button>
+            <button class="quick-button" data-range="twoDays" type="button">两天内</button>
+            <button class="quick-button" data-range="threeDays" type="button">三天内</button>
+          </div>
+
+          <label class="field field-sort">
+            <span>排序方式</span>
+            <select id="sort-select">
+              <option value="totalSkuQuantity:desc">总件数降序</option>
+              <option value="earliestPromiseLastShipTime:asc">最早承诺发货时间升序</option>
+              <option value="earliestPromiseLastShipTime:desc">最早承诺发货时间降序</option>
+              <option value="earliestOrderTime:asc">最早下单时间升序</option>
+              <option value="earliestOrderTime:desc">最早下单时间降序</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <section class="summary-grid" id="summary-grid"></section>
+
+      <main id="view-root" class="view-root"></main>
+    </div>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

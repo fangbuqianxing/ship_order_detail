@@ -1,0 +1,784 @@
+const state = {
+  meta: {
+    updatedAt: null,
+    isUpdating: false,
+    totalUserCount: 0,
+    totalOrderCount: 0,
+    lastUpdateResult: null,
+    lastErrorSummary: null,
+  },
+  updateStatus: {
+    state: "idle",
+    isUpdating: false,
+    startedAt: null,
+    finishedAt: null,
+    capturedOrderCount: 0,
+    totalOrderCount: null,
+    logs: [],
+    lastMessage: "空闲",
+    lastErrorSummary: null,
+  },
+  filters: {
+    keywordNickName: "",
+    orderId: "",
+    skuId: "",
+    needShip: "all",
+    orderTimeStart: "",
+    orderTimeEnd: "",
+    promiseStart: "",
+    promiseEnd: "",
+    promiseQuickRange: "",
+    sortSelection: "totalSkuQuantity:desc",
+  },
+  searchResult: {
+    meta: {
+      updatedAt: null,
+      isUpdating: false,
+    },
+    summary: {
+      userCount: 0,
+      shipUserCount: 0,
+      matchedOrderCount: 0,
+      bucketGreaterThanThree: 0,
+      bucketTwoToThree: 0,
+      bucketEqualsOne: 0,
+    },
+    items: [],
+  },
+  selectedUserId: null,
+  matchedOrderIds: [],
+  detail: null,
+  loading: {
+    search: false,
+    detail: false,
+    pdf: false,
+    update: false,
+  },
+};
+
+const dom = {
+  metaGrid: document.getElementById("meta-grid"),
+  summaryGrid: document.getElementById("summary-grid"),
+  statusBadge: document.getElementById("status-badge"),
+  statusMessage: document.getElementById("status-message"),
+  statusProgress: document.getElementById("status-progress"),
+  statusLogs: document.getElementById("status-logs"),
+  viewRoot: document.getElementById("view-root"),
+  updateButton: document.getElementById("update-button"),
+  pdfButton: document.getElementById("pdf-button"),
+  resetButton: document.getElementById("reset-button"),
+  filterNickname: document.getElementById("filter-nickname"),
+  filterOrderId: document.getElementById("filter-order-id"),
+  filterSkuId: document.getElementById("filter-sku-id"),
+  filterNeedShip: document.getElementById("filter-need-ship"),
+  filterOrderTimeStart: document.getElementById("filter-order-time-start"),
+  filterOrderTimeEnd: document.getElementById("filter-order-time-end"),
+  filterPromiseStart: document.getElementById("filter-promise-start"),
+  filterPromiseEnd: document.getElementById("filter-promise-end"),
+  sortSelect: document.getElementById("sort-select"),
+  quickButtons: [...document.querySelectorAll(".quick-button")],
+};
+
+function escapeHtml(value) {
+  return String(value ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+}
+
+function debounce(fn, wait) {
+  let timer = 0;
+  return (...args) => {
+    window.clearTimeout(timer);
+    timer = window.setTimeout(() => fn(...args), wait);
+  };
+}
+
+function formatDateTime(timestamp) {
+  if (timestamp == null) return "-";
+  const shifted = new Date(timestamp + 8 * 60 * 60 * 1000);
+  const year = shifted.getUTCFullYear();
+  const month = String(shifted.getUTCMonth() + 1).padStart(2, "0");
+  const day = String(shifted.getUTCDate()).padStart(2, "0");
+  const hour = String(shifted.getUTCHours()).padStart(2, "0");
+  const minute = String(shifted.getUTCMinutes()).padStart(2, "0");
+  return `${year}-${month}-${day} ${hour}:${minute}`;
+}
+
+function formatPrice(value) {
+  if (!Number.isFinite(value)) return "-";
+  const text = (value / 100).toFixed(2).replace(/\.?0+$/, "");
+  return `¥${text}`;
+}
+
+function getStatusTone(updateState) {
+  if (updateState === "running") return "running";
+  if (updateState === "success") return "success";
+  if (updateState === "error") return "error";
+  return "idle";
+}
+
+function getStatusText(updateState) {
+  if (updateState === "running") return "采集中";
+  if (updateState === "success") return "已完成";
+  if (updateState === "error") return "异常";
+  return "空闲";
+}
+
+function buildChatLink(userId, sellerId) {
+  if (!userId || !sellerId) return "";
+  return `eva:?type=createChat&customerId=${encodeURIComponent(userId)}&sellerId=${encodeURIComponent(sellerId)}`;
+}
+
+function getRouteUserId() {
+  if (!window.location.pathname.startsWith("/users/")) return null;
+  return decodeURIComponent(window.location.pathname.slice("/users/".length));
+}
+
+function getSortPayload() {
+  const [sortBy, sortOrder] = state.filters.sortSelection.split(":");
+  return { sortBy, sortOrder };
+}
+
+function getSearchPayload() {
+  const { sortBy, sortOrder } = getSortPayload();
+  return {
+    keywordNickName: state.filters.keywordNickName,
+    orderId: state.filters.orderId,
+    skuId: state.filters.skuId,
+    needShip: state.filters.needShip,
+    orderTimeStart: state.filters.orderTimeStart,
+    orderTimeEnd: state.filters.orderTimeEnd,
+    promiseStart: state.filters.promiseStart,
+    promiseEnd: state.filters.promiseEnd,
+    promiseQuickRange: state.filters.promiseQuickRange,
+    sortBy,
+    sortOrder,
+  };
+}
+
+function getMatchedOrderIds(userId) {
+  const item = state.searchResult.items.find((entry) => entry.userId === userId);
+  return item ? item.matchedOrderIds.slice() : [];
+}
+
+function syncFilterControls() {
+  dom.filterNickname.value = state.filters.keywordNickName;
+  dom.filterOrderId.value = state.filters.orderId;
+  dom.filterSkuId.value = state.filters.skuId;
+  dom.filterNeedShip.value = state.filters.needShip;
+  dom.filterOrderTimeStart.value = state.filters.orderTimeStart;
+  dom.filterOrderTimeEnd.value = state.filters.orderTimeEnd;
+  dom.filterPromiseStart.value = state.filters.promiseStart;
+  dom.filterPromiseEnd.value = state.filters.promiseEnd;
+  dom.sortSelect.value = state.filters.sortSelection;
+  for (const button of dom.quickButtons) {
+    button.dataset.active = button.dataset.range === state.filters.promiseQuickRange ? "true" : "false";
+  }
+}
+
+function renderMeta() {
+  const lastUpdate = state.meta.updatedAt ? formatDateTime(new Date(state.meta.updatedAt).getTime()) : "暂无记录";
+  dom.metaGrid.innerHTML = `
+    <article class="meta-card">
+      <p class="meta-label">最近成功更新时间</p>
+      <p class="meta-value">${escapeHtml(lastUpdate)}</p>
+      <p class="meta-caption">只在 `data.json` 成功重载后刷新</p>
+    </article>
+    <article class="meta-card">
+      <p class="meta-label">全量用户数</p>
+      <p class="meta-value">${escapeHtml(state.meta.totalUserCount)}</p>
+      <p class="meta-caption">当前成功载入的用户聚合记录</p>
+    </article>
+    <article class="meta-card">
+      <p class="meta-label">全量订单数</p>
+      <p class="meta-value">${escapeHtml(state.meta.totalOrderCount)}</p>
+      <p class="meta-caption">服务内存中可搜索的订单总量</p>
+    </article>
+    <article class="meta-card">
+      <p class="meta-label">最近结果</p>
+      <p class="meta-value">${escapeHtml(state.meta.lastUpdateResult?.message ?? "暂无更新记录")}</p>
+      <p class="meta-caption">${escapeHtml(state.meta.lastErrorSummary ?? "无错误摘要")}</p>
+    </article>
+  `;
+}
+
+function renderStatus() {
+  const tone = getStatusTone(state.updateStatus.state);
+  dom.statusBadge.dataset.tone = tone;
+  dom.statusBadge.textContent = getStatusText(state.updateStatus.state);
+  dom.statusMessage.textContent = state.updateStatus.lastMessage || "空闲";
+
+  const progressParts = [];
+  if (state.updateStatus.capturedOrderCount > 0) {
+    if (state.updateStatus.totalOrderCount) {
+      progressParts.push(`已采集 ${state.updateStatus.capturedOrderCount}/${state.updateStatus.totalOrderCount} 笔订单`);
+    } else {
+      progressParts.push(`已采集 ${state.updateStatus.capturedOrderCount} 笔订单`);
+    }
+  }
+  if (state.updateStatus.startedAt) {
+    progressParts.push(`开始于 ${formatDateTime(new Date(state.updateStatus.startedAt).getTime())}`);
+  }
+  if (state.updateStatus.finishedAt) {
+    progressParts.push(`结束于 ${formatDateTime(new Date(state.updateStatus.finishedAt).getTime())}`);
+  }
+
+  dom.statusProgress.textContent = progressParts.length > 0 ? progressParts.join(" · ") : "尚未开始更新任务";
+  dom.statusLogs.innerHTML =
+    state.updateStatus.logs.length > 0
+      ? state.updateStatus.logs.map((line) => `<div class="log-line">${escapeHtml(line)}</div>`).join("")
+      : `<div class="log-line">暂无运行日志</div>`;
+
+  dom.updateButton.disabled = state.updateStatus.isUpdating || state.loading.update;
+  dom.pdfButton.disabled = state.loading.pdf;
+  dom.updateButton.textContent = state.updateStatus.isUpdating ? "更新进行中" : state.loading.update ? "正在启动" : "更新数据";
+  dom.pdfButton.textContent = state.loading.pdf ? "正在导出" : "导出全量 PDF";
+}
+
+function renderSummary() {
+  const { summary } = state.searchResult;
+  dom.summaryGrid.innerHTML = `
+    <article class="summary-card">
+      <p class="summary-label">当前结果用户数</p>
+      <p class="summary-value">${escapeHtml(summary.userCount)}</p>
+      <p class="summary-caption">按当前筛选命中的用户集合</p>
+    </article>
+    <article class="summary-card">
+      <p class="summary-label">需发货用户数</p>
+      <p class="summary-value">${escapeHtml(summary.shipUserCount)}</p>
+      <p class="summary-caption">当前结果中用户级发货状态为真</p>
+    </article>
+    <article class="summary-card">
+      <p class="summary-label">命中订单总数</p>
+      <p class="summary-value">${escapeHtml(summary.matchedOrderCount)}</p>
+      <p class="summary-caption">筛选条件直接命中的订单数量</p>
+    </article>
+    <article class="summary-card">
+      <p class="summary-label">订单数 &gt; 3 的用户数</p>
+      <p class="summary-value">${escapeHtml(summary.bucketGreaterThanThree)}</p>
+      <p class="summary-caption">按用户总订单数分桶</p>
+    </article>
+    <article class="summary-card">
+      <p class="summary-label">订单数 2-3 的用户数</p>
+      <p class="summary-value">${escapeHtml(summary.bucketTwoToThree)}</p>
+      <p class="summary-caption">按用户总订单数分桶</p>
+    </article>
+    <article class="summary-card">
+      <p class="summary-label">订单数 = 1 的用户数</p>
+      <p class="summary-value">${escapeHtml(summary.bucketEqualsOne)}</p>
+      <p class="summary-caption">按用户总订单数分桶</p>
+    </article>
+  `;
+}
+
+function renderListView() {
+  if (state.loading.search) {
+    dom.viewRoot.innerHTML = `
+      <section class="list-panel">
+        <div class="loading-state"><strong>正在刷新列表</strong><p>后端正在按当前条件重新筛选用户和订单。</p></div>
+      </section>
+    `;
+    return;
+  }
+
+  if (state.searchResult.items.length === 0) {
+    dom.viewRoot.innerHTML = `
+      <section class="list-panel">
+        <div class="empty-state"><strong>没有匹配结果</strong><p>可以调整筛选条件，或先执行一次数据更新。</p></div>
+      </section>
+    `;
+    return;
+  }
+
+  const rows = state.searchResult.items
+    .map((item) => {
+      const chatLink = buildChatLink(item.userId, item.sellerId);
+      return `
+        <tr data-user-id="${escapeHtml(item.userId)}">
+          <td>
+            <div class="nick-cell">
+              ${
+                chatLink
+                  ? `<a class="nick-link" href="${escapeHtml(chatLink)}" data-chat-link="true">${escapeHtml(item.displayNickName)}</a>`
+                  : `<span class="nick-link">${escapeHtml(item.displayNickName)}</span>`
+              }
+              <span class="hint-text">${escapeHtml(item.userId)}</span>
+            </div>
+          </td>
+          <td title="${escapeHtml(item.nickNames.join(" / "))}">${escapeHtml(item.aliasCount)}</td>
+          <td><span class="status-pill" data-tone="${item.needShip ? "ship" : "hold"}">${item.needShip ? "需发货" : "暂不发货"}</span></td>
+          <td>${escapeHtml(item.matchedOrderCount)}</td>
+          <td>${escapeHtml(item.totalOrderCount)}</td>
+          <td>${escapeHtml(item.totalSkuQuantity)}</td>
+          <td>${escapeHtml(formatDateTime(item.earliestPromiseLastShipTime))}</td>
+          <td>${escapeHtml(formatDateTime(item.earliestOrderTime))}</td>
+          <td><button class="table-button" data-open-user="${escapeHtml(item.userId)}" type="button">查看详情</button></td>
+        </tr>
+      `;
+    })
+    .join("");
+
+  dom.viewRoot.innerHTML = `
+    <section class="list-panel">
+      <div class="list-head">
+        <div>
+          <h2>用户列表</h2>
+          <p class="list-subtitle">默认按总件数降序展示，可切换承诺发货时间或下单时间排序。</p>
+        </div>
+        <span class="chip">当前结果 ${escapeHtml(state.searchResult.items.length)} 人</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>昵称</th>
+              <th>别名数</th>
+              <th>发货状态</th>
+              <th>命中订单数</th>
+              <th>总订单数</th>
+              <th>总件数</th>
+              <th>最早承诺发货时间</th>
+              <th>最早下单时间</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>
+    </section>
+  `;
+}
+
+function renderDetailView() {
+  if (state.loading.detail || !state.detail) {
+    dom.viewRoot.innerHTML = `
+      <section class="detail-panel">
+        <div class="loading-state"><strong>正在加载详情</strong><p>订单明细、SKU 和备注信息即将就绪。</p></div>
+      </section>
+    `;
+    return;
+  }
+
+  const { user, orders } = state.detail;
+  const chatLink = buildChatLink(user.userId, user.sellerId);
+  const nicknameChips = user.nickNames.length
+    ? user.nickNames.map((nick) => `<span class="chip">${escapeHtml(nick)}</span>`).join("")
+    : `<span class="chip">无别名</span>`;
+
+  const orderCards = orders
+    .map((order) => {
+      const matched = state.matchedOrderIds.includes(order.orderId);
+      const skuRows = order.skus
+        .map(
+          (sku) => `
+            <tr>
+              <td>${escapeHtml(sku.skuId || "-")}</td>
+              <td>${escapeHtml(sku.skuName || "-")}</td>
+              <td>${escapeHtml(sku.quantity)}</td>
+              <td>${escapeHtml(formatPrice(sku.soldPrice))}</td>
+              <td>${escapeHtml(sku.afterSaleStatusDesc || "-")}</td>
+            </tr>
+          `,
+        )
+        .join("");
+
+      return `
+        <article class="order-card">
+          <div class="order-head">
+            <div>
+              <p class="order-id">${escapeHtml(order.orderId || "-")}</p>
+              <div class="order-meta">
+                <span class="status-pill" data-tone="${order.needShip ? "ship" : "hold"}">${order.needShip ? "需发货" : "暂不发货"}</span>
+                <span class="chip">${order.consult ? "协商发货：是" : "协商发货：否"}</span>
+                ${matched ? `<span class="chip">当前筛选命中</span>` : ""}
+              </div>
+            </div>
+            <div class="muted-text">
+              <div>下单时间：${escapeHtml(formatDateTime(order.orderTime))}</div>
+              <div>承诺发货时间：${escapeHtml(formatDateTime(order.promiseLastShipTime))}</div>
+            </div>
+          </div>
+
+          <div class="remark-grid">
+            <section class="remark-card">
+              <h4>买家备注</h4>
+              <p>${escapeHtml(order.buyerRemark || "-")}</p>
+            </section>
+            <section class="remark-card">
+              <h4>卖家备注</h4>
+              <p>${escapeHtml(order.sellerRemarkNote || "-")}</p>
+            </section>
+          </div>
+
+          <section class="sku-table-wrap">
+            <h4>SKU 明细</h4>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>商品 ID</th>
+                    <th>商品名称</th>
+                    <th>数量</th>
+                    <th>价格</th>
+                    <th>售后状态</th>
+                  </tr>
+                </thead>
+                <tbody>${skuRows}</tbody>
+              </table>
+            </div>
+          </section>
+        </article>
+      `;
+    })
+    .join("");
+
+  dom.viewRoot.innerHTML = `
+    <section class="detail-panel">
+      <div class="detail-head">
+        <div>
+          <p class="panel-kicker">用户详情</p>
+          <h2 class="detail-title">
+            ${
+              chatLink
+                ? `<a class="nick-link" href="${escapeHtml(chatLink)}">${escapeHtml(user.displayNickName)}</a>`
+                : escapeHtml(user.displayNickName)
+            }
+          </h2>
+          <p class="detail-subtitle">保留该用户全部订单，并标记当前筛选命中的订单。</p>
+        </div>
+        <div class="detail-actions">
+          <button id="back-button" class="back-button" type="button">返回列表</button>
+          <span class="status-pill" data-tone="${user.needShip ? "ship" : "hold"}">${user.needShip ? "需发货" : "暂不发货"}</span>
+        </div>
+      </div>
+
+      <div class="chip-row">${nicknameChips}</div>
+
+      <div class="detail-grid">
+        <article class="info-card">
+          <p class="info-label">用户 ID</p>
+          <p class="info-value">${escapeHtml(user.userId)}</p>
+        </article>
+        <article class="info-card">
+          <p class="info-label">卖家 ID</p>
+          <p class="info-value">${escapeHtml(user.sellerId || "-")}</p>
+        </article>
+        <article class="info-card">
+          <p class="info-label">总订单数</p>
+          <p class="info-value">${escapeHtml(user.totalOrderCount)}</p>
+        </article>
+        <article class="info-card">
+          <p class="info-label">总件数</p>
+          <p class="info-value">${escapeHtml(user.totalSkuQuantity)}</p>
+        </article>
+        <article class="info-card">
+          <p class="info-label">最早承诺发货时间</p>
+          <p class="info-value">${escapeHtml(formatDateTime(user.earliestPromiseLastShipTime))}</p>
+        </article>
+        <article class="info-card">
+          <p class="info-label">最早下单时间</p>
+          <p class="info-value">${escapeHtml(formatDateTime(user.earliestOrderTime))}</p>
+        </article>
+      </div>
+
+      <div class="order-list">${orderCards}</div>
+    </section>
+  `;
+}
+
+function renderView() {
+  if (state.selectedUserId) {
+    renderDetailView();
+    return;
+  }
+  renderListView();
+}
+
+function renderAll() {
+  renderMeta();
+  renderStatus();
+  renderSummary();
+  renderView();
+}
+
+async function fetchJson(url, options = {}) {
+  const response = await fetch(url, {
+    headers: {
+      "Content-Type": "application/json",
+      ...(options.headers || {}),
+    },
+    ...options,
+  });
+
+  if (!response.ok) {
+    const payload = await response.json().catch(() => ({ message: response.statusText }));
+    throw new Error(payload.message || response.statusText);
+  }
+
+  return response.json();
+}
+
+async function loadState() {
+  const payload = await fetchJson("/api/state");
+  state.meta = payload.meta;
+}
+
+async function loadUpdateStatus() {
+  const payload = await fetchJson("/api/update-status");
+  state.updateStatus = payload;
+}
+
+async function runSearch() {
+  state.loading.search = true;
+  renderView();
+
+  try {
+    const payload = await fetchJson("/api/users/search", {
+      method: "POST",
+      body: JSON.stringify(getSearchPayload()),
+    });
+    state.searchResult = payload;
+    state.meta.updatedAt = payload.meta.updatedAt;
+    state.meta.isUpdating = payload.meta.isUpdating;
+    if (state.selectedUserId) {
+      state.matchedOrderIds = getMatchedOrderIds(state.selectedUserId);
+    }
+  } finally {
+    state.loading.search = false;
+    renderAll();
+  }
+}
+
+async function loadDetail(userId, pushHistory = true) {
+  state.loading.detail = true;
+  state.selectedUserId = userId;
+  state.matchedOrderIds = getMatchedOrderIds(userId);
+  renderView();
+
+  try {
+    const payload = await fetchJson(`/api/users/${encodeURIComponent(userId)}`);
+    state.detail = payload;
+    if (pushHistory) {
+      window.history.pushState({ userId }, "", `/users/${encodeURIComponent(userId)}`);
+    }
+  } catch (error) {
+    window.alert(error.message || "加载详情失败");
+    goHome(false);
+  } finally {
+    state.loading.detail = false;
+    renderAll();
+  }
+}
+
+function goHome(pushHistory = true) {
+  state.selectedUserId = null;
+  state.detail = null;
+  state.matchedOrderIds = [];
+  if (pushHistory && window.location.pathname !== "/") {
+    window.history.pushState({}, "", "/");
+  }
+  renderAll();
+}
+
+async function startUpdate() {
+  state.loading.update = true;
+  renderStatus();
+
+  try {
+    const payload = await fetchJson("/api/update", {
+      method: "POST",
+      body: JSON.stringify({}),
+    });
+    state.updateStatus.lastMessage = payload.message;
+    await loadUpdateStatus();
+  } catch (error) {
+    window.alert(error.message || "启动更新失败");
+  } finally {
+    state.loading.update = false;
+    renderStatus();
+  }
+}
+
+async function downloadPdf() {
+  state.loading.pdf = true;
+  renderStatus();
+
+  try {
+    const response = await fetch("/api/pdf", {
+      method: "POST",
+    });
+
+    if (!response.ok) {
+      const payload = await response.json().catch(() => ({ message: response.statusText }));
+      throw new Error(payload.message || response.statusText);
+    }
+
+    const blob = await response.blob();
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `ship-order-${Date.now()}.pdf`;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+  } catch (error) {
+    window.alert(error.message || "导出 PDF 失败");
+  } finally {
+    state.loading.pdf = false;
+    renderStatus();
+  }
+}
+
+async function refreshAfterUpdateTransition(nextStatus, previousStatus) {
+  const wasRunning = previousStatus.isUpdating;
+  const isNowFinished = wasRunning && !nextStatus.isUpdating;
+  if (!isNowFinished) return;
+
+  await loadState();
+  await runSearch();
+  if (state.selectedUserId) {
+    await loadDetail(state.selectedUserId, false);
+  }
+}
+
+async function pollUpdateStatus() {
+  const previousStatus = state.updateStatus;
+  try {
+    await loadUpdateStatus();
+    renderStatus();
+    await refreshAfterUpdateTransition(state.updateStatus, previousStatus);
+  } catch {
+    // Ignore polling failures to keep the dashboard usable.
+  }
+}
+
+function updateTextFilter(key, value) {
+  state.filters[key] = value;
+  debouncedSearch();
+}
+
+function updateImmediateFilter(key, value) {
+  state.filters[key] = value;
+  runSearch().catch((error) => window.alert(error.message || "搜索失败"));
+}
+
+const debouncedSearch = debounce(() => {
+  runSearch().catch((error) => window.alert(error.message || "搜索失败"));
+}, 300);
+
+function attachEvents() {
+  dom.updateButton.addEventListener("click", () => {
+    void startUpdate();
+  });
+
+  dom.pdfButton.addEventListener("click", () => {
+    void downloadPdf();
+  });
+
+  dom.resetButton.addEventListener("click", () => {
+    state.filters = {
+      keywordNickName: "",
+      orderId: "",
+      skuId: "",
+      needShip: "all",
+      orderTimeStart: "",
+      orderTimeEnd: "",
+      promiseStart: "",
+      promiseEnd: "",
+      promiseQuickRange: "",
+      sortSelection: "totalSkuQuantity:desc",
+    };
+    syncFilterControls();
+    void runSearch();
+  });
+
+  dom.filterNickname.addEventListener("input", (event) => updateTextFilter("keywordNickName", event.target.value));
+  dom.filterOrderId.addEventListener("input", (event) => updateTextFilter("orderId", event.target.value));
+  dom.filterSkuId.addEventListener("input", (event) => updateTextFilter("skuId", event.target.value));
+  dom.filterNeedShip.addEventListener("change", (event) => updateImmediateFilter("needShip", event.target.value));
+  dom.filterOrderTimeStart.addEventListener("change", (event) => updateImmediateFilter("orderTimeStart", event.target.value));
+  dom.filterOrderTimeEnd.addEventListener("change", (event) => updateImmediateFilter("orderTimeEnd", event.target.value));
+  dom.filterPromiseStart.addEventListener("change", (event) => {
+    state.filters.promiseQuickRange = "";
+    state.filters.promiseStart = event.target.value;
+    syncFilterControls();
+    void runSearch();
+  });
+  dom.filterPromiseEnd.addEventListener("change", (event) => {
+    state.filters.promiseQuickRange = "";
+    state.filters.promiseEnd = event.target.value;
+    syncFilterControls();
+    void runSearch();
+  });
+  dom.sortSelect.addEventListener("change", (event) => updateImmediateFilter("sortSelection", event.target.value));
+
+  for (const button of dom.quickButtons) {
+    button.addEventListener("click", () => {
+      const range = button.dataset.range || "";
+      state.filters.promiseQuickRange = state.filters.promiseQuickRange === range ? "" : range;
+      state.filters.promiseStart = "";
+      state.filters.promiseEnd = "";
+      syncFilterControls();
+      void runSearch();
+    });
+  }
+
+  dom.viewRoot.addEventListener("click", (event) => {
+    const target = event.target;
+    if (!(target instanceof HTMLElement)) return;
+
+    if (target.closest("[data-chat-link='true']")) return;
+
+    const openButton = target.closest("[data-open-user]");
+    if (openButton) {
+      const userId = openButton.getAttribute("data-open-user");
+      if (userId) void loadDetail(userId);
+      return;
+    }
+
+    const backButton = target.closest("#back-button");
+    if (backButton) {
+      goHome();
+      return;
+    }
+
+    const row = target.closest("tr[data-user-id]");
+    if (row) {
+      const userId = row.getAttribute("data-user-id");
+      if (userId) void loadDetail(userId);
+    }
+  });
+
+  window.addEventListener("popstate", () => {
+    const routeUserId = getRouteUserId();
+    if (routeUserId) {
+      void loadDetail(routeUserId, false);
+      return;
+    }
+    goHome(false);
+  });
+}
+
+async function bootstrap() {
+  state.selectedUserId = getRouteUserId();
+  syncFilterControls();
+  attachEvents();
+  renderAll();
+
+  await Promise.all([loadState(), loadUpdateStatus()]);
+  await runSearch();
+  if (state.selectedUserId) {
+    await loadDetail(state.selectedUserId, false);
+  }
+
+  renderAll();
+  window.setInterval(() => {
+    void pollUpdateStatus();
+  }, 2000);
+}
+
+void bootstrap();

@@ -23,6 +23,16 @@
 - `npm run dev -- data.json`
 - JSON 默认输出到 `output/output.json`
 
+本地 Web 工作台：
+- 启动：`npm run web`
+- 默认地址：`http://127.0.0.1:3000`
+- 页面支持：
+  - 用户列表搜索 / 排序
+  - 用户详情页与 `eva:` 深链
+  - 半自动采集更新按钮
+  - 导出全量 PDF
+  - 更新时间与更新状态展示
+
 生成 PDF：
 - `npm run dev -- data.json --pdf`
 - 输出文件默认：`output/output-YYYYMMDD-HHmmss.pdf`

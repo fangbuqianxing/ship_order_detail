@@ -250,6 +250,24 @@ function getMatchedOrderIds(userId) {
   return item ? item.matchedOrderIds.slice() : [];
 }
 
+function openDetailInNewTab(userId) {
+  const detailUrl = `/users/${encodeURIComponent(userId)}`;
+  try {
+    window.localStorage.setItem(`ship-order-detail:matched:${userId}`, JSON.stringify(getMatchedOrderIds(userId)));
+  } catch {
+    // Ignore storage failures; detail page can still load without match markers.
+  }
+
+  const link = document.createElement("a");
+  link.href = detailUrl;
+  link.target = "_blank";
+  link.rel = "noopener";
+  link.style.display = "none";
+  document.body.append(link);
+  link.click();
+  link.remove();
+}
+
 function syncFilterControls() {
   dom.filterNickname.value = state.filters.keywordNickName;
   dom.filterOrderId.value = state.filters.orderId;
@@ -843,13 +861,6 @@ function attachEvents() {
 
     if (target.closest("[data-chat-link='true']")) return;
 
-    const openButton = target.closest("[data-open-user]");
-    if (openButton) {
-      const userId = openButton.getAttribute("data-open-user");
-      if (userId) void loadDetail(userId);
-      return;
-    }
-
     const backButton = target.closest("#back-button");
     if (backButton) {
       goHome();
@@ -859,32 +870,24 @@ function attachEvents() {
     const row = target.closest("tr[data-user-id]");
     if (row) {
       const userId = row.getAttribute("data-user-id");
-      if (userId) void loadDetail(userId);
+      if (userId) openDetailInNewTab(userId);
     }
   });
 
   window.addEventListener("popstate", () => {
-    const routeUserId = getRouteUserId();
-    if (routeUserId) {
-      void loadDetail(routeUserId, false);
-      return;
-    }
     goHome(false);
   });
 }
 
 async function bootstrap() {
   state.filters = createDefaultFilters();
-  state.selectedUserId = getRouteUserId();
+  state.selectedUserId = null;
   syncFilterControls();
   attachEvents();
   renderAll();
 
   await Promise.all([loadState(), loadUpdateStatus()]);
   await runSearch();
-  if (state.selectedUserId) {
-    await loadDetail(state.selectedUserId, false);
-  }
 
   renderAll();
   window.setInterval(() => {

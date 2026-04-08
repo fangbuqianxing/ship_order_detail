@@ -348,7 +348,8 @@ select {
 .quick-button,
 .text-button,
 .table-button,
-.back-button {
+.back-button,
+.detail-link-button {
   min-height: 38px;
   padding: 0 14px;
   border-radius: 999px;
@@ -356,6 +357,12 @@ select {
   border-color: var(--line-strong);
   color: var(--ink);
   font-weight: 700;
+}
+
+.detail-link-button {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
 }
 
 .quick-button[data-active="true"] {
@@ -440,6 +447,10 @@ tbody td {
 
 tbody tr {
   transition: background 140ms ease;
+}
+
+tbody tr[data-user-id] {
+  cursor: pointer;
 }
 
 tbody tr:hover {

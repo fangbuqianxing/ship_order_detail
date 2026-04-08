@@ -497,8 +497,7 @@ class LocalOrderWorkbench {
   }
 
   async serveStatic(reqPath: string, res: ServerResponse): Promise<boolean> {
-    const relativePath = reqPath === "/" ? "/index.html" : reqPath;
-    const targetPath = path.resolve(this.publicDir, `.${relativePath}`);
+    const targetPath = path.resolve(this.publicDir, `.${reqPath}`);
     if (!targetPath.startsWith(this.publicDir)) {
       sendText(res, 403, "Forbidden");
       return true;
@@ -514,8 +513,8 @@ class LocalOrderWorkbench {
     return true;
   }
 
-  async serveAppShell(res: ServerResponse): Promise<void> {
-    const indexPath = path.resolve(this.publicDir, "index.html");
+  async servePage(fileName: string, res: ServerResponse): Promise<void> {
+    const indexPath = path.resolve(this.publicDir, fileName);
     res.statusCode = 200;
     res.setHeader("Content-Type", "text/html; charset=utf-8");
     fs.createReadStream(indexPath).pipe(res);
@@ -571,13 +570,18 @@ async function handleRequest(app: LocalOrderWorkbench, req: IncomingMessage, res
     }
 
     if (method === "GET") {
-      const served = await app.serveStatic(pathname, res);
-      if (served) return;
-
-      if (pathname === "/" || pathname.startsWith("/users/")) {
-        await app.serveAppShell(res);
+      if (pathname === "/") {
+        await app.servePage("index.html", res);
         return;
       }
+
+      if (pathname.startsWith("/users/")) {
+        await app.servePage("detail.html", res);
+        return;
+      }
+
+      const served = await app.serveStatic(pathname, res);
+      if (served) return;
     }
 
     sendJson(res, 404, { message: "Not Found" });

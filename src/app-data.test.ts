@@ -124,6 +124,12 @@ test("searchUsers filters by nick name, sku, ship status, quick promise range, a
   equal(byNickname.items[0].userId, "user-1");
   equal(byNickname.items[0].totalAmount, 4570);
 
+  const byNicknameFuzzy = searchUsers(snapshot, {
+    keywordNickName: " 青 老 ",
+  });
+  equal(byNicknameFuzzy.items.length, 1);
+  equal(byNicknameFuzzy.items[0].userId, "user-1");
+
   const bySku = searchUsers(snapshot, {
     skuId: "SKU-3",
   });

@@ -447,6 +447,16 @@ function includesText(value: string, query: string): boolean {
   return value.toLowerCase().includes(query.toLowerCase());
 }
 
+function normalizeNickNameSearchText(value: string): string {
+  return value.normalize("NFKC").replace(/\s+/g, "").toLowerCase();
+}
+
+function includesNickName(value: string, query: string): boolean {
+  const normalizedQuery = normalizeNickNameSearchText(query);
+  if (!normalizedQuery) return true;
+  return normalizeNickNameSearchText(value).includes(normalizedQuery);
+}
+
 function matchesTimeRange(value: number | null, start: number | null | undefined, end: number | null | undefined): boolean {
   if (start == null && end == null) return true;
   if (value == null) return false;
@@ -506,7 +516,7 @@ export function searchUsers(
     if (!user) return false;
 
     if (keywordNickName) {
-      const nickMatched = user.nickNames.some((nickName) => includesText(nickName, keywordNickName));
+      const nickMatched = user.nickNames.some((nickName) => includesNickName(nickName, keywordNickName));
       if (!nickMatched) return false;
     }
 

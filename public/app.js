@@ -549,11 +549,18 @@ function renderDetailView() {
 
       <div class="chip-row">${nicknameChips}</div>
 
-      <div class="remark-grid detail-merged-remark-grid">
-        <section class="remark-card">
+      <section class="detail-price-card">
+        <div class="detail-price-card-head">
           <h4>价格汇总</h4>
-          <div class="price-chip-row">${renderPriceSummaryChips(user.priceSummary)}</div>
-        </section>
+        </div>
+        <div class="price-chip-row">${renderPriceSummaryChips(user.priceSummary)}</div>
+        <div class="detail-price-card-footer">
+          <span class="detail-price-total-label">总金额</span>
+          <strong class="detail-price-total-value">${escapeHtml(formatAmount(user.totalAmount))}</strong>
+        </div>
+      </section>
+
+      <div class="remark-grid detail-merged-remark-grid">
         <section class="remark-card">
           <h4>合并后的买家备注</h4>
           <p>${renderMultiline(user.mergedBuyerRemarks)}</p>
@@ -572,10 +579,6 @@ function renderDetailView() {
         <article class="info-card">
           <p class="info-label">总件数</p>
           <p class="info-value">${escapeHtml(user.totalSkuQuantity)}</p>
-        </article>
-        <article class="info-card">
-          <p class="info-label">总金额</p>
-          <p class="info-value">${escapeHtml(formatAmount(user.totalAmount))}</p>
         </article>
         <article class="info-card">
           <p class="info-label">最早承诺发货时间</p>

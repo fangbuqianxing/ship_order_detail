@@ -30,6 +30,7 @@ type StateResponse = {
     isUpdating: boolean;
     totalUserCount: number;
     totalOrderCount: number;
+    totalSkuQuantity: number;
     lastUpdateResult: PersistedAppState["lastUpdateResult"];
     lastErrorSummary: string | null;
   };
@@ -241,6 +242,7 @@ class LocalOrderWorkbench {
       isUpdating: this.persistedState.isUpdating,
       totalUserCount: this.snapshot.users.length,
       totalOrderCount: this.snapshot.orders.length,
+      totalSkuQuantity: this.snapshot.totalSkuQuantity,
       lastUpdateResult: this.persistedState.lastUpdateResult,
       lastErrorSummary: this.persistedState.lastErrorSummary,
     };

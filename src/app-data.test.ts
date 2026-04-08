@@ -91,6 +91,7 @@ test("buildDataSnapshot aggregates users, nick names, quantities, and remark fal
 
   equal(snapshot.orders.length, 3);
   equal(snapshot.users.length, 2);
+  equal(snapshot.totalSkuQuantity, 7);
 
   const userOne = snapshot.userMap.get("user-1");
   ok(userOne);

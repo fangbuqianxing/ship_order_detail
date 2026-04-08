@@ -4,6 +4,7 @@ const state = {
     isUpdating: false,
     totalUserCount: 0,
     totalOrderCount: 0,
+    totalSkuQuantity: 0,
     lastUpdateResult: null,
     lastErrorSummary: null,
   },
@@ -300,6 +301,11 @@ function renderMeta() {
       <p class="meta-label">全量订单数</p>
       <p class="meta-value">${escapeHtml(state.meta.totalOrderCount)}</p>
       <p class="meta-caption">服务内存中可搜索的订单总量</p>
+    </article>
+    <article class="meta-card">
+      <p class="meta-label">全量总件数</p>
+      <p class="meta-value">${escapeHtml(state.meta.totalSkuQuantity)}</p>
+      <p class="meta-caption">所有用户订单数量汇总后的总件数</p>
     </article>
     <article class="meta-card">
       <p class="meta-label">最近结果</p>

@@ -85,6 +85,7 @@ export type DataSnapshot = {
   orders: OrderRecord[];
   users: UserAggregate[];
   userMap: Map<string, UserAggregate>;
+  totalSkuQuantity: number;
 };
 
 export type SearchUsersRequest = {
@@ -261,6 +262,7 @@ export function buildDataSnapshot(rawInput: unknown, nowMs: number = Date.now())
   const input = normalizeInput(rawInput);
   const orders: OrderRecord[] = [];
   const userMap = new Map<string, MutableUserAggregate>();
+  let totalSkuQuantity = 0;
 
   let sequence = 0;
   for (const rawItem of input) {
@@ -295,6 +297,7 @@ export function buildDataSnapshot(rawInput: unknown, nowMs: number = Date.now())
         totalSkuQuantity: calcOrderSkuQuantity(detail?.skus),
       };
       orders.push(order);
+      totalSkuQuantity += order.totalSkuQuantity;
 
       let user = userMap.get(userId);
       if (!user) {
@@ -393,6 +396,7 @@ export function buildDataSnapshot(rawInput: unknown, nowMs: number = Date.now())
     orders,
     users: finalizedUsers,
     userMap: finalizedMap,
+    totalSkuQuantity,
   };
 }
 

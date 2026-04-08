@@ -41,6 +41,11 @@ export type OrderSku = {
   afterSaleStatusDesc: string;
 };
 
+export type PriceSummaryItem = {
+  price: number;
+  quantity: number;
+};
+
 export type OrderRecord = {
   userId: string;
   sellerId: string;
@@ -68,6 +73,8 @@ export type UserAggregate = {
   earliestOrderTime: number | null;
   mergedBuyerRemarks: string[];
   mergedSellerRemarks: string[];
+  priceSummary: PriceSummaryItem[];
+  totalAmount: number;
   totalOrderCount: number;
   totalSkuQuantity: number;
   orders: OrderRecord[];
@@ -113,6 +120,8 @@ export type UserListItem = {
   totalOrderCount: number;
   matchedOrderCount: number;
   totalSkuQuantity: number;
+  totalAmount: number;
+  priceSummary: PriceSummaryItem[];
   earliestPromiseLastShipTime: number | null;
   earliestOrderTime: number | null;
   matchedOrderIds: string[];
@@ -137,6 +146,8 @@ type MutableUserAggregate = {
   mergedBuyerRemarkSet: Set<string>;
   mergedSellerRemarks: string[];
   mergedSellerRemarkSet: Set<string>;
+  priceSummary: PriceSummaryItem[];
+  totalAmount: number;
   totalSkuQuantity: number;
   orders: OrderRecord[];
 };
@@ -195,6 +206,38 @@ function normalizeSkus(skus: RawWorkOrderDetail["skus"]): OrderSku[] {
   }));
 }
 
+function buildPriceSummaryItems(skus: OrderSku[]): PriceSummaryItem[] {
+  const summary = new Map<number, number>();
+  for (const sku of skus) {
+    if (!Number.isFinite(sku.soldPrice)) continue;
+    summary.set(sku.soldPrice, (summary.get(sku.soldPrice) ?? 0) + sku.quantity);
+  }
+
+  return [...summary.entries()]
+    .map(([price, quantity]) => ({ price, quantity }))
+    .sort((left, right) => left.price - right.price);
+}
+
+function mergePriceSummary(target: PriceSummaryItem[], incoming: PriceSummaryItem[]): void {
+  for (const item of incoming) {
+    const existing = target.find((targetItem) => targetItem.price === item.price);
+    if (existing) {
+      existing.quantity += item.quantity;
+      continue;
+    }
+    target.push({ ...item });
+  }
+  target.sort((left, right) => left.price - right.price);
+}
+
+function calcTotalAmount(priceSummary: PriceSummaryItem[]): number {
+  let total = 0;
+  for (const item of priceSummary) {
+    total += item.price * item.quantity;
+  }
+  return total;
+}
+
 export function isOrderNeedShip(order: { order_tag_list?: string[]; promise_last_ship_time?: number }, nowMs: number): boolean {
   if (!order.order_tag_list?.includes("CONSULT")) return true;
 
@@ -233,6 +276,8 @@ export function buildDataSnapshot(rawInput: unknown, nowMs: number = Date.now())
       const nickName = sanitizeText(detail?.user_info?.nick_name);
       const orderTime = sanitizeNumber(detail?.order_time);
       const promiseLastShipTime = sanitizeNumber(detail?.promise_last_ship_time);
+      const skus = normalizeSkus(detail?.skus);
+      const orderPriceSummary = buildPriceSummaryItems(skus);
       const order: OrderRecord = {
         userId,
         sellerId,
@@ -246,7 +291,7 @@ export function buildDataSnapshot(rawInput: unknown, nowMs: number = Date.now())
         mergedSellerRemark,
         buyerRemark: sanitizeText(detail?.buyer_remark) || mergedBuyerRemark,
         sellerRemarkNote: sanitizeText(detail?.seller_remark?.seller_mark_note) || mergedSellerRemark,
-        skus: normalizeSkus(detail?.skus),
+        skus,
         totalSkuQuantity: calcOrderSkuQuantity(detail?.skus),
       };
       orders.push(order);
@@ -267,6 +312,8 @@ export function buildDataSnapshot(rawInput: unknown, nowMs: number = Date.now())
           mergedBuyerRemarkSet: new Set<string>(),
           mergedSellerRemarks: [],
           mergedSellerRemarkSet: new Set<string>(),
+          priceSummary: [],
+          totalAmount: 0,
           totalSkuQuantity: 0,
           orders: [],
         };
@@ -298,6 +345,8 @@ export function buildDataSnapshot(rawInput: unknown, nowMs: number = Date.now())
         user.mergedSellerRemarkSet.add(mergedSellerRemark);
         user.mergedSellerRemarks.push(mergedSellerRemark);
       }
+      mergePriceSummary(user.priceSummary, orderPriceSummary);
+      user.totalAmount += calcTotalAmount(orderPriceSummary);
 
       if (promiseLastShipTime !== null) {
         if (user.earliestPromiseLastShipTime === null || promiseLastShipTime < user.earliestPromiseLastShipTime) {
@@ -326,6 +375,8 @@ export function buildDataSnapshot(rawInput: unknown, nowMs: number = Date.now())
       earliestOrderTime: user.earliestOrderTime,
       mergedBuyerRemarks: user.mergedBuyerRemarks.slice(),
       mergedSellerRemarks: user.mergedSellerRemarks.slice(),
+      priceSummary: user.priceSummary.map((item) => ({ ...item })),
+      totalAmount: user.totalAmount,
       totalOrderCount: user.orders.length,
       totalSkuQuantity: user.totalSkuQuantity,
       orders: user.orders.slice().sort(compareOrders),
@@ -507,6 +558,8 @@ export function searchUsers(
       totalOrderCount: user.totalOrderCount,
       matchedOrderCount: matchedOrders.length,
       totalSkuQuantity: user.totalSkuQuantity,
+      totalAmount: user.totalAmount,
+      priceSummary: user.priceSummary.map((item) => ({ ...item })),
       earliestPromiseLastShipTime: user.earliestPromiseLastShipTime,
       earliestOrderTime: user.earliestOrderTime,
       matchedOrderIds: matchedOrders.map((order) => order.orderId),

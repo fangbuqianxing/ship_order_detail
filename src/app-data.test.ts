@@ -98,9 +98,14 @@ test("buildDataSnapshot aggregates users, nick names, quantities, and remark fal
   deepStrictEqual(userOne.nickNames, ["阿青", "青老板"]);
   equal(userOne.totalOrderCount, 2);
   equal(userOne.totalSkuQuantity, 3);
+  equal(userOne.totalAmount, 4570);
   equal(userOne.needShip, true);
   deepStrictEqual(userOne.mergedBuyerRemarks, ["顶层买家备注"]);
   deepStrictEqual(userOne.mergedSellerRemarks, ["顶层卖家备注"]);
+  deepStrictEqual(userOne.priceSummary, [
+    { price: 990, quantity: 1 },
+    { price: 1790, quantity: 2 },
+  ]);
   equal(userOne.orders[0].buyerRemark, "买家备注-1");
   equal(userOne.orders[0].sellerRemarkNote, "卖家备注-1");
   equal(userOne.orders[0].mergedBuyerRemark, "顶层买家备注");
@@ -117,6 +122,7 @@ test("searchUsers filters by nick name, sku, ship status, quick promise range, a
   });
   equal(byNickname.items.length, 1);
   equal(byNickname.items[0].userId, "user-1");
+  equal(byNickname.items[0].totalAmount, 4570);
 
   const bySku = searchUsers(snapshot, {
     skuId: "SKU-3",

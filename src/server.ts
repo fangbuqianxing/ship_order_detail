@@ -55,6 +55,8 @@ type DetailResponse = {
     needShip: boolean;
     totalOrderCount: number;
     totalSkuQuantity: number;
+    totalAmount: number;
+    priceSummary: Array<{ price: number; quantity: number }>;
     earliestPromiseLastShipTime: number | null;
     earliestOrderTime: number | null;
     mergedBuyerRemarks: string[];
@@ -287,6 +289,8 @@ class LocalOrderWorkbench {
         needShip: user.needShip,
         totalOrderCount: user.totalOrderCount,
         totalSkuQuantity: user.totalSkuQuantity,
+        totalAmount: user.totalAmount,
+        priceSummary: user.priceSummary.map((item) => ({ ...item })),
         earliestPromiseLastShipTime: user.earliestPromiseLastShipTime,
         earliestOrderTime: user.earliestOrderTime,
         mergedBuyerRemarks: user.mergedBuyerRemarks.slice(),

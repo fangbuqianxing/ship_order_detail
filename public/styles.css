@@ -451,6 +451,49 @@ tbody tr:hover {
   gap: 6px;
 }
 
+.amount-cell {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+
+.amount-value {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.amount-tooltip {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 10px);
+  min-width: 180px;
+  max-width: 320px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: rgba(36, 23, 15, 0.94);
+  color: #fff8f1;
+  box-shadow: 0 14px 34px rgba(36, 23, 15, 0.24);
+  line-height: 1.5;
+  font-size: 13px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(4px);
+  transition:
+    opacity 140ms ease,
+    transform 140ms ease,
+    visibility 140ms ease;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.amount-cell:hover .amount-tooltip,
+.amount-cell:focus-within .amount-tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
 .nick-link {
   color: var(--ink);
   font-weight: 800;
@@ -564,6 +607,25 @@ tbody tr:hover {
   margin: 0;
   white-space: pre-wrap;
   line-height: 1.6;
+}
+
+.price-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.price-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(180, 77, 45, 0.18);
+  background: rgba(180, 77, 45, 0.1);
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 700;
 }
 
 .sku-table-wrap table {

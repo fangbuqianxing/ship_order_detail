@@ -167,6 +167,33 @@ function formatPrice(value) {
   return `¥${text}`;
 }
 
+function formatAmount(value) {
+  if (!Number.isFinite(value)) return "-";
+  return formatPrice(value);
+}
+
+function formatPriceSummaryItem(item) {
+  if (!item || !Number.isFinite(item.price)) return "-";
+  const value = (item.price / 100).toFixed(2).replace(/\.?0+$/, "");
+  return item.quantity > 1 ? `${value} * ${item.quantity}` : value;
+}
+
+function renderPriceSummaryInline(priceSummary) {
+  if (!Array.isArray(priceSummary) || priceSummary.length === 0) return "-";
+  return priceSummary
+    .map((item) => escapeHtml(formatPriceSummaryItem(item)).replace(/ /g, "&nbsp;"))
+    .join("&nbsp;|&nbsp;");
+}
+
+function renderPriceSummaryChips(priceSummary) {
+  if (!Array.isArray(priceSummary) || priceSummary.length === 0) {
+    return `<span class="chip">暂无价格汇总</span>`;
+  }
+  return priceSummary
+    .map((item) => `<span class="price-chip">${escapeHtml(formatPriceSummaryItem(item))}</span>`)
+    .join("");
+}
+
 function renderMultiline(values) {
   if (!Array.isArray(values) || values.length === 0) return "-";
   return values.map((value) => escapeHtml(value)).join("<br />");
@@ -357,6 +384,7 @@ function renderListView() {
   const rows = state.searchResult.items
     .map((item) => {
       const chatLink = buildChatLink(item.userId, item.sellerId);
+      const priceSummaryHtml = renderPriceSummaryInline(item.priceSummary);
       return `
         <tr data-user-id="${escapeHtml(item.userId)}">
           <td>
@@ -372,6 +400,12 @@ function renderListView() {
           <td>${escapeHtml(item.matchedOrderCount)}</td>
           <td>${escapeHtml(item.totalOrderCount)}</td>
           <td>${escapeHtml(item.totalSkuQuantity)}</td>
+          <td>
+            <div class="amount-cell" tabindex="0">
+              <span class="amount-value">${escapeHtml(formatAmount(item.totalAmount))}</span>
+              <div class="amount-tooltip">${priceSummaryHtml}</div>
+            </div>
+          </td>
           <td>${escapeHtml(formatDateTime(item.earliestPromiseLastShipTime))}</td>
           <td>${escapeHtml(formatDateTime(item.earliestOrderTime))}</td>
         </tr>
@@ -397,6 +431,7 @@ function renderListView() {
               <th>命中订单数</th>
               <th>总订单数</th>
               <th>总件数</th>
+              <th>总金额</th>
               <th>最早承诺发货时间</th>
               <th>最早下单时间</th>
             </tr>
@@ -516,6 +551,10 @@ function renderDetailView() {
 
       <div class="remark-grid detail-merged-remark-grid">
         <section class="remark-card">
+          <h4>价格汇总</h4>
+          <div class="price-chip-row">${renderPriceSummaryChips(user.priceSummary)}</div>
+        </section>
+        <section class="remark-card">
           <h4>合并后的买家备注</h4>
           <p>${renderMultiline(user.mergedBuyerRemarks)}</p>
         </section>
@@ -533,6 +572,10 @@ function renderDetailView() {
         <article class="info-card">
           <p class="info-label">总件数</p>
           <p class="info-value">${escapeHtml(user.totalSkuQuantity)}</p>
+        </article>
+        <article class="info-card">
+          <p class="info-label">总金额</p>
+          <p class="info-value">${escapeHtml(formatAmount(user.totalAmount))}</p>
         </article>
         <article class="info-card">
           <p class="info-label">最早承诺发货时间</p>

@@ -38,7 +38,7 @@ const state = {
     summary: {
       userCount: 0,
       shipUserCount: 0,
-      matchedOrderCount: 0,
+      shipSkuQuantity: 0,
       bucketGreaterThanThree: 0,
       bucketTwoToThree: 0,
       bucketEqualsOne: 0,
@@ -348,34 +348,29 @@ function renderSummary() {
   const { summary } = state.searchResult;
   dom.summaryGrid.innerHTML = `
     <article class="summary-card">
-      <p class="summary-label">当前结果用户数</p>
-      <p class="summary-value">${escapeHtml(summary.userCount)}</p>
-      <p class="summary-caption">按当前筛选命中的用户集合</p>
-    </article>
-    <article class="summary-card">
       <p class="summary-label">需发货用户数</p>
       <p class="summary-value">${escapeHtml(summary.shipUserCount)}</p>
       <p class="summary-caption">当前结果中用户级发货状态为真</p>
     </article>
     <article class="summary-card">
-      <p class="summary-label">命中订单总数</p>
-      <p class="summary-value">${escapeHtml(summary.matchedOrderCount)}</p>
-      <p class="summary-caption">筛选条件直接命中的订单数量</p>
+      <p class="summary-label">总发货件数</p>
+      <p class="summary-value">${escapeHtml(summary.shipSkuQuantity)}</p>
+      <p class="summary-caption">当前结果中需发货用户的总件数</p>
     </article>
     <article class="summary-card">
-      <p class="summary-label">订单数 &gt; 3 的用户数</p>
+      <p class="summary-label">件数 &gt; 3 的用户数</p>
       <p class="summary-value">${escapeHtml(summary.bucketGreaterThanThree)}</p>
-      <p class="summary-caption">按用户总订单数分桶</p>
+      <p class="summary-caption">按用户总件数分桶</p>
     </article>
     <article class="summary-card">
-      <p class="summary-label">订单数 2-3 的用户数</p>
+      <p class="summary-label">件数 2-3 的用户数</p>
       <p class="summary-value">${escapeHtml(summary.bucketTwoToThree)}</p>
-      <p class="summary-caption">按用户总订单数分桶</p>
+      <p class="summary-caption">按用户总件数分桶</p>
     </article>
     <article class="summary-card">
-      <p class="summary-label">订单数 = 1 的用户数</p>
+      <p class="summary-label">件数 = 1 的用户数</p>
       <p class="summary-value">${escapeHtml(summary.bucketEqualsOne)}</p>
-      <p class="summary-caption">按用户总订单数分桶</p>
+      <p class="summary-caption">按用户总件数分桶</p>
     </article>
   `;
 }

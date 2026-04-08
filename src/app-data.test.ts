@@ -159,7 +159,7 @@ test("searchUsers filters by nick name, sku, ship status, quick promise range, a
   equal(sorted.items[0].userId, "user-2");
 });
 
-test("search summary uses matched orders and buckets use total order counts", () => {
+test("search summary uses ship sku quantity and buckets use total sku quantity", () => {
   const snapshot = buildDataSnapshot(RAW_INPUT, 1710240000000);
   const request = {
     orderId: "ORDER-00",
@@ -168,10 +168,10 @@ test("search summary uses matched orders and buckets use total order counts", ()
   const result = searchUsers(snapshot, request);
   equal(result.summary.userCount, 2);
   equal(result.summary.shipUserCount, 1);
-  equal(result.summary.matchedOrderCount, 3);
-  equal(result.summary.bucketGreaterThanThree, 0);
+  equal(result.summary.shipSkuQuantity, 3);
+  equal(result.summary.bucketGreaterThanThree, 1);
   equal(result.summary.bucketTwoToThree, 1);
-  equal(result.summary.bucketEqualsOne, 1);
+  equal(result.summary.bucketEqualsOne, 0);
 });
 
 test("getQuickPromiseDeadline returns end-of-day deadlines in Beijing time", () => {

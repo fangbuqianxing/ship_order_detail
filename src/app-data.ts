@@ -104,7 +104,7 @@ export type SearchUsersRequest = {
 export type SearchSummary = {
   userCount: number;
   shipUserCount: number;
-  matchedOrderCount: number;
+  shipSkuQuantity: number;
   bucketGreaterThanThree: number;
   bucketTwoToThree: number;
   bucketEqualsOne: number;
@@ -579,10 +579,15 @@ export function searchUsers(
   let bucketGreaterThanThree = 0;
   let bucketTwoToThree = 0;
   let bucketEqualsOne = 0;
+  let shipSkuQuantity = 0;
   for (const item of items) {
-    if (item.totalOrderCount > 3) {
+    if (item.needShip) {
+      shipSkuQuantity += item.totalSkuQuantity;
+    }
+
+    if (item.totalSkuQuantity > 3) {
       bucketGreaterThanThree += 1;
-    } else if (item.totalOrderCount > 1) {
+    } else if (item.totalSkuQuantity > 1) {
       bucketTwoToThree += 1;
     } else {
       bucketEqualsOne += 1;
@@ -593,7 +598,7 @@ export function searchUsers(
     summary: {
       userCount: items.length,
       shipUserCount: items.filter((item) => item.needShip).length,
-      matchedOrderCount: matchedOrders.length,
+      shipSkuQuantity,
       bucketGreaterThanThree,
       bucketTwoToThree,
       bucketEqualsOne,
